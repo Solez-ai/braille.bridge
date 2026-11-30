@@ -28,19 +28,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Remove legacy desktop release from GitHub Releases (Mobile-only policy)
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        shell: pwsh
-        run: |
-          gh release view desktop-latest >$null 2>&1
-          if ($LASTEXITCODE -eq 0) {
-            Write-Host "Removing legacy 'desktop-latest' from GitHub Releases so Releases remains Mobile App only..."
-            gh release delete desktop-latest --yes --cleanup-tag
-          } else {
-            Write-Host "GitHub Releases is clean (Mobile App only)."
-          }
-
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
@@ -121,7 +108,6 @@ jobs:
         shell: pwsh
         run: |
           $ownerLc = "${{ github.repository_owner }}".ToLower()
-          $repoLc  = "${{ github.repository }}".ToLower()
           $version = "1.0.${{ github.run_number }}"
           $repoUrl = "https://github.com/${{ github.repository }}"
 
@@ -133,8 +119,8 @@ jobs:
 
           & $oras login ghcr.io -u "${{ github.actor }}" -p "$env:GITHUB_TOKEN"
 
-          # 1. Standalone EXE + Source ZIP Release Package
-          & $oras push "ghcr.io/${repoLc}/braillebridge-desktop:latest,v${version}" `
+          # 1. Complete Release Package (EXE + Source ZIP + Bundle)
+          & $oras push "ghcr.io/${ownerLc}/braillebridge-desktop:latest,v${version}" `
             --annotation "org.opencontainers.image.source=${repoUrl}" `
             --annotation "org.opencontainers.image.title=BrailleBridge Desktop Teacher Suite (Windows EXE + Source ZIP)" `
             --annotation "org.opencontainers.image.description=Standalone Windows executable (BrailleBridge.exe), Python source code archive (BrailleBridge-Desktop-Source.zip), and release bundle for BrailleBridge Desktop." `
@@ -146,7 +132,7 @@ jobs:
             "SHA256SUMS.txt:text/plain"
 
           # 2. Dedicated Windows EXE Package
-          & $oras push "ghcr.io/${repoLc}/braillebridge-desktop-exe:latest,v${version}" `
+          & $oras push "ghcr.io/${ownerLc}/braillebridge-desktop-exe:latest,v${version}" `
             --annotation "org.opencontainers.image.source=${repoUrl}" `
             --annotation "org.opencontainers.image.title=BrailleBridge Desktop Standalone Windows Executable (EXE)" `
             --annotation "org.opencontainers.image.description=PyInstaller standalone Windows 10/11 executable (BrailleBridge.exe) for the BrailleBridge Desktop Teacher Suite." `
@@ -156,7 +142,7 @@ jobs:
             "SHA256SUMS.txt:text/plain"
 
           # 3. Dedicated Python Source Code ZIP Package
-          & $oras push "ghcr.io/${repoLc}/braillebridge-desktop-source-zip:latest,v${version}" `
+          & $oras push "ghcr.io/${ownerLc}/braillebridge-desktop-source-zip:latest,v${version}" `
             --annotation "org.opencontainers.image.source=${repoUrl}" `
             --annotation "org.opencontainers.image.title=BrailleBridge Desktop Python Source Code Archive (ZIP)" `
             --annotation "org.opencontainers.image.description=Complete Python 3.11+ / PyQt6 / Bleak / PySerial source code archive (BrailleBridge-Desktop-Source.zip)." `
