@@ -5,7 +5,7 @@ import threading
 import time
 from datetime import datetime
 
-from PyQt6.QtCore import Qt, QTimer, pyqtSignal, QObject, QSize, QRectF, QVariantAnimation, QEasingCurve
+from PyQt6.QtCore import Qt, QTimer, pyqtSignal, QObject, QSize, QRectF, QVariantAnimation, QEasingCurve, QEvent
 from PyQt6.QtGui import (
     QColor, QFont, QFontDatabase, QIcon, QKeyEvent, QPainter, QPen, QBrush, QCursor, QPixmap, QTextCursor
 )
@@ -3304,7 +3304,43 @@ class BrailleBridgeWindow(QMainWindow):
         lay.addLayout(btn_row)
         dlg.exec()
 
+    def _route_ble_hid_key(self, event: QKeyEvent) -> bool:
+        if not (hasattr(self, 'relay') and self.relay and self.relay.has_active_ble_hid()):
+            return False
+        focused = QApplication.focusWidget()
+        if isinstance(focused, QLineEdit):
+            return False
+        if isinstance(focused, QTextEdit) and not focused.isReadOnly():
+            return False
+        mods = event.modifiers()
+        if mods & (Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.AltModifier):
+            return False
+        key = event.key()
+        txt = event.text()
+        if key == Qt.Key.Key_Backspace:
+            self.relay.feed_hid_backspace()
+            return True
+        if key == Qt.Key.Key_Space:
+            if self.current_mode == 'student' and self.student_chord > 0:
+                self._commit_student_chord()
+            else:
+                self.relay.feed_hid_char(' ')
+            return True
+        if txt and len(txt) == 1 and ord(txt) >= 32:
+            self.relay.feed_hid_char(txt)
+            return True
+        return False
+
+    def eventFilter(self, obj, event):
+        if event.type() == QEvent.Type.KeyPress and obj is self.windowHandle():
+            if self._route_ble_hid_key(event):
+                return True
+        return super().eventFilter(obj, event)
+
     def keyPressEvent(self, event: QKeyEvent):
+        if self._route_ble_hid_key(event):
+            event.accept()
+            return
         if event.isAutoRepeat():
             return
         focused = QApplication.focusWidget()
@@ -3370,6 +3406,7 @@ def main():
     app.setWindowIcon(load_app_icon())
     win = BrailleBridgeWindow()
     win.show()
+    app.installEventFilter(win)
     sys.exit(app.exec())
 
 if __name__ == '__main__':

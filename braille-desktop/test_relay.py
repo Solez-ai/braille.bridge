@@ -117,6 +117,7 @@ def test_registry_fallback():
     mgr = relay_mod.RelayManager(lambda kind, port, payload: events.append((kind, port, payload)))
     mgr._monitor_stop.set()
 
+    mgr.ble.discovered.clear()
     relay_mod.list_ports.comports = lambda include_links=False: []
     relay_mod.RelayManager._registry_ports = staticmethod(lambda: ['COM6'])
 

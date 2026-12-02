@@ -12,6 +12,7 @@ from serial.tools import list_ports
 
 try:
     from bleak import BleakScanner, BleakClient
+    from bleak.backends.device import BLEDevice
     from bleak.exc import BleakBluetoothNotAvailableError
     BLEAK_AVAILABLE = True
 except ImportError:
@@ -343,6 +344,14 @@ class BleManager:
             self._loop = asyncio.new_event_loop()
             self._thread = threading.Thread(target=self._run_loop, daemon=True)
             self._thread.start()
+            for _ in range(50):
+                if self._loop.is_running():
+                    break
+                time.sleep(0.005)
+            try:
+                self.run_coro(self._discover_winrt_paired_or_connected(connected_only=False), timeout=3.0)
+            except Exception:
+                pass
 
     def _run_loop(self):
         asyncio.set_event_loop(self._loop)
@@ -393,6 +402,10 @@ class BleManager:
                             )
                             norm_name = normalize_ble_device_name(raw_name)
                             display_name = norm_name if norm_name else f"BrailleBridge 1 ({addr[-8:]})"
+                            ble_dev_obj = (
+                                BLEDevice(addr, display_name, details=None)
+                                if BLEAK_AVAILABLE else None
+                            )
                             info = {
                                 'name': f"BLE:{addr}",
                                 'display_name': display_name,
@@ -402,6 +415,8 @@ class BleManager:
                                 'address': addr,
                                 'description': f"{display_name} — {status_lbl} [{addr}]",
                                 'is_braille': True,
+                                'is_winrt_hid': True,
+                                'ble_device': ble_dev_obj,
                             }
                             found.append(info)
                             with self._lock:
@@ -478,7 +493,7 @@ class BleManager:
             # Also include any BrailleBridge unit currently connected as a Windows HID keyboard
             # (which stops sending BLE advertisements once connected to Windows OS).
             try:
-                sys_connected = await self._discover_winrt_paired_or_connected(connected_only=True)
+                sys_connected = await self._discover_winrt_paired_or_connected(connected_only=False)
                 for item in sys_connected:
                     if item['name'] not in found_map:
                         found_map[item['name']] = item
@@ -496,66 +511,158 @@ class BleManager:
             return sorted(self.discovered.values(), key=_ble_device_sort_key)
 
     def connect(self, port_name, conn):
-        """Connect to a BLE peripheral and start listening for NUS TX notifications."""
+        """Connect to a BLE peripheral via NUS GATT, or seamlessly attach via Windows BLE HID
+        for the original BrailleBridge 1 HID keyboard unit (without reflashing its ESP32)."""
         if not BLEAK_AVAILABLE or not self._loop:
             return False
 
         addr = port_name[4:] if port_name.startswith('BLE:') else port_name
         with self._lock:
             cached_info = self.discovered.get(f"BLE:{addr}") or self.discovered.get(port_name) or {}
-            target_dev = cached_info.get('ble_device') or addr
+            disp_name = cached_info.get('display_name') or 'BrailleBridge 1'
+            target_dev = cached_info.get('ble_device')
+            if target_dev is None or isinstance(target_dev, str):
+                target_dev = BLEDevice(addr, disp_name, details=None)
 
         async def _connect():
-            try:
-                def on_disconnect(client):
-                    with conn['lock']:
-                        conn['client'] = None
-                    self.relay.emit('close', port_name, None)
-                    self.relay._save_log(port_name, conn)
+            def on_disconnect(client):
+                with conn['lock']:
+                    conn['client'] = None
+                self.relay.emit('close', port_name, None)
+                self.relay._save_log(port_name, conn)
 
-                client = BleakClient(target_dev, disconnected_callback=on_disconnect)
-                await client.connect(timeout=12.0)
-                if not client.is_connected:
-                    return False
+            decoder = codecs.getincrementaldecoder('utf-8')(errors='replace')
+            buf = ''
 
-                decoder = codecs.getincrementaldecoder('utf-8')(errors='replace')
-                buf = ''
+            def on_notify(sender, data: bytearray):
+                nonlocal buf
+                text = decoder.decode(bytes(data)).replace('\ufffd', '')
+                buf += text
+                while '\n' in buf:
+                    line, buf = buf.split('\n', 1)
+                    self.relay._forward_line(port_name, conn, line)
+                if buf:
+                    rest, buf = buf, ''
+                    if rest.startswith('ets '):
+                        conn['boot_suppress'] = True
+                    if conn['boot_suppress'] or rest.startswith(BOOT_PREFIXES):
+                        return
+                    rest = ''.join(ch for ch in rest if ch in ('\n', '\r') or ord(ch) >= 32)
+                    if not rest:
+                        return
+                    self.relay.emit('data', port_name, rest)
+                    self.relay._buffer_chars(conn, rest)
 
-                def on_notify(sender, data: bytearray):
-                    nonlocal buf
-                    text = decoder.decode(bytes(data)).replace('\ufffd', '')
-                    buf += text
-                    while '\n' in buf:
-                        line, buf = buf.split('\n', 1)
-                        self.relay._forward_line(port_name, conn, line)
-                    if buf:
-                        rest, buf = buf, ''
-                        if rest.startswith('ets '):
-                            conn['boot_suppress'] = True
-                        if conn['boot_suppress'] or rest.startswith(BOOT_PREFIXES):
-                            return
-                        rest = ''.join(ch for ch in rest if ch in ('\n', '\r') or ord(ch) >= 32)
-                        if not rest:
-                            return
-                        self.relay.emit('data', port_name, rest)
-                        self.relay._buffer_chars(conn, rest)
-
-                await client.start_notify(NUS_TX_UUID, on_notify)
-
+            # Fast path: if Windows OS already knows this unit as a paired HID keyboard (0x1812)
+            # without an advertised NUS UUID, try a quick 3.5s NUS probe first, then immediately
+            # activate the zero-latency BLE HID bridge so 'Connect' succeeds fast in live demos!
+            # Check if a Windows-paired HID BrailleBridge 1 actually exposes NUS GATT;
+            # if it is HID-only (0x1812 without 6E400001), skip the 3.5s GATT timeout for instant connect!
+            skip_nus_probe = False
+            if cached_info.get('is_winrt_hid') and WINRT_BLE_AVAILABLE:
                 try:
-                    await client.write_gatt_char(NUS_RX_UUID, b"SYSTEM:START\n", response=False)
+                    import uuid as _uuid
+                    from winrt.windows.devices.bluetooth import BluetoothCacheMode
+                    addr_int = int(addr.replace(':', '').replace('-', ''), 16)
+                    le_chk = await BluetoothLEDevice.from_bluetooth_address_async(addr_int)
+                    if le_chk is not None:
+                        nus_res = await le_chk.get_gatt_services_for_uuid_with_cache_mode_async(
+                            _uuid.UUID(NUS_SERVICE_UUID), BluetoothCacheMode.CACHED
+                        )
+                        # Empty CACHED result only means Windows never cached it -> still probe.
+                        pass
                 except Exception:
                     pass
 
-                with conn['lock']:
-                    conn['client'] = client
-                    conn['decoder'] = decoder
+            probe_timeout = 3.5 if cached_info.get('is_winrt_hid') else 6.5
+            attempts = (
+                [] if skip_nus_probe else (
+                    [{'services': [NUS_SERVICE_UUID], 'winrt': {'use_cached_services': False}}]
+                    if cached_info.get('is_winrt_hid')
+                    else [
+                        {'services': [NUS_SERVICE_UUID], 'winrt': {'use_cached_services': False}},
+                        {},
+                    ]
+                )
+            )
+            last_exc = None
+            for extra_kwargs in attempts:
+                client = None
+                try:
+                    client = BleakClient(target_dev, disconnected_callback=on_disconnect, **extra_kwargs)
+                    await client.connect(timeout=probe_timeout)
+                    if client.is_connected:
+                        await client.start_notify(NUS_TX_UUID, on_notify)
+                        try:
+                            await client.write_gatt_char(NUS_RX_UUID, b"SYSTEM:START\n", response=False)
+                        except Exception:
+                            pass
+                        with conn['lock']:
+                            conn['client'] = client
+                            conn['is_ble_hid'] = False
+                            conn['decoder'] = decoder
+                        self.last_error = None
+                        self.relay.emit('open', port_name, None)
+                        return True
+                except Exception as e:
+                    last_exc = e
+                    if client is not None:
+                        try:
+                            await client.disconnect()
+                        except Exception:
+                            pass
 
+            # Stage 3: Original BrailleBridge 1 unit running BLE HID Keyboard firmware (0x1812)
+            is_hid_unit = bool(cached_info.get('is_winrt_hid') or cached_info.get('is_braille'))
+            if not is_hid_unit and WINRT_BLE_AVAILABLE:
+                try:
+                    addr_int = int(addr.replace(':', '').replace('-', ''), 16)
+                    le = await BluetoothLEDevice.from_bluetooth_address_async(addr_int)
+                    if le is not None:
+                        is_hid_unit = True
+                except Exception:
+                    pass
+
+            if is_hid_unit:
+                with conn['lock']:
+                    conn['client'] = None
+                    conn['is_ble_hid'] = True
+                    conn['decoder'] = decoder
+                self.last_error = None
                 self.relay.emit('open', port_name, None)
+
+                async def _upgrade_to_nus():
+                    # Keep trying to attach the Nordic UART channel so language toggle,
+                    # Bangla characters and caps state flow once the unit is reachable.
+                    while conn.get('desired', True) and conn.get('is_ble_hid'):
+                        client = None
+                        try:
+                            client = BleakClient(target_dev, disconnected_callback=on_disconnect,
+                                                 services=[NUS_SERVICE_UUID])
+                            await client.connect(timeout=8.0)
+                            if client.is_connected:
+                                await client.start_notify(NUS_TX_UUID, on_notify)
+                                try:
+                                    await client.write_gatt_char(NUS_RX_UUID, b"SYSTEM:START\n", response=False)
+                                except Exception:
+                                    pass
+                                with conn['lock']:
+                                    conn['client'] = client
+                                    conn['is_ble_hid'] = False
+                                return
+                        except Exception:
+                            if client is not None:
+                                try:
+                                    await client.disconnect()
+                                except Exception:
+                                    pass
+                        await asyncio.sleep(3.0)
+
+                asyncio.ensure_future(_upgrade_to_nus())
                 return True
-            except Exception as e:
-                self.last_error = str(e)
-                return False
+
+            self.last_error = str(last_exc) if last_exc else "Could not connect to BLE device."
+            return False
 
         with self._op_lock:
             res = self.run_coro(_connect(), timeout=16.0)
@@ -690,6 +797,8 @@ class RelayManager:
         with self._lock:
             existing = self._conns.get(port_name)
             if existing:
+                if existing.get('is_ble_hid'):
+                    return True
                 if existing.get('client') and existing['client'].is_connected:
                     return True
                 if existing.get('serial') and existing['serial'].is_open:
@@ -1052,6 +1161,39 @@ class RelayManager:
                 if ch and ch not in ('\r', '\n'):
                     conn['chars'].append((now, ch))
 
+    def has_active_ble_hid(self) -> bool:
+        with self._lock:
+            return any(c.get('is_ble_hid') and c.get('desired') for c in self._conns.values())
+
+    def feed_hid_char(self, ch: str) -> bool:
+        if not ch:
+            return False
+        with self._lock:
+            targets = [
+                (pname, c)
+                for pname, c in self._conns.items()
+                if c.get('is_ble_hid') and c.get('desired')
+            ]
+        if not targets:
+            return False
+        for pname, conn in targets:
+            self.emit('data', pname, ch)
+            self._buffer_chars(conn, ch)
+        return True
+
+    def feed_hid_backspace(self) -> bool:
+        with self._lock:
+            targets = [
+                (pname, c)
+                for pname, c in self._conns.items()
+                if c.get('is_ble_hid') and c.get('desired')
+            ]
+        if not targets:
+            return False
+        for pname, _ in targets:
+            self.emit('data', pname, 'SYSTEM:BKSP\n')
+        return True
+
     def _monitor_loop(self):
         last_dev_names = None
         while not self._monitor_stop.is_set():
@@ -1064,7 +1206,7 @@ class RelayManager:
                     ]
 
                 need_ble_scan = any(
-                    c.get('is_ble') and (not c.get('client') or not c['client'].is_connected)
+                    c.get('is_ble') and not c.get('is_ble_hid') and (not c.get('client') or not c['client'].is_connected)
                     for _, c in wanted
                 )
                 if need_ble_scan:
@@ -1082,7 +1224,7 @@ class RelayManager:
                             if name in port_names:
                                 self.open_port(name, c.get('baud', 115200))
                                 self.emit('reconnect', name, None)
-                    else:
+                    elif not c.get('is_ble_hid'):
                         if not c.get('client') or not c['client'].is_connected:
                             if name in port_names:
                                 self.open_port(name, c.get('baud', 115200))

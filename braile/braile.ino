@@ -152,7 +152,8 @@ const unsigned long DEFAULT_WINDOW_MS = 0;
 // Control lines arriving from host over BLE NUS RX or USB Serial.
 void onNusControl(const String& value) {
   String v = value; v.trim();
-  if (v == "LANG:en")      { isBangla = false; streamOut("LANG:en", true); }
+  if (v == "SYSTEM:START") { streamOut(isBangla ? "LANG:bn" : "LANG:en", true); }
+  else if (v == "LANG:en") { isBangla = false; streamOut("LANG:en", true); }
   else if (v == "LANG:bn") { isBangla = true;  streamOut("LANG:bn", true); }
   else if (v.startsWith("DEBOUNCE:")) {
     long ms = v.substring(9).toInt();
@@ -346,11 +347,18 @@ void loop() {
     }
   }
 
+  // Language toggle: Dots 4+5+6 held together (live state, no other dot) for 500 ms.
+  static unsigned long langHoldStart = 0;
+  bool langCombo = d4 && d5 && d6 && !d1 && !d2 && !d3;
+  if (langCombo) { if (langHoldStart == 0) langHoldStart = millis(); }
+  else langHoldStart = 0;
+
   if (chordActive) {
     unsigned long elapsed = millis() - pressStartTime;
     bool allReleased = !anyDot;
 
-    if (currentChord == 0b111000 && elapsed >= 500 && !allReleased) {
+    if (langCombo && langHoldStart != 0 && (millis() - langHoldStart) >= 500) {
+      langHoldStart = 0;
       isBangla = !isBangla;
       streamOut(isBangla ? "LANG:bn" : "LANG:en", true);
       if (shiftActive) shiftTapUsed = true;
