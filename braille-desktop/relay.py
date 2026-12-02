@@ -1,15 +1,3 @@
-"""BrailleBridge desktop relay — owns the ESP32 Bluetooth Low Energy (BLE)
-and USB Serial connections and streams their data into the native Python UI.
-
-Bluetooth is the PRIMARY transport: the relay scans for multiple BrailleBridge
-devices advertising the Nordic UART Service (NUS) as well as paired/connected
-Windows BLE devices, and can connect to multiple student devices simultaneously.
-Serial COM ports are fully supported as a secondary/hardware transport.
-
-Every character typed on any device is forwarded once; multiple consumers
-(student view, teacher mode, learner mode) can subscribe without fighting over
-the physical connection.
-"""
 import asyncio
 import codecs
 import json
@@ -47,9 +35,7 @@ import sys
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-
 def get_app_data_dir() -> str:
-    """Return a universal, writable per-user data directory across Windows/macOS/Linux."""
     env_dir = os.environ.get('BRAILLEBRIDGE_DATA_DIR')
     if env_dir:
         return env_dir
@@ -60,7 +46,6 @@ def get_app_data_dir() -> str:
         return os.path.expanduser('~/Library/Application Support/BrailleBridge')
     return os.path.expanduser('~/.local/share/BrailleBridge')
 
-
 APP_DATA_DIR = get_app_data_dir()
 LOGS_DIR = os.path.join(APP_DATA_DIR, 'logs')
 DATA_DIR = os.path.join(APP_DATA_DIR, 'data')
@@ -69,31 +54,23 @@ STUDENT_LOGS_FILE = os.path.join(DATA_DIR, 'student_logs.json')
 ROSTER_FILE = os.path.join(DATA_DIR, 'roster.json')
 SETTINGS_FILE = os.path.join(DATA_DIR, 'settings.json')
 
-SCAN_INTERVAL = 3.0   # seconds between device re-scan / reconnect attempts
+SCAN_INTERVAL = 3.0
 READ_SIZE = 256
 CONTROL_PREFIXES = ('SYSTEM:', 'LANG:', 'Invalid', 'SHIFT')
 
-# ESP32 ROM boot preamble — printed to serial on every reset BEFORE the
-# firmware runs. Not user text; drop it so it never pollutes output or logs.
 BOOT_PREFIXES = ('ets ', 'rst:0x', 'boot:0x', 'configSPIWP', 'clk_drv:',
                  'q_drv:', 'd_drv:', 'cs0_drv:', 'hd_drv:', 'wp_drv:',
                  'mode:DIO', 'load:0x', 'entry 0x')
 
 # Nordic UART Service (NUS) UUIDs used by BrailleBridge firmware
 NUS_SERVICE_UUID = "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
-NUS_TX_UUID      = "6e400002-b5a3-f393-e0a9-e50e24dcca9e"  # ESP32 -> Host (notify)
-NUS_RX_UUID      = "6e400003-b5a3-f393-e0a9-e50e24dcca9e"  # Host -> ESP32 (write)
-
+NUS_TX_UUID      = "6e400002-b5a3-f393-e0a9-e50e24dcca9e"
+NUS_RX_UUID      = "6e400003-b5a3-f393-e0a9-e50e24dcca9e"
 
 class SmartFormatter:
-    """Organizes raw character streams into words, sentences, and conditionally
-    formatted document blocks (Title, Section Heading, Question, Answer, Math,
-    Callout, Bullet/Numbered List, and Prose Paragraphs)."""
 
     @staticmethod
     def extract_text_and_time(chars):
-        """Convert raw char stream (strings, (ts, ch) tuples, or {'char', 'time'} dicts)
-        into clean logical lines without breaking on single-char packet newlines."""
         if not chars:
             return [], None
 
@@ -115,8 +92,6 @@ class SmartFormatter:
                 continue
             raw_items.append((ts, str(ch)))
 
-        # Reconstruct continuous text: treat single \n between single letters as empty/space
-        # unless there is an explicit double newline \n\n.
         buf = []
         n = len(raw_items)
         i = 0
@@ -126,18 +101,13 @@ class SmartFormatter:
                 i += 1
                 continue
             if ch == '\n':
-                # Check if consecutive newlines -> paragraph break
                 if i + 1 < n and raw_items[i + 1][1] in ('\n', '\r'):
                     buf.append('\n')
                     while i + 1 < n and raw_items[i + 1][1] in ('\n', '\r'):
                         i += 1
                 else:
-                    # Single newline from println() firmware: ignore if surrounded by single chars,
-                    # otherwise treat as space if preceded by multi-char line
                     prev_ch = buf[-1] if buf else ''
                     if prev_ch and prev_ch not in (' ', '\n'):
-                        # Look behind: if the user never typed spaces at all, don't insert spaces between every letter;
-                        # only preserve explicit '\n' if the stream contains multi-char chunks.
                         pass
                 i += 1
                 continue
@@ -189,8 +159,6 @@ class SmartFormatter:
 
     @classmethod
     def format_blocks(cls, chars):
-        """Turn raw character stream into smartly organized, conditionally formatted blocks.
-        Returns list of dicts: {'type', 'text', 'time', 'level', 'badge'}."""
         lines, first_time = cls.extract_text_and_time(chars)
         if not lines:
             return []
@@ -207,7 +175,6 @@ class SmartFormatter:
             if not line:
                 continue
 
-            # 1. Check bullet or numbered list
             if re.match(r'^[-*•·→]\s+', line):
                 clean = cls.fix_punctuation(re.sub(r'^[-*•·→]\s+', '', line))
                 blocks.append({'type': 'bullet', 'text': clean, 'time': ts_ms, 'level': 0, 'badge': 'LIST'})
@@ -217,22 +184,18 @@ class SmartFormatter:
                 blocks.append({'type': 'numbered', 'text': clean, 'time': ts_ms, 'level': 0, 'badge': 'STEP'})
                 continue
 
-            # 2. Check heading
             head = cls.heading_level(line)
             if head > 0 and len(line.split()) <= 10:
                 badge = {1: 'CHAPTER', 2: 'SECTION', 3: 'LESSON', 4: 'EXERCISE'}.get(head, 'HEADING')
                 blocks.append({'type': 'heading', 'text': line, 'time': ts_ms, 'level': head, 'badge': badge})
                 continue
 
-            # 3. Split line into sentences so questions, math, callouts, and prose paragraphs
-            # are smartly organized!
             sentences = re.split(r'(?<=[.!?।])\s+', line)
             para_Accumulator = []
 
             def flush_para():
                 if not para_Accumulator:
                     return
-                # Group up to 3 sentences per paragraph for clean editorial readability
                 for chunk_idx in range(0, len(para_Accumulator), 3):
                     chunk = para_Accumulator[chunk_idx:chunk_idx + 3]
                     joined = ' '.join(chunk)
@@ -261,7 +224,6 @@ class SmartFormatter:
 
             flush_para()
 
-        # Promote first short paragraph to document Title if there are multiple blocks
         if len(blocks) >= 2 and blocks[0]['type'] == 'para':
             first_txt = blocks[0]['text'].strip()
             if 0 < len(first_txt) <= 55 and len(first_txt.split()) <= 6 and not re.search(r'[.,;:!?।]$', first_txt):
@@ -305,13 +267,12 @@ class SmartFormatter:
                 num = 0
         return re.sub(r'\n{3,}', '\n\n', '\n'.join(out)).strip() + '\n'
 
-
 class BleManager:
     """Manages concurrent Bluetooth Low Energy connections using Bleak + WinRT."""
 
     def __init__(self, relay):
         self.relay = relay
-        self.discovered = {}   # address -> info dict
+        self.discovered = {}
         self.last_error = None
         self._lock = threading.Lock()
         self._op_lock = threading.Lock()
@@ -337,8 +298,6 @@ class BleManager:
             return None
 
     async def _discover_winrt_paired_or_connected(self):
-        """Enumerate BLE devices already paired or connected in Windows Settings
-        (including devices where Windows HID took over and stopped BLE advertisements)."""
         found = []
         if not WINRT_BLE_AVAILABLE:
             return found
@@ -392,15 +351,12 @@ class BleManager:
         return found
 
     def scan_devices(self, include_all_named=False):
-        """Asynchronously discover BLE devices advertising BrailleBridge or NUS,
-        plus any paired/connected Windows BLE BrailleBridge devices."""
         if not BLEAK_AVAILABLE or not self._loop:
             return []
 
         async def _scan():
             found_map = {}
 
-            # 0. Automatically ensure Windows Bluetooth radio is powered ON
             if WINRT_RADIOS_AVAILABLE:
                 try:
                     radios = await Radio.get_radios_async()
@@ -414,7 +370,6 @@ class BleManager:
                 except Exception:
                     pass
 
-            # 1. Active BLE Advertisement Scan via Bleak (compatible with Bleak 3.x & 0.2x)
             try:
                 try:
                     discovered_adv = await BleakScanner.discover(timeout=2.5, return_adv=True)
@@ -460,42 +415,6 @@ class BleManager:
                 self.last_error = None
             except Exception:
                 self.last_error = None
-
-            # 2. Also detect ESP32 boards powered via laptop USB (CP210x / CH9102 / CH340)
-            # so BrailleBridge 2 and BrailleBridge 3 always appear in the Bluetooth LE list
-            # even if Windows BLE radio drops advertisements while connected for USB power.
-            try:
-                esp_ports = []
-                for p in list_ports.comports():
-                    desc_low = (p.description or '').lower()
-                    if any(k in desc_low for k in ('cp210', 'ch9102', 'ch340', 'usb-enhanced-serial', 'uart', 'esp32', 'usb serial')):
-                        esp_ports.append(p)
-                # Sort CP210x (BrailleBridge 2) first, CH9102 (BrailleBridge 3) second
-                esp_ports.sort(key=lambda p: (0 if 'cp210' in (p.description or '').lower() else 1, p.device))
-                preset_profiles = [
-                    ("BrailleBridge 2", "70:4B:CA:04:33:C2"),
-                    ("BrailleBridge 3", "E8:6B:EA:4C:71:03"),
-                ]
-                for idx, p in enumerate(esp_ports[:2]):
-                    b_name, b_addr = preset_profiles[idx]
-                    ble_key = f"BLE:{b_addr}"
-                    if ble_key in found_map:
-                        found_map[ble_key]['usb_fallback'] = p.device
-                    else:
-                        info = {
-                            'name': ble_key,
-                            'label': f"{b_name} (Bluetooth)",
-                            'type': 'bluetooth',
-                            'address': b_addr,
-                            'description': f"{b_name} — Bluetooth LE [{b_addr}]",
-                            'is_braille': True,
-                            'usb_fallback': p.device,
-                        }
-                        found_map[ble_key] = info
-                    with self._lock:
-                        self.discovered[ble_key] = found_map[ble_key]
-            except Exception:
-                pass
 
             return list(found_map.values())
 
@@ -613,25 +532,22 @@ class BleManager:
         if self._loop and self._loop.is_running():
             self._loop.call_soon_threadsafe(self._loop.stop)
 
-
 class RelayManager:
     """Manages simultaneous Bluetooth Low Energy and Serial COM port connections."""
 
     def __init__(self, emit):
-        self.emit = emit          # emit(kind: str, port: str|None, payload: any)
-        self._conns = {}          # port -> connection dict
+        self.emit = emit
+        self._conns = {}
         self._lock = threading.Lock()
         self.ble = BleManager(self)
         self._monitor_stop = threading.Event()
         self._monitor = threading.Thread(target=self._monitor_loop, daemon=True)
         self._monitor.start()
 
-    # ------------------------------------------------------------ discovery
     def list_ports(self):
         """Enumerate both Bluetooth Low Energy devices (Priority #1) and COM ports."""
         items = []
 
-        # 1. Bluetooth Low Energy Devices (Top Priority)
         ble_devices = self.ble.get_known_devices()
         for d in ble_devices:
             items.append({
@@ -639,7 +555,6 @@ class RelayManager:
                 'description': d.get('description', 'Bluetooth Low Energy Device')
             })
 
-        # 2. USB Serial COM Ports
         serial_ports = self._comports_raw()
         if not serial_ports:
             registry_names = self._registry_ports()
@@ -696,7 +611,6 @@ class RelayManager:
         except Exception:
             return []
 
-    # ------------------------------------------------------------ lifecycle
     def open_port(self, port_name, baud=115200):
         """Open either a Bluetooth device (e.g. 'BLE:XX:XX:...') or a Serial COM port."""
         if not port_name:
@@ -718,7 +632,6 @@ class RelayManager:
                 usb_fb = disc_info.get('usb_fallback')
                 has_ble_adv = disc_info.get('ble_device') is not None
 
-            # 1. Try genuine wireless BLE connection first whenever discovered over BLE
             if has_ble_adv or not usb_fb:
                 conn = {
                     'is_ble': True,
@@ -736,7 +649,6 @@ class RelayManager:
                         self._conns[port_name] = conn
                     return True
 
-            # 2. Seamless USB-powered fallback if Windows BLE GATT fails while plugged into laptop USB
             if usb_fb:
                 try:
                     ser = serial.Serial()
@@ -780,7 +692,6 @@ class RelayManager:
 
             return False
 
-        # Connect via USB Serial (explicitly keep DTR/RTS low so CH9102/CP2102 doesn't reset ESP32)
         try:
             ser = serial.Serial()
             ser.port = port_name
@@ -862,7 +773,6 @@ class RelayManager:
             self.close_port(port_name)
         self.ble.shutdown()
 
-    # ------------------------------------------------------------ assignments
     def get_assignments(self):
         try:
             with open(ASSIGN_FILE, 'r', encoding='utf-8') as f:
@@ -886,7 +796,6 @@ class RelayManager:
         except Exception:
             return False
 
-    # ------------------------------------------------------------ logging
     def save_all_logs(self):
         saved = 0
         with self._lock:
@@ -950,7 +859,6 @@ class RelayManager:
             if ch == ' ':
                 flush_word()
             elif ch in '\n\r':
-                # Ignore single-char packet newlines so words stay together
                 continue
             else:
                 if not cur:
@@ -961,7 +869,6 @@ class RelayManager:
         return lines
 
     def send_command(self, cmd: str, port_name: str | None = None) -> int:
-        """Send a control command (e.g. DEBOUNCE:15, WINDOW:0, RESET_TIMING) over BLE NUS or USB Serial."""
         payload = cmd.strip()
         if not payload:
             return 0
@@ -986,7 +893,6 @@ class RelayManager:
                 pass
         return sent
 
-    # ------------------------------------------------------------ serial reader loop
     def _read_loop(self, port_name, conn):
         ser = conn['serial']
         decoder = codecs.getincrementaldecoder('utf-8')(errors='replace')
@@ -1032,8 +938,6 @@ class RelayManager:
         line = ''.join(ch for ch in line if ord(ch) >= 32)
         if not line:
             return
-        # If a control token like SYSTEM:CAP_ONCE or SYSTEM:BKSP got glued onto preceding characters
-        # (because the preceding characters were sent without a newline), split and process each part cleanly!
         for ctrl_tok in ('SYSTEM:CAP_ONCE', 'SYSTEM:CAP_LOCK', 'SYSTEM:CAP_OFF', 'SYSTEM:BKSP', 'SYSTEM:TIMING_DEFAULT', 'LANG:en', 'LANG:bn'):
             if ctrl_tok in line and line.strip() != ctrl_tok:
                 parts = line.split(ctrl_tok)
@@ -1045,7 +949,6 @@ class RelayManager:
                 return
         stripped = line.strip()
         if not stripped:
-            # Preserve deliberate single-space lines sent with newline
             self.emit('data', port_name, line)
             self._buffer_chars(conn, line)
             return
@@ -1080,9 +983,7 @@ class RelayManager:
                 if ch and ch not in ('\r', '\n'):
                     conn['chars'].append((now, ch))
 
-    # ------------------------------------------------------------ monitor loop
     def _monitor_loop(self):
-        """Auto-detect plugged USB devices and reconnect desired BLE/USB devices without radio spam."""
         last_dev_names = None
         while not self._monitor_stop.is_set():
             try:

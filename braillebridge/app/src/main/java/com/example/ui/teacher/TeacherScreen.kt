@@ -87,7 +87,6 @@ fun TeacherScreen(
     ) {
         var studentInputName by remember { mutableStateOf("") }
 
-        // CLASSROOM ROSTER CARD: Header row + Add student input row
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(20.dp),
@@ -95,7 +94,7 @@ fun TeacherScreen(
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
-                // Row 1 (Header): Title & Stats on left, Export All & Clear All on right
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -159,7 +158,6 @@ fun TeacherScreen(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                // Row 2 (Add Student Input): OutlinedTextField + Add button side-by-side
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -206,7 +204,6 @@ fun TeacherScreen(
             }
         }
 
-        // Student Roster Avatar Strip
         if (students.isNotEmpty()) {
             Spacer(modifier = Modifier.height(12.dp))
 
@@ -225,7 +222,6 @@ fun TeacherScreen(
 
         Spacer(modifier = Modifier.height(14.dp))
 
-        // Student Feed Cards Grid
         if (students.isEmpty()) {
             Box(
                 modifier = Modifier
@@ -293,7 +289,6 @@ fun TeacherScreen(
         }
     }
 
-    // Confirm Delete Dialog
     studentToDelete?.let { student ->
         AlertDialog(
             onDismissRequest = { studentToDelete = null },
@@ -322,7 +317,6 @@ fun TeacherScreen(
         )
     }
 
-    // Confirm Clear All Dialog
     if (showClearAllConfirm) {
         AlertDialog(
             onDismissRequest = { showClearAllConfirm = false },
@@ -430,7 +424,7 @@ fun StudentFeedCard(
         border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            // Card Header
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -512,7 +506,6 @@ fun StudentFeedCard(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Body: Live stream text
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -541,7 +534,6 @@ fun StudentFeedCard(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Chord bar: 6 mini dots + 0b... + char count
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -579,7 +571,7 @@ fun StudentFeedCard(
 
             if (!isExamMode) {
                 Spacer(modifier = Modifier.height(10.dp))
-                // Per-card action buttons: Preview · Expand · Test · Export · Clear
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)

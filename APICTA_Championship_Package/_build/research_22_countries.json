@@ -1,0 +1,1565 @@
+{
+  "metadata": {
+    "generated_utc": "2026-11-30T18:10:00Z",
+    "generated_by": "Spec Miner M1 (spec_miner_m1_apac)",
+    "authoritative_reconciliations_source": "c:/Projects/braile_bridge/PROJECT.md",
+    "original_request_scope": "R3: 22 Asia-Pacific economies + Slide 2 primary problem/literacy citations",
+    "zero_fabrication_policy": "All external metrics verified via live tool fetches (World Bank API, IAPB Vision Atlas Knack API, WHO, NIH/PMC, WIPO, APICTA, C&SD HK, Taiwan MOI/MOHW, Perkins World Braille Usage, WorldStandards, and direct partner websites).",
+    "currency_and_age_scope_notes": {
+      "world_bank_population": "Indicator SP.POP.TOTL (last updated 2026-11-11); 2025 total population with 2024 companion figure for 21 economies. Taiwan sourced from Taiwan MOI Household Registration (Dec 2025 & Dec 2024).",
+      "iapb_vision_atlas_gbd_2020": "IAPB Vision Atlas Chart_37 (object_id=37, cross-checked against object_id=38 year=2020) derived from GBD 2019 / VLEG 2020 estimates, ALL AGES, Total (both sexes). Reports crude prevalence (%), age-standardized prevalence (%), and estimated numbers affected for Blindness, Moderate-to-Severe Vision Impairment (MSVI), Mild VI, and Near VI (uncorrected presbyopia). Hong Kong is absent from IAPB dropdown and sourced from HKSAR C&SD Special Topics Report No. 63 (2020 survey, published Dec 2021)."
+    },
+    "apac_aggregate_summary": {
+      "economies_count": 22,
+      "total_population_2025": 4290373144,
+      "iapb_2020_blindness_21_economies": 27472641,
+      "iapb_2020_msvi_21_economies": 183362839,
+      "combined_blindness_plus_msvi_plus_hk_seeing_difficulty": 210883080,
+      "apicta_current_member_economies_count": 15,
+      "marrakesh_active_parties_or_extended_count": 16
+    }
+  },
+  "slide2_problem_citations": {
+    "who_blindness_fact_sheet_2026": {
+      "title": "Blindness and vision impairment",
+      "publisher": "World Health Organization (WHO)",
+      "publication_date": "2026-02-10",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment",
+      "verified_metrics": {
+        "global_total_vision_impairment": "At least 2.2 billion people have a near or distance vision impairment",
+        "preventable_or_unaddressed_total": "At least 1 billion people (almost half)",
+        "unaddressed_breakdown": {
+          "cataract_million": 94.0,
+          "refractive_error_million": 88.4,
+          "age_related_macular_degeneration_million": 8.0,
+          "glaucoma_million": 7.7,
+          "diabetic_retinopathy_million": 3.9,
+          "presbyopia_unaddressed_near_million": 826.0
+        },
+        "lmic_disparity": "Prevalence of distance vision impairment in low- and middle-income regions is estimated to be 4 times higher than in high-income regions",
+        "access_gaps": "2 out of 3 people in low-income countries needing eyeglasses lack them; 1 in 2 globally needing cataract surgery have not received it",
+        "annual_global_productivity_loss_usd_ppp": "US$ 411 billion annually (citing Burton et al., 2021 Lancet Global Health Commission)",
+        "who_world_report_on_vision_2019_funding_gap": "US$ 25 billion estimated cost to address the backlog of 1 billion people (WHO World Report on Vision, 2019)"
+      }
+    },
+    "gbd_2020_global_vleg": {
+      "title": "Trends in prevalence of blindness and distance and near vision impairment over 30 years: an analysis for the Global Burden of Disease Study",
+      "authors": "GBD 2019 Blindness and Vision Impairment Collaborators; Vision Loss Expert Group (VLEG) / Bourne RRA et al.",
+      "journal": "The Lancet Global Health. 2021;9(2):e130-e143",
+      "pmcid": "PMC7820390",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7820390/",
+      "verified_metrics_2020": {
+        "global_blindness_million": 43.3,
+        "global_blindness_95_ui_million": "37.6 to 48.4",
+        "global_blindness_crude_per_1000": 5.49,
+        "global_msvi_million": 295.0,
+        "global_msvi_95_ui_million": "267 to 325",
+        "global_msvi_crude_per_1000": 37.4,
+        "global_mild_vi_million": 258.0,
+        "global_uncorrected_presbyopia_million": 510.0,
+        "forecast_2050_blindness_million": 61.0,
+        "forecast_2050_msvi_million": 474.0,
+        "south_asia_age50plus_age_std_blindness_per_1000": 35.3,
+        "south_asia_age50plus_age_std_msvi_per_1000": 229.0,
+        "high_income_asia_pacific_age50plus_age_std_blindness_per_1000": 4.24,
+        "australasia_age50plus_age_std_blindness_per_1000": 4.87
+      }
+    },
+    "gbd_2020_south_asia_vleg": {
+      "title": "Prevalence of Vision Loss in South and Central Asia in 2020: Magnitude and Temporal Trends",
+      "authors": "Vision Loss Expert Group of the Global Burden of Disease Study and GBD 2019 Blindness and Vision Impairment Collaborators",
+      "journal": "Ophthalmic Epidemiology (2024)",
+      "pmid": "39637401",
+      "doi": "10.1080/09286586.2024.2374934",
+      "url": "https://doi.org/10.1080/09286586.2024.2374934",
+      "verified_metrics_2020": {
+        "south_asia_blindness_million": 11.94,
+        "south_asia_msvi_million": 96.22,
+        "combined_south_asia_blindness_plus_msvi_million": 108.16
+      }
+    },
+    "nfb_braille_literacy_crisis_2009": {
+      "title": "The Braille Literacy Crisis in America: Facing the Truth, Reversing the Trend, Empowering the Blind",
+      "publisher": "National Federation of the Blind (NFB) Jernigan Institute",
+      "publication_date": "2009-03-26",
+      "url": "https://nfb.org/images/nfb/documents/pdf/braille_literacy_report_web.pdf",
+      "verified_metrics": {
+        "us_legally_blind_population": "1.3 million (estimated)",
+        "braille_readers_among_legally_blind_pct": "<10% (fewer than 10 percent of the 1.3 million legally blind Americans are Braille readers)",
+        "blind_children_learning_braille_pct": "~10% (only about 10% learning Braille; nearly 90% of blind children in America not learning to read and write Braille)",
+        "blind_adult_unemployment_pct": "~70%",
+        "braille_readers_among_employed_blind_adults_pct": "~90% (about 90% of employed blind individuals are Braille readers)"
+      },
+      "cross_citation_note": "Peer-reviewed cross-check via Toussaint & Tiger (2010), J Appl Behav Anal 43(2):181-194 (PMC2884344, https://pmc.ncbi.nlm.nih.gov/articles/PMC2884344/), which cites National Braille Press (Brittain, 2007): 12% of 1.3M legally blind Americans read Braille vs 50% in the 1960s, alongside NFB (2009)."
+    },
+    "ryles_1996_braille_employment": {
+      "citation": "Ryles, R. (1996). The impact of braille reading skills on employment, income, education, and reading habits. Journal of Visual Impairment & Blindness, 90(3), 219-226.",
+      "accessible_secondary_reference_url": "https://nfb.org/images/nfb/documents/pdf/braille_literacy_report_web.pdf",
+      "verified_metrics": {
+        "unemployment_braille_reading_group_pct": 44,
+        "unemployment_print_reading_group_pct": 77,
+        "employment_implied_pct": "56% employed (childhood Braille readers) vs 23% employed (low-vision print readers)"
+      }
+    },
+    "bangladesh_local_evidence": {
+      "national_adult_survey_bmj_open_2022": {
+        "title": "Prevalence of blindness and its determinants in Bangladeshi adult population: results from a national cross-sectional survey",
+        "journal": "BMJ Open (2022)",
+        "pmcid": "PMC8977819",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8977819/",
+        "verified_metrics": {
+          "sample_size_adults_40_plus": 6391,
+          "rural_share_pct": 69.9,
+          "mean_age_years": "54.3 (SD 11.2)",
+          "age_std_blindness_prevalence_best_corrected_pct": "1.0% (95% CI 0.5% to 1.4%)",
+          "age_std_low_vision_prevalence_best_corrected_pct": "12.1% (95% CI 10.5% to 13.8%)"
+        }
+      },
+      "education_and_braille_access_tbs_2025": {
+        "title": "Left behind in the dark: The struggles of visually impaired students in Bangladesh",
+        "publisher": "The Business Standard (citing Bangladesh Bureau of Statistics / UNICEF National Survey on Persons with Disabilities 2021)",
+        "publication_date": "2025-04-23",
+        "url": "https://www.tbsnews.net/features/panorama/left-behind-dark-struggles-visually-impaired-students-bangladesh-1124151",
+        "verified_metrics": {
+          "disabled_children_not_enrolled_pct": "60% of children with disabilities are not enrolled in any form of education",
+          "enrolled_primary_attendance_pct": "65% of enrolled children with disabilities attend primary school",
+          "enrolled_secondary_progression_pct": "35% progress to secondary school",
+          "braille_book_cost_multiplier": "3x cost of normal print textbooks (e.g., Tk 100 normal book vs ~Tk 300 Braille book)",
+          "bangla_braille_system_freeze": "No official update to Bangladesh Braille since 1994 (30+ years; missing STEM notations like omega, phi, graphs, tables; Nov 2024 approved notations not yet printed in textbooks as of Apr 2025)"
+        }
+      }
+    }
+  },
+  "bb1_platform_extensibility_reference": {
+    "firmware_file": "c:/Projects/braile_bridge/braile/braile.ino",
+    "firmware_version": "v2.1 (2026-11-20)",
+    "chord_struct": "struct BrailleEntry { uint8_t chord; const char* english; const char* bangla; };",
+    "chord_encoding": "6-bit bitmask across Perkins keys Dots 1-6 (GPIOs 14,12,13,27,26,25), Space=33, Shift=32, 15ms debounce, decode-on-release (DEFAULT_WINDOW_MS=0)",
+    "transport_protocol": "BLE HID for ASCII (<0x80), BLE Nordic UART Service (NUS) + USB Serial (115200 baud) for full UTF-8 multi-byte Unicode scripts",
+    "pcb_v4_file": "c:/Projects/braile_bridge/pcb_design_v4/braile_bridge/braile_bridge.kicad_pcb",
+    "pcb_v4_specs": "66.0 x 52.0 x 1.2 mm, 15 nets, 31 vias, 71 connector/component pins, 0 ERC/DRC errors",
+    "power_selector_jp1_j5": {
+      "jp1_1_2": "AA direct <= 6.5V to ESP32 5V/VIN (standard 3x-4x AA battery pack)",
+      "jp1_2_3": "5V boost/buck-boost via J5 [1:VIN, 2:GND, 3:VOUT, 4:EN(NC)] using Pololu S9V11F5 (3-16V wide input: 2x AA cells, 3.7V Li-ion/18650, or 5V/9V/12V solar/DC adapter)",
+      "charging_note": "Compatible with standard 5V USB Type-C / power-bank supply regardless of national mains voltage (100V-240V) or plug geometry"
+    },
+    "unit_economics_usd": {
+      "retail_list_price": 30.0,
+      "weighted_average_asp": 28.5,
+      "bom_parts_cost": 12.0,
+      "landed_unit_cost": 15.0,
+      "impact_fund_allocation": "70% of surplus reinvested to subsidize low-income blind learners"
+    }
+  },
+  "countries": [
+    {
+      "country": "Bangladesh",
+      "region": "South Asia",
+      "entry_tier": "Tier 1 Priority",
+      "tier_rationale": "Home validation market (BMJ Open 2022 + TBS 2025), 8.43M blind+MSVI, native Bangla/English firmware already built, active APICTA member (BIIN).",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 175686899,
+        "year_secondary": 2024,
+        "count_secondary": 173562364,
+        "source_name": "World Bank Open Data — Indicator SP.POP.TOTL (lastupdated 2026-11-11)",
+        "source_url": "https://api.worldbank.org/v2/country/BGD/indicator/SP.POP.TOTL?format=json&mrv=2"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "All ages, Total (both sexes)",
+        "blindness_count": 948295,
+        "blindness_crude_pct": 0.6,
+        "blindness_age_std_pct": 0.8,
+        "msvi_count": 7478869,
+        "msvi_crude_pct": 4.6,
+        "msvi_age_std_pct": 5.5,
+        "combined_blindness_plus_msvi_count": 8427164,
+        "mild_vi_count": 4223460,
+        "mild_vi_crude_pct": 2.6,
+        "near_vi_uncorrected_presbyopia_count": 13965756,
+        "near_vi_crude_pct": 8.7,
+        "source_name": "IAPB Vision Atlas (Chart_37 / GBD 2019-VLEG 2020 all-age dataset)",
+        "source_url": "https://visionatlas.iapb.org/country-data/bangladesh/"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["Bengali (Bangla)", "English"],
+        "official_braille_scripts": ["Bengali Braille (Bharati Braille family)", "Unified English Braille (UEB)"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "NATIVE READY IN v2.1: braile.ino brailleDict[] + banglaShiftMap[] already maps 6-bit chords directly to both UEB ASCII and Bharati Bengali UTF-8 via BLE NUS / USB Serial; adding 2024 NCTB STEM symbols requires only adding chord entries to banglaShiftMap[]."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Contracting Party (Acceded)",
+        "date": "2022-09-26 (in force 2022-12-26)",
+        "source_url": "https://www.wipo.int/treaties/en/ip/marrakesh/summary_marrakesh.html"
+      },
+      "apicta_membership": {
+        "member_economy": true,
+        "member_org": "Bangladesh Innovation and ICT Network (BIIN)",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "230 V",
+        "frequency_hz": "50 Hz",
+        "plug_types": "A / C / D / M / G (universal sockets prevalent)",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 99.6,
+        "year": 2024,
+        "source_name": "World Bank Open Data — Indicator EG.ELC.ACCS.RU.ZS (% of rural population with access to electricity)",
+        "source_url": "https://api.worldbank.org/v2/country/BGD/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=3",
+        "bb1_pcb_adaptability": "Dual-mode ready: JP1=1-2 runs directly on 3x-4x AA cells off-grid in rural districts; JP1=2-3 (S9V11F5 3-16V) supports 2x AA or 3.7V Li-ion/12V school solar backup during load-shedding."
+      },
+      "target_partner": {
+        "name": "Sightsavers Bangladesh / NCTB / BNSB",
+        "type": "International Eye Health NGO & National Curriculum Authority",
+        "url": "https://www.sightsavers.org/where-we-work/bangladesh/"
+      }
+    },
+    {
+      "country": "India",
+      "region": "South Asia",
+      "entry_tier": "Tier 1 Priority",
+      "tier_rationale": "Largest blind+MSVI burden in APAC (88.14M total: 9.17M blind + 78.96M MSVI), first country to ratify Marrakesh Treaty, Bharati Braille architecture synergy with BB1 Bangla.",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 1463865525,
+        "year_secondary": 2024,
+        "count_secondary": 1450935791,
+        "source_name": "World Bank Open Data — Indicator SP.POP.TOTL (lastupdated 2026-11-11)",
+        "source_url": "https://api.worldbank.org/v2/country/IND/indicator/SP.POP.TOTL?format=json&mrv=2"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "All ages, Total (both sexes)",
+        "blindness_count": 9172007,
+        "blindness_crude_pct": 0.6,
+        "blindness_age_std_pct": 0.9,
+        "msvi_count": 78963238,
+        "msvi_crude_pct": 5.6,
+        "msvi_age_std_pct": 6.6,
+        "combined_blindness_plus_msvi_count": 88135245,
+        "mild_vi_count": 49126234,
+        "mild_vi_crude_pct": 3.5,
+        "near_vi_uncorrected_presbyopia_count": 137694193,
+        "near_vi_crude_pct": 9.7,
+        "source_name": "IAPB Vision Atlas (Chart_37 / GBD 2019-VLEG 2020 all-age dataset)",
+        "source_url": "https://visionatlas.iapb.org/country-data/india/"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["Hindi", "Bengali", "Tamil", "Telugu", "Marathi", "English (official multi-lingual)"],
+        "official_braille_scripts": ["Bharati Braille (unified 6-dot standard for Devanagari, Bengali, Tamil, Telugu, etc.)", "Unified English Braille (UEB)"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "HIGH REUSE: Bharati Braille shares unified 6-bit phonetic dot assignments across Indian languages; existing braile.ino Bengali/English tables directly validate the multi-lingual BrailleEntry template, expandable to Hindi/Devanagari & Tamil UTF-8 arrays without PCB change."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Contracting Party (Ratified — first country globally)",
+        "date": "2014-06-24 (in force 2016-09-30)",
+        "source_url": "https://www.wipo.int/treaties/en/ip/marrakesh/summary_marrakesh.html"
+      },
+      "apicta_membership": {
+        "member_economy": false,
+        "member_org": "Not currently listed on APICTA Member Economies page (as of Nov 2026)",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "230 V",
+        "frequency_hz": "50 Hz",
+        "plug_types": "D / M (also Type C)",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 99.9,
+        "year": 2024,
+        "source_name": "World Bank Open Data — Indicator EG.ELC.ACCS.RU.ZS (% of rural population with access to electricity)",
+        "source_url": "https://api.worldbank.org/v2/country/IND/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=3",
+        "bb1_pcb_adaptability": "5V USB Type-C decouples BB1 from Type D/M sockets; JP1=2-3 S9V11F5 (3-16V) bridges intermittent rural voltage and 3.7V Li-ion/2x AA school kits."
+      },
+      "target_partner": {
+        "name": "National Association for the Blind (NAB India)",
+        "type": "National Blindness NGO",
+        "url": "https://www.nabindia.org.in/"
+      }
+    },
+    {
+      "country": "Indonesia",
+      "region": "Southeast Asia",
+      "entry_tier": "Tier 1 Priority",
+      "tier_rationale": "Highest crude blindness prevalence in SEA/APAC dataset (1.4% crude / 3.73M blind; 14.50M blind+MSVI), Latin-script zero-friction firmware fit, active APICTA member (ASPILUKI) and Marrakesh Party.",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 285721236,
+        "year_secondary": 2024,
+        "count_secondary": 283487931,
+        "source_name": "World Bank Open Data — Indicator SP.POP.TOTL (lastupdated 2026-11-11)",
+        "source_url": "https://api.worldbank.org/v2/country/IDN/indicator/SP.POP.TOTL?format=json&mrv=2"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "All ages, Total (both sexes)",
+        "blindness_count": 3733528,
+        "blindness_crude_pct": 1.4,
+        "blindness_age_std_pct": 1.8,
+        "msvi_count": 10770590,
+        "msvi_crude_pct": 4.1,
+        "msvi_age_std_pct": 4.8,
+        "combined_blindness_plus_msvi_count": 14504118,
+        "mild_vi_count": 11498098,
+        "mild_vi_crude_pct": 4.3,
+        "near_vi_uncorrected_presbyopia_count": 8902362,
+        "near_vi_crude_pct": 3.4,
+        "source_name": "IAPB Vision Atlas (Chart_37 / GBD 2019-VLEG 2020 all-age dataset)",
+        "source_url": "https://visionatlas.iapb.org/country-data/indonesia/"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["Indonesian (Bahasa Indonesia)"],
+        "official_braille_scripts": ["Indonesian Braille (2000 national standard, Latin 6-dot aligned)", "Arabic Braille (secondary religious use)"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "DIRECT ASCII COMPATIBILITY: Bahasa Indonesia uses standard 26 Latin letters without diacritics; BB1 English BrailleEntry ASCII BLE HID works near-out-of-the-box with minor local punctuation mapping."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Contracting Party (Ratified)",
+        "date": "2020-01-28 (in force 2020-04-28)",
+        "source_url": "https://www.wipo.int/treaties/en/ip/marrakesh/summary_marrakesh.html"
+      },
+      "apicta_membership": {
+        "member_economy": true,
+        "member_org": "ASPILUKI",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "230 V",
+        "frequency_hz": "50 Hz",
+        "plug_types": "C / F",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 99.7,
+        "year": 2024,
+        "source_name": "World Bank Open Data — Indicator EG.ELC.ACCS.RU.ZS (% of rural population with access to electricity)",
+        "source_url": "https://api.worldbank.org/v2/country/IDN/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=3",
+        "bb1_pcb_adaptability": "AA battery / 5V USB power + JP1=2-3 wide 3-16V buck-boost accommodates archipelago island grids and off-grid SLB special schools."
+      },
+      "target_partner": {
+        "name": "PERTUNI (Persatuan Tunanetra Indonesia)",
+        "type": "National Blind Organization (WBU Member)",
+        "url": "https://pertuni.or.id/"
+      }
+    },
+    {
+      "country": "Malaysia",
+      "region": "Southeast Asia",
+      "entry_tier": "Tier 1 Priority",
+      "tier_rationale": "Core ASEAN APICTA hub (PIKOM/MDEC), Marrakesh Party (2022), immediate English/Malay Latin firmware compatibility.",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 35977838,
+        "year_secondary": 2024,
+        "count_secondary": 35557673,
+        "source_name": "World Bank Open Data — Indicator SP.POP.TOTL (lastupdated 2026-11-11)",
+        "source_url": "https://api.worldbank.org/v2/country/MYS/indicator/SP.POP.TOTL?format=json&mrv=2"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "All ages, Total (both sexes)",
+        "blindness_count": 156807,
+        "blindness_crude_pct": 0.5,
+        "blindness_age_std_pct": 0.6,
+        "msvi_count": 1166751,
+        "msvi_crude_pct": 3.7,
+        "msvi_age_std_pct": 4.2,
+        "combined_blindness_plus_msvi_count": 1323558,
+        "mild_vi_count": 1307931,
+        "mild_vi_crude_pct": 4.1,
+        "near_vi_uncorrected_presbyopia_count": 1378955,
+        "near_vi_crude_pct": 4.3,
+        "source_name": "IAPB Vision Atlas (Chart_37 / GBD 2019-VLEG 2020 all-age dataset)",
+        "source_url": "https://visionatlas.iapb.org/country-data/malaysia/"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["Malay (Bahasa Melayu)", "English", "Mandarin", "Tamil"],
+        "official_braille_scripts": ["Malay Braille (Latin 6-dot)", "Unified English Braille (UEB)"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "DIRECT ASCII COMPATIBILITY: Bahasa Melayu Braille maps directly onto Latin 6-dot chords supported natively over BLE HID; optional Grade 2 Malay contraction lookup fits in ESP32 flash."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Contracting Party (Acceded)",
+        "date": "2022-06-30 (in force 2022-09-30)",
+        "source_url": "https://www.wipo.int/treaties/en/ip/marrakesh/summary_marrakesh.html"
+      },
+      "apicta_membership": {
+        "member_economy": true,
+        "member_org": "PIKOM / MDEC",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "230 V (240 V in practice)",
+        "frequency_hz": "50 Hz",
+        "plug_types": "G",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 100.0,
+        "year": 2024,
+        "source_name": "World Bank Open Data — Indicator EG.ELC.ACCS.RU.ZS (% of rural population with access to electricity)",
+        "source_url": "https://api.worldbank.org/v2/country/MYS/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=3",
+        "bb1_pcb_adaptability": "USB-C 5V & AA battery operation avoid Type G adapter dependency; 100% rural grid enables school charging stations with AA fallback."
+      },
+      "target_partner": {
+        "name": "Malaysian Association for the Blind (MAB)",
+        "type": "National Blindness NGO",
+        "url": "https://mab.org.my/"
+      }
+    },
+    {
+      "country": "Thailand",
+      "region": "Southeast Asia",
+      "entry_tier": "Tier 2 Scale",
+      "tier_rationale": "High MSVI burden (4.78M MSVI, 6.7% crude), active APICTA member (ATCI), Marrakesh Party (2019), straightforward Thai UTF-8 firmware extension.",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 71619863,
+        "year_secondary": 2024,
+        "count_secondary": 71668011,
+        "source_name": "World Bank Open Data — Indicator SP.POP.TOTL (lastupdated 2026-11-11)",
+        "source_url": "https://api.worldbank.org/v2/country/THA/indicator/SP.POP.TOTL?format=json&mrv=2"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "All ages, Total (both sexes)",
+        "blindness_count": 360065,
+        "blindness_crude_pct": 0.5,
+        "blindness_age_std_pct": 0.4,
+        "msvi_count": 4778458,
+        "msvi_crude_pct": 6.7,
+        "msvi_age_std_pct": 5.0,
+        "combined_blindness_plus_msvi_count": 5138523,
+        "mild_vi_count": 3854137,
+        "mild_vi_crude_pct": 5.4,
+        "near_vi_uncorrected_presbyopia_count": 5562783,
+        "near_vi_crude_pct": 7.8,
+        "source_name": "IAPB Vision Atlas (Chart_37 / GBD 2019-VLEG 2020 all-age dataset)",
+        "source_url": "https://visionatlas.iapb.org/country-data/thailand/"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["Thai"],
+        "official_braille_scripts": ["Thai Braille (6-dot alphabetic-syllabic with independent vowel cells)", "UEB"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "LOCALIZATION NEEDED (~1-2 weeks): Thai Braille uses 6-bit chords plus multi-cell vowel/tone combinations; extensible via UTF-8 Thai strings in BrailleEntry + mode toggle sent over BLE NUS / USB Serial."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Contracting Party (Acceded)",
+        "date": "2019-01-28 (in force 2019-04-28)",
+        "source_url": "https://www.wipo.int/treaties/en/ip/marrakesh/summary_marrakesh.html"
+      },
+      "apicta_membership": {
+        "member_economy": true,
+        "member_org": "ATCI",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "230 V",
+        "frequency_hz": "50 Hz",
+        "plug_types": "A / B / C / O",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 100.0,
+        "year": 2024,
+        "source_name": "World Bank Open Data — Indicator EG.ELC.ACCS.RU.ZS (% of rural population with access to electricity)",
+        "source_url": "https://api.worldbank.org/v2/country/THA/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=3",
+        "bb1_pcb_adaptability": "100% rural electrification + standard 5V USB / AA battery pack; JP1=1-2 suffices in most schools, JP1=2-3 enables field Li-ion packs."
+      },
+      "target_partner": {
+        "name": "Thailand Association of the Blind (TAB)",
+        "type": "National Blind Organization (WBU Member)",
+        "url": "https://www.tab.or.th/"
+      }
+    },
+    {
+      "country": "Vietnam",
+      "region": "Southeast Asia",
+      "entry_tier": "Tier 2 Scale",
+      "tier_rationale": "101.6M population, 4.30M blind+MSVI, active APICTA member (VINASA), Marrakesh Party (2023), strong NGO AT partner (VBA).",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 101598527,
+        "year_secondary": 2024,
+        "count_secondary": 100987686,
+        "source_name": "World Bank Open Data — Indicator SP.POP.TOTL (lastupdated 2026-11-11)",
+        "source_url": "https://api.worldbank.org/v2/country/VNM/indicator/SP.POP.TOTL?format=json&mrv=2"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "All ages, Total (both sexes)",
+        "blindness_count": 522949,
+        "blindness_crude_pct": 0.5,
+        "blindness_age_std_pct": 0.6,
+        "msvi_count": 3774521,
+        "msvi_crude_pct": 3.8,
+        "msvi_age_std_pct": 4.1,
+        "combined_blindness_plus_msvi_count": 4297470,
+        "mild_vi_count": 4418984,
+        "mild_vi_crude_pct": 4.5,
+        "near_vi_uncorrected_presbyopia_count": 5312599,
+        "near_vi_crude_pct": 5.4,
+        "source_name": "IAPB Vision Atlas (Chart_37 / GBD 2019-VLEG 2020 all-age dataset)",
+        "source_url": "https://visionatlas.iapb.org/country-data/viet-nam/"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["Vietnamese"],
+        "official_braille_scripts": ["Vietnamese Braille (Latin 6-dot with pre-posed/combined vowel & tone dot assignments)", "UEB"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "MODERATE LOCALIZATION: Vietnamese uses UTF-8 Latin diacritics and 6 tones; extend BrailleEntry with Vietnamese UTF-8 chord/modifier sequence table sent via BLE NUS / USB Serial (or HID Telex/VNI)."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Contracting Party (Acceded)",
+        "date": "2022-12-06 (in force 2023-03-06)",
+        "source_url": "https://www.wipo.int/treaties/en/ip/marrakesh/summary_marrakesh.html"
+      },
+      "apicta_membership": {
+        "member_economy": true,
+        "member_org": "VINASA",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "230 V",
+        "frequency_hz": "50 Hz",
+        "plug_types": "A / B / C",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 100.0,
+        "year": 2024,
+        "source_name": "World Bank Open Data — Indicator EG.ELC.ACCS.RU.ZS (% of rural population with access to electricity)",
+        "source_url": "https://api.worldbank.org/v2/country/VNM/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=3",
+        "bb1_pcb_adaptability": "100% rural electrification; standard USB-C 5V / AA portability fits provincial blind schools and Sao Mai digital labs."
+      },
+      "target_partner": {
+        "name": "Vietnam Blind Association (Hoi Nguoi Mu Viet Nam)",
+        "type": "National Blind Organization (WBU Member)",
+        "url": "https://hnmvn.vn/"
+      }
+    },
+    {
+      "country": "Sri Lanka",
+      "region": "South Asia",
+      "entry_tier": "Tier 2 Scale",
+      "tier_rationale": "APICTA founding-era active member (BCS/FITIS), early Marrakesh Party (2016), English/Tamil/Sinhala Bharati-adjacent script synergy.",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 21756000,
+        "year_secondary": 2024,
+        "count_secondary": 21916000,
+        "source_name": "World Bank Open Data — Indicator SP.POP.TOTL (lastupdated 2026-11-11)",
+        "source_url": "https://api.worldbank.org/v2/country/LKA/indicator/SP.POP.TOTL?format=json&mrv=2"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "All ages, Total (both sexes)",
+        "blindness_count": 89397,
+        "blindness_crude_pct": 0.4,
+        "blindness_age_std_pct": 0.4,
+        "msvi_count": 1290743,
+        "msvi_crude_pct": 5.9,
+        "msvi_age_std_pct": 5.2,
+        "combined_blindness_plus_msvi_count": 1380140,
+        "mild_vi_count": 1091956,
+        "mild_vi_crude_pct": 5.0,
+        "near_vi_uncorrected_presbyopia_count": 1390624,
+        "near_vi_crude_pct": 6.4,
+        "source_name": "IAPB Vision Atlas (Chart_37 / GBD 2019-VLEG 2020 all-age dataset)",
+        "source_url": "https://visionatlas.iapb.org/country-data/sri-lanka/"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["Sinhala", "Tamil", "English"],
+        "official_braille_scripts": ["Sinhala Braille", "Tamil Braille (Bharati family)", "UEB"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "HIGH REUSE: English UEB built-in; Tamil & Sinhala 6-bit chord arrays slot directly into BrailleEntry UTF-8 structure over BLE NUS / USB Serial."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Contracting Party (Acceded)",
+        "date": "2016-10-05 (in force 2017-01-05)",
+        "source_url": "https://www.wipo.int/treaties/en/ip/marrakesh/summary_marrakesh.html"
+      },
+      "apicta_membership": {
+        "member_economy": true,
+        "member_org": "BCS Sri Lanka Section / FITIS",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "230 V",
+        "frequency_hz": "50 Hz",
+        "plug_types": "G",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 100.0,
+        "year": 2024,
+        "source_name": "World Bank Open Data — Indicator EG.ELC.ACCS.RU.ZS (% of rural population with access to electricity)",
+        "source_url": "https://api.worldbank.org/v2/country/LKA/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=3",
+        "bb1_pcb_adaptability": "100% rural access; dual AA / JP1=2-3 S9V11F5 provides blackout resilience during economic/power disruptions."
+      },
+      "target_partner": {
+        "name": "Sri Lanka Federation of the Visually Handicapped (SLFVH)",
+        "type": "National Blind Organization",
+        "url": "https://www.slfvh.org/"
+      }
+    },
+    {
+      "country": "Pakistan",
+      "region": "South Asia",
+      "entry_tier": "Tier 1 Priority",
+      "tier_rationale": "2nd largest South Asia burden (10.26M blind+MSVI, 1.5% age-std blindness), strong APICTA member (P@SHA), newest APAC Marrakesh Party (June 2024).",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 255219554,
+        "year_secondary": 2024,
+        "count_secondary": 251269164,
+        "source_name": "World Bank Open Data — Indicator SP.POP.TOTL (lastupdated 2026-11-11)",
+        "source_url": "https://api.worldbank.org/v2/country/PAK/indicator/SP.POP.TOTL?format=json&mrv=2"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "All ages, Total (both sexes)",
+        "blindness_count": 1755867,
+        "blindness_crude_pct": 0.8,
+        "blindness_age_std_pct": 1.5,
+        "msvi_count": 8501090,
+        "msvi_crude_pct": 3.8,
+        "msvi_age_std_pct": 6.0,
+        "combined_blindness_plus_msvi_count": 10256957,
+        "mild_vi_count": 5984570,
+        "mild_vi_crude_pct": 2.6,
+        "near_vi_uncorrected_presbyopia_count": 10091369,
+        "near_vi_crude_pct": 4.5,
+        "source_name": "IAPB Vision Atlas (Chart_37 / GBD 2019-VLEG 2020 all-age dataset)",
+        "source_url": "https://visionatlas.iapb.org/country-data/pakistan/"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["Urdu", "English", "Punjabi / Sindhi"],
+        "official_braille_scripts": ["Urdu Braille (independent Arabic-script 6-dot standard, distinct from Indian Bharati Urdu)", "UEB"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "HIGH PRIORITY EXTENSION: English UEB already native; Urdu Braille maps 6-bit chords to RTL Arabic-script Unicode letters/digraphs in BrailleEntry UTF-8 over BLE NUS / USB Serial."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Contracting Party (Acceded)",
+        "date": "2024-03-12 (in force 2024-06-12)",
+        "source_url": "https://www.wipo.int/treaties/en/ip/marrakesh/summary_marrakesh.html"
+      },
+      "apicta_membership": {
+        "member_economy": true,
+        "member_org": "P@SHA",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "230 V",
+        "frequency_hz": "50 Hz",
+        "plug_types": "C / D (universal sockets prevalent)",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 94.0,
+        "year": 2024,
+        "source_name": "World Bank Open Data — Indicator EG.ELC.ACCS.RU.ZS (% of rural population with access to electricity)",
+        "source_url": "https://api.worldbank.org/v2/country/PAK/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=3",
+        "bb1_pcb_adaptability": "CRITICAL RURAL FIT: 94.0% rural electrification (6% unserved rural population) + frequent load-shedding makes JP1=1-2 AA pack and JP1=2-3 S9V11F5 (3-16V solar/Li-ion) essential."
+      },
+      "target_partner": {
+        "name": "Pakistan Association of the Blind (PAB)",
+        "type": "National Blind Organization (WBU Member)",
+        "url": "https://pabsindh.org/"
+      }
+    },
+    {
+      "country": "Nepal",
+      "region": "South Asia",
+      "entry_tier": "Tier 2 Scale",
+      "tier_rationale": "APICTA member (NAS-IT), shared Bharati/Devanagari firmware architecture, high near-VI burden (15.2% crude), critical off-grid $28.50 affordability fit.",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 29618118,
+        "year_secondary": 2024,
+        "count_secondary": 29651054,
+        "source_name": "World Bank Open Data — Indicator SP.POP.TOTL (lastupdated 2026-11-11)",
+        "source_url": "https://api.worldbank.org/v2/country/NPL/indicator/SP.POP.TOTL?format=json&mrv=2"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "All ages, Total (both sexes)",
+        "blindness_count": 100250,
+        "blindness_crude_pct": 0.3,
+        "blindness_age_std_pct": 0.5,
+        "msvi_count": 1230162,
+        "msvi_crude_pct": 4.0,
+        "msvi_age_std_pct": 5.1,
+        "combined_blindness_plus_msvi_count": 1330412,
+        "mild_vi_count": 730311,
+        "mild_vi_crude_pct": 2.4,
+        "near_vi_uncorrected_presbyopia_count": 4707533,
+        "near_vi_crude_pct": 15.2,
+        "source_name": "IAPB Vision Atlas (Chart_37 / GBD 2019-VLEG 2020 all-age dataset)",
+        "source_url": "https://visionatlas.iapb.org/country-data/nepal/"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["Nepali", "English"],
+        "official_braille_scripts": ["Nepali Braille (Devanagari / Bharati Braille family)", "UEB"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "HIGH REUSE: Nepali Devanagari Braille mirrors the exact Bharati matra/halant architecture already implemented for Bangla in braile.ino banglaShiftMap[]."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Signatory only (signed 2013-06-28; not yet ratified/acceded)",
+        "date": "2013-06-28 (signature only)",
+        "source_url": "https://www.wipo.int/treaties/en/ip/marrakesh/summary_marrakesh.html"
+      },
+      "apicta_membership": {
+        "member_economy": true,
+        "member_org": "NAS-IT",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "230 V",
+        "frequency_hz": "50 Hz",
+        "plug_types": "C / D / M (universal sockets common)",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 94.2,
+        "year": 2024,
+        "source_name": "World Bank Open Data — Indicator EG.ELC.ACCS.RU.ZS (% of rural population with access to electricity)",
+        "source_url": "https://api.worldbank.org/v2/country/NPL/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=3",
+        "bb1_pcb_adaptability": "IMPORTANT RURAL FIT: 94.2% rural electrification (5.8% rural unserved in mountain districts) directly validates AA off-grid battery (JP1=1-2) and S9V11F5 3-16V solar pack support (JP1=2-3)."
+      },
+      "target_partner": {
+        "name": "Nepal Association of the Blind (NAB Nepal)",
+        "type": "National Blind Organization (WBU Member)",
+        "url": "https://nabnepal.org/"
+      }
+    },
+    {
+      "country": "Philippines",
+      "region": "Southeast Asia",
+      "entry_tier": "Tier 2 Scale",
+      "tier_rationale": "116.8M population, 4.11M blind+MSVI, Marrakesh Party (2019), direct English/Filipino firmware fit, strong RBI school network.",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 116786962,
+        "year_secondary": 2024,
+        "count_secondary": 115843670,
+        "source_name": "World Bank Open Data — Indicator SP.POP.TOTL (lastupdated 2026-11-11)",
+        "source_url": "https://api.worldbank.org/v2/country/PHL/indicator/SP.POP.TOTL?format=json&mrv=2"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "All ages, Total (both sexes)",
+        "blindness_count": 500733,
+        "blindness_crude_pct": 0.5,
+        "blindness_age_std_pct": 0.7,
+        "msvi_count": 3606104,
+        "msvi_crude_pct": 3.3,
+        "msvi_age_std_pct": 4.4,
+        "combined_blindness_plus_msvi_count": 4106837,
+        "mild_vi_count": 4650746,
+        "mild_vi_crude_pct": 4.3,
+        "near_vi_uncorrected_presbyopia_count": 3058895,
+        "near_vi_crude_pct": 2.8,
+        "source_name": "IAPB Vision Atlas (Chart_37 / GBD 2019-VLEG 2020 all-age dataset)",
+        "source_url": "https://visionatlas.iapb.org/country-data/philippines/"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["Filipino (Tagalog)", "English"],
+        "official_braille_scripts": ["Filipino Braille (Latin 6-dot with local contractions)", "Unified English Braille (UEB)"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "DIRECT ASCII COMPATIBILITY: English UEB and base Filipino Latin letters work immediately via BLE HID; optional Filipino contraction table adds ~200 lines in ESP32 flash."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Contracting Party (Acceded)",
+        "date": "2019-03-18 (in force 2019-06-18)",
+        "source_url": "https://www.wipo.int/treaties/en/ip/marrakesh/summary_marrakesh.html"
+      },
+      "apicta_membership": {
+        "member_economy": false,
+        "member_org": "Not currently listed on APICTA Member Economies page (as of Nov 2026)",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "230 V",
+        "frequency_hz": "60 Hz",
+        "plug_types": "A / B / C",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 88.5,
+        "year": 2024,
+        "source_name": "World Bank Open Data — Indicator EG.ELC.ACCS.RU.ZS (% of rural population with access to electricity)",
+        "source_url": "https://api.worldbank.org/v2/country/PHL/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=3",
+        "bb1_pcb_adaptability": "HIGH ARCHIPELAGO FIT: Only 88.5% rural electrification in 2024 (11.5% rural unserved) + typhoon outages strongly favor JP1=1-2 AA cells and JP1=2-3 3-16V Li-ion/solar charging."
+      },
+      "target_partner": {
+        "name": "Resources for the Blind, Inc. (RBI Philippines)",
+        "type": "National Braille & Inclusive Education NGO",
+        "url": "https://blind.org.ph/"
+      }
+    },
+    {
+      "country": "China",
+      "region": "East Asia",
+      "entry_tier": "Tier 3 Localization",
+      "tier_rationale": "Massive scale (60.86M blind+MSVI), APICTA member (GDSIA) & Marrakesh Party (2022), placed in Tier 3 due to complex multi-cell Pinyin/Hanzi IME firmware R&D.",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 1406585000,
+        "year_secondary": 2024,
+        "count_secondary": 1408975000,
+        "source_name": "World Bank Open Data — Indicator SP.POP.TOTL (lastupdated 2026-11-11)",
+        "source_url": "https://api.worldbank.org/v2/country/CHN/indicator/SP.POP.TOTL?format=json&mrv=2"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "All ages, Total (both sexes)",
+        "blindness_count": 8917625,
+        "blindness_crude_pct": 0.6,
+        "blindness_age_std_pct": 0.5,
+        "msvi_count": 51941774,
+        "msvi_crude_pct": 3.6,
+        "msvi_age_std_pct": 2.8,
+        "combined_blindness_plus_msvi_count": 60859399,
+        "mild_vi_count": 57739869,
+        "mild_vi_crude_pct": 4.1,
+        "near_vi_uncorrected_presbyopia_count": 155743602,
+        "near_vi_crude_pct": 10.9,
+        "source_name": "IAPB Vision Atlas (Chart_37 / GBD 2019-VLEG 2020 all-age dataset)",
+        "source_url": "https://visionatlas.iapb.org/country-data/china/"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["Standard Mandarin (Putonghua)"],
+        "official_braille_scripts": ["Mainland Chinese Braille (Xianxing Mangwen — Pinyin initial + final + tone, 2-3 cells per syllable)", "Chinese Two-Cell Braille"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "MAJOR FIRMWARE LOCALIZATION: Requires stateful 2-3 cell chord buffer -> Pinyin -> UTF-8/IME conversion (via BLE NUS / USB Serial host bridge or on-chip Pinyin lexicon), rather than 1:1 BrailleEntry."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Contracting Party (Ratified)",
+        "date": "2022-02-05 (in force 2022-05-05)",
+        "source_url": "https://www.wipo.int/treaties/en/ip/marrakesh/summary_marrakesh.html"
+      },
+      "apicta_membership": {
+        "member_economy": true,
+        "member_org": "GDSIA",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "230 V",
+        "frequency_hz": "50 Hz",
+        "plug_types": "A / I",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 100.0,
+        "year": 2024,
+        "source_name": "World Bank Open Data — Indicator EG.ELC.ACCS.RU.ZS (% of rural population with access to electricity)",
+        "source_url": "https://api.worldbank.org/v2/country/CHN/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=3",
+        "bb1_pcb_adaptability": "100% rural electrification; standard 5V USB-C / AA operation matches classroom ICT setups without mains adapter variance."
+      },
+      "target_partner": {
+        "name": "China Disabled Persons' Federation (CDPF) / China Association of the Blind",
+        "type": "National Umbrella Federation",
+        "url": "https://www.cdpf.org.cn/"
+      }
+    },
+    {
+      "country": "Hong Kong",
+      "region": "East Asia",
+      "entry_tier": "Tier 3 Localization",
+      "tier_rationale": "Active APICTA member (HKCS), Marrakesh extended (2022), UEB immediate entry with Cantonese Braille multi-cell localization in Tier 3.",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 7498900,
+        "year_secondary": 2024,
+        "count_secondary": 7524100,
+        "source_name": "World Bank Open Data — Indicator SP.POP.TOTL (lastupdated 2026-11-11)",
+        "source_url": "https://api.worldbank.org/v2/country/HKG/indicator/SP.POP.TOTL?format=json&mrv=2"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "Total population (domestic households & residential institutions; excludes routine refractive error corrected by glasses)",
+        "blindness_count": null,
+        "blindness_crude_pct": null,
+        "blindness_age_std_pct": null,
+        "msvi_count": null,
+        "msvi_crude_pct": null,
+        "msvi_age_std_pct": null,
+        "combined_blindness_plus_msvi_count": 47600,
+        "combined_seeing_difficulty_prevalence_pct": 0.6,
+        "mild_vi_count": null,
+        "near_vi_uncorrected_presbyopia_count": null,
+        "note": "Hong Kong is absent from IAPB Vision Atlas country dropdown; official figure reports 47,600 persons (0.6% prevalence) with functional seeing difficulty per C&SD Special Topics Report No. 63 (Aug 2019 - Dec 2020 survey, published Dec 2021).",
+        "source_name": "Census and Statistics Department (HKSAR) — Special Topics Report No. 63 (Product Code C0000055)",
+        "source_url": "https://www.censtatd.gov.hk/en/EIndexbySubject.html?pcode=C0000055&scode=380"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["Cantonese (Traditional Chinese)", "English"],
+        "official_braille_scripts": ["Cantonese Braille (syllable initial + final + tone cell scheme)", "UEB"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "DUAL TRACK: English UEB works out-of-box; Cantonese Braille requires multi-cell phonetic buffer -> Jyutping/Traditional Chinese UTF-8 bridge over BLE NUS / USB Serial."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Applied via China ratification",
+        "date": "2022-05-05 (PRC territorial extension to HKSAR; aligned with HK Copyright Amendment Ordinance 2020)",
+        "source_url": "https://www.wipo.int/treaties/en/ip/marrakesh/summary_marrakesh.html"
+      },
+      "apicta_membership": {
+        "member_economy": true,
+        "member_org": "HKCS (Hong Kong Computer Society)",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "230 V",
+        "frequency_hz": "50 Hz",
+        "plug_types": "G",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 100.0,
+        "year": 2024,
+        "source_name": "World Bank Open Data — Indicator EG.ELC.ACCS.RU.ZS (% of rural population with access to electricity)",
+        "source_url": "https://api.worldbank.org/v2/country/HKG/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=3",
+        "bb1_pcb_adaptability": "100% urban/rural electrification; USB-C 5V & JP1=1-2 AA portable form factor fits university & HKSB assistive hubs."
+      },
+      "target_partner": {
+        "name": "The Hong Kong Society for the Blind (HKSB)",
+        "type": "Territory-wide Blindness Service NGO",
+        "url": "https://www.hksb.org.hk/en/"
+      }
+    },
+    {
+      "country": "Taiwan",
+      "region": "East Asia",
+      "entry_tier": "Tier 3 Localization",
+      "tier_rationale": "Active APICTA member (TCA), domestic Copyright Act Art. 53 coverage, placed in Tier 3 for Zhuyin/Bopomofo firmware localization.",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 23299132,
+        "year_secondary": 2024,
+        "count_secondary": 23400220,
+        "source_name": "Taiwan Ministry of the Interior (MOI) Dept. of Household Registration (Dec 2025 / Dec 2024)",
+        "source_url": "https://www.ris.gov.tw/app/en"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "All ages, Total (both sexes)",
+        "blindness_count": 5794,
+        "blindness_crude_pct": 0.0,
+        "blindness_age_std_pct": 0.0,
+        "msvi_count": 552093,
+        "msvi_crude_pct": 2.3,
+        "msvi_age_std_pct": 1.5,
+        "combined_blindness_plus_msvi_count": 557887,
+        "mild_vi_count": 640590,
+        "mild_vi_crude_pct": 2.7,
+        "near_vi_uncorrected_presbyopia_count": 2596063,
+        "near_vi_crude_pct": 11.0,
+        "national_registry_note": "Taiwan MOHW domestic registry separately records nearly 55,000 certified persons with visual impairment under disability welfare criteria; IAPB/GBD 2020 models all-age prevalence at 5,794 blind (0.0% rounded) and 552,093 MSVI (2.3% crude).",
+        "source_name": "IAPB Vision Atlas (Chart_37 / GBD 2019-VLEG 2020 all-age dataset)",
+        "source_url": "https://visionatlas.iapb.org/country-data/taiwan-province-of-china/"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["Mandarin Chinese (Traditional)", "Taiwanese"],
+        "official_braille_scripts": ["Taiwanese Mandarin Braille (Zhuyin Fuhao / Bopomofo-based 6-dot syllable cells)", "UEB"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "LOCALIZATION NEEDED: Distinct from Mainland Pinyin; maps 6-bit chords to Bopomofo phonetic cells + tone indicator requiring multi-cell Zhuyin->UTF-8 bridge."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Non-WIPO party (domestic equivalent: Copyright Act Art. 53 print-disability exception)",
+        "date": "Copyright Act Art. 53 in force domestically",
+        "source_url": "https://www.tipo.gov.tw/"
+      },
+      "apicta_membership": {
+        "member_economy": true,
+        "member_org": "TCA (Taipei Computer Association) as Chinese Taipei",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "110 V",
+        "frequency_hz": "60 Hz",
+        "plug_types": "A / B",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 100.0,
+        "year": 2024,
+        "source_name": "Taiwan Power / national universal grid standard (World Bank Taiwan series N/A; 110V/60Hz island-wide grid)",
+        "source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "bb1_pcb_adaptability": "GRID-INDEPENDENT ADVANTAGE: 110V 60Hz Type A/B differs from 230V APAC standard, which USB-C 5V / AA battery PCB v4 handles effortlessly with zero regional power redesign."
+      },
+      "target_partner": {
+        "name": "Taiwan Foundation for the Blind (TFB)",
+        "type": "National Blindness Foundation",
+        "url": "https://www.tfb.org.tw/"
+      }
+    },
+    {
+      "country": "Singapore",
+      "region": "Southeast Asia",
+      "entry_tier": "Tier 3 Localization",
+      "tier_rationale": "Mature high-income city-state with early Marrakesh accession (2015); strong fit for institutional UEB + multilingual classroom pilots alongside ANZ/EA.",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 6111175,
+        "year_secondary": 2024,
+        "count_secondary": 6036860,
+        "source_name": "World Bank Open Data — Indicator SP.POP.TOTL (lastupdated 2026-11-11)",
+        "source_url": "https://api.worldbank.org/v2/country/SGP/indicator/SP.POP.TOTL?format=json&mrv=2"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "All ages, Total (both sexes)",
+        "blindness_count": 13081,
+        "blindness_crude_pct": 0.2,
+        "blindness_age_std_pct": 0.2,
+        "msvi_count": 159841,
+        "msvi_crude_pct": 2.7,
+        "msvi_age_std_pct": 2.5,
+        "combined_blindness_plus_msvi_count": 172922,
+        "mild_vi_count": 201655,
+        "mild_vi_crude_pct": 3.4,
+        "near_vi_uncorrected_presbyopia_count": 40771,
+        "near_vi_crude_pct": 0.7,
+        "source_name": "IAPB Vision Atlas (Chart_37 / GBD 2019-VLEG 2020 all-age dataset)",
+        "source_url": "https://visionatlas.iapb.org/country-data/singapore/"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["English", "Malay", "Mandarin", "Tamil"],
+        "official_braille_scripts": ["Unified English Braille (UEB)", "Malay Braille", "Mandarin/Tamil supplementary"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "UEB READY OUT-OF-BOX: Primary educational medium is English UEB (native BLE HID in braile.ino), with Malay/Tamil/Chinese modular add-ons."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Contracting Party (Acceded)",
+        "date": "2015-03-30 (in force 2016-09-30)",
+        "source_url": "https://www.wipo.int/treaties/en/ip/marrakesh/summary_marrakesh.html"
+      },
+      "apicta_membership": {
+        "member_economy": false,
+        "member_org": "Founding/historical member via SiTF (rebranded SGTech 2018); not currently listed on apicta.org/member-economies (Nov 2026)",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "230 V",
+        "frequency_hz": "50 Hz",
+        "plug_types": "G",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 100.0,
+        "year": 2024,
+        "source_name": "World Bank Open Data — Indicator EG.ELC.ACCS.RU.ZS (% of rural population with access to electricity)",
+        "source_url": "https://api.worldbank.org/v2/country/SGP/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=3",
+        "bb1_pcb_adaptability": "100% electrified urban environment; low-cost $30 retail / $28.50 ASP serves NGO training labs and budget-conscious early learners."
+      },
+      "target_partner": {
+        "name": "Singapore Association of the Visually Handicapped (SAVH)",
+        "type": "National Blindness NGO",
+        "url": "https://savh.org.sg/"
+      }
+    },
+    {
+      "country": "Brunei",
+      "region": "Southeast Asia",
+      "entry_tier": "Tier 3 Localization",
+      "tier_rationale": "Small niche market (466k pop, ~8.6k blind+MSVI) despite active APICTA membership (AITI/IFB); ideal as an APICTA ASEAN institutional add-on.",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 466330,
+        "year_secondary": 2024,
+        "count_secondary": 462721,
+        "source_name": "World Bank Open Data — Indicator SP.POP.TOTL (lastupdated 2026-11-11)",
+        "source_url": "https://api.worldbank.org/v2/country/BRN/indicator/SP.POP.TOTL?format=json&mrv=2"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "All ages, Total (both sexes)",
+        "blindness_count": 823,
+        "blindness_crude_pct": 0.2,
+        "blindness_age_std_pct": 0.2,
+        "msvi_count": 7763,
+        "msvi_crude_pct": 1.7,
+        "msvi_age_std_pct": 2.0,
+        "combined_blindness_plus_msvi_count": 8586,
+        "mild_vi_count": 12462,
+        "mild_vi_crude_pct": 2.8,
+        "near_vi_uncorrected_presbyopia_count": 1898,
+        "near_vi_crude_pct": 0.4,
+        "source_name": "IAPB Vision Atlas (Chart_37 / GBD 2019-VLEG 2020 all-age dataset)",
+        "source_url": "https://visionatlas.iapb.org/country-data/brunei-darussalam/"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["Malay (Bahasa Melayu)", "English"],
+        "official_braille_scripts": ["Malay Braille (Latin 6-dot)", "UEB", "Arabic Braille (religious)"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "DIRECT ASCII COMPATIBILITY: Malay & English Latin alphabets already work in braile.ino BLE HID; optional Arabic Braille UTF-8 table adds religious literacy support."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Non-Party (neither signatory nor contracting party)",
+        "date": "N/A",
+        "source_url": "https://www.wipo.int/treaties/en/ip/marrakesh/summary_marrakesh.html"
+      },
+      "apicta_membership": {
+        "member_economy": true,
+        "member_org": "AITI / IFB",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "240 V",
+        "frequency_hz": "50 Hz",
+        "plug_types": "G",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 100.0,
+        "year": 2024,
+        "source_name": "World Bank Open Data — Indicator EG.ELC.ACCS.RU.ZS (% of rural population with access to electricity)",
+        "source_url": "https://api.worldbank.org/v2/country/BRN/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=3",
+        "bb1_pcb_adaptability": "100% electrified; AA / USB-C 5V avoids Type G 240V adapter issues."
+      },
+      "target_partner": {
+        "name": "Brunei Darussalam National Association of the Blind (BDNAB)",
+        "type": "National Blind Organization",
+        "url": "https://www.bdnab.org/"
+      }
+    },
+    {
+      "country": "Myanmar",
+      "region": "Southeast Asia",
+      "entry_tier": "Tier 2 Scale",
+      "tier_rationale": "APICTA member (MCF), 2.80M blind+MSVI (0.9% crude blindness), lowest rural electrification (73.9%) highlights BB1 off-grid PCB v4 strength.",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 54850648,
+        "year_secondary": 2024,
+        "count_secondary": 54500091,
+        "source_name": "World Bank Open Data — Indicator SP.POP.TOTL (lastupdated 2026-11-11)",
+        "source_url": "https://api.worldbank.org/v2/country/MMR/indicator/SP.POP.TOTL?format=json&mrv=2"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "All ages, Total (both sexes)",
+        "blindness_count": 477463,
+        "blindness_crude_pct": 0.9,
+        "blindness_age_std_pct": 1.1,
+        "msvi_count": 2318893,
+        "msvi_crude_pct": 4.3,
+        "msvi_age_std_pct": 4.9,
+        "combined_blindness_plus_msvi_count": 2796356,
+        "mild_vi_count": 2455358,
+        "mild_vi_crude_pct": 4.5,
+        "near_vi_uncorrected_presbyopia_count": 2692479,
+        "near_vi_crude_pct": 5.0,
+        "source_name": "IAPB Vision Atlas (Chart_37 / GBD 2019-VLEG 2020 all-age dataset)",
+        "source_url": "https://visionatlas.iapb.org/country-data/myanmar/"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["Burmese (Myanmar)"],
+        "official_braille_scripts": ["Burmese Braille (6-dot phonetic representation of Myanmar abugida)", "UEB"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "BRAILLEENTRY UTF-8 EXTENSIBLE: Burmese 6-dot cells map directly to Myanmar Unicode block (U+1000-U+109F) via BLE NUS / USB Serial using a similar shift/vowel model to Bangla."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Non-Party (neither signatory nor contracting party)",
+        "date": "N/A",
+        "source_url": "https://www.wipo.int/treaties/en/ip/marrakesh/summary_marrakesh.html"
+      },
+      "apicta_membership": {
+        "member_economy": true,
+        "member_org": "MCF (Myanmar Computer Federation)",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "230 V",
+        "frequency_hz": "50 Hz",
+        "plug_types": "A / B / C / D / E / F / G / I (universal sockets)",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 73.9,
+        "year": 2024,
+        "source_name": "World Bank Open Data — Indicator EG.ELC.ACCS.RU.ZS (% of rural population with access to electricity)",
+        "source_url": "https://api.worldbank.org/v2/country/MMR/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=3",
+        "bb1_pcb_adaptability": "HIGHEST RURAL POWER GAP IN APAC: Only 73.9% rural electrification (2024 WB); JP1=1-2 off-grid AA battery mode and JP1=2-3 S9V11F5 3-16V solar/DC pack are decisive advantages."
+      },
+      "target_partner": {
+        "name": "Myanmar National Association of the Blind (MNAB)",
+        "type": "National Blind Organization (WBU Member)",
+        "url": "https://wbu.ngo/member/myanmar-national-association-of-the-blind/"
+      }
+    },
+    {
+      "country": "Cambodia",
+      "region": "Southeast Asia",
+      "entry_tier": "Tier 2 Scale",
+      "tier_rationale": "826k blind+MSVI (0.7% crude blindness), $28.50 NGO unit price critical for low-income inclusive schools, Marrakesh signatory awaiting ratification.",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 17847982,
+        "year_secondary": 2024,
+        "count_secondary": 17638801,
+        "source_name": "World Bank Open Data — Indicator SP.POP.TOTL (lastupdated 2026-11-11)",
+        "source_url": "https://api.worldbank.org/v2/country/KHM/indicator/SP.POP.TOTL?format=json&mrv=2"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "All ages, Total (both sexes)",
+        "blindness_count": 112528,
+        "blindness_crude_pct": 0.7,
+        "blindness_age_std_pct": 1.0,
+        "msvi_count": 713283,
+        "msvi_crude_pct": 4.2,
+        "msvi_age_std_pct": 5.6,
+        "combined_blindness_plus_msvi_count": 825811,
+        "mild_vi_count": 737136,
+        "mild_vi_crude_pct": 4.4,
+        "near_vi_uncorrected_presbyopia_count": 711780,
+        "near_vi_crude_pct": 4.2,
+        "source_name": "IAPB Vision Atlas (Chart_37 / GBD 2019-VLEG 2020 all-age dataset)",
+        "source_url": "https://visionatlas.iapb.org/country-data/cambodia/"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["Khmer"],
+        "official_braille_scripts": ["Khmer Braille (6-dot Khmer abugida script documented in WBU 2013)", "UEB"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "BRAILLEENTRY UTF-8 EXTENSIBLE: Khmer 6-dot cells + vowel/sub-consonant prefixes can be added cleanly as a BrailleEntry UTF-8 array over BLE NUS / USB Serial."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Signatory only (signed 2013-06-28; ratification pending)",
+        "date": "2013-06-28 (signature only)",
+        "source_url": "https://www.wipo.int/treaties/en/ip/marrakesh/summary_marrakesh.html"
+      },
+      "apicta_membership": {
+        "member_economy": false,
+        "member_org": "Not currently listed on APICTA Member Economies page (as of Nov 2026)",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "230 V",
+        "frequency_hz": "50 Hz",
+        "plug_types": "A / B / C / F / G (universal sockets)",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 98.6,
+        "year": 2024,
+        "source_name": "World Bank Open Data — Indicator EG.ELC.ACCS.RU.ZS (% of rural population with access to electricity)",
+        "source_url": "https://api.worldbank.org/v2/country/KHM/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=3",
+        "bb1_pcb_adaptability": "98.6% rural electrification; AA battery pack (JP1=1-2) and S9V11F5 wide 3-16V solar/Li-ion support serve remote provinces."
+      },
+      "target_partner": {
+        "name": "Association of the Blind in Cambodia (ABC)",
+        "type": "National Blind Organization (WBU Member)",
+        "url": "https://wbu.ngo/member/association-of-the-blind-in-cambodia/"
+      }
+    },
+    {
+      "country": "Laos",
+      "region": "Southeast Asia",
+      "entry_tier": "Tier 2 Scale",
+      "tier_rationale": "Bundles efficiently alongside Thailand Braille localization (shared Tai-Kadai Braille cell mechanics) for NGO donor deployments.",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 7873046,
+        "year_secondary": 2024,
+        "count_secondary": 7769819,
+        "source_name": "World Bank Open Data — Indicator SP.POP.TOTL (lastupdated 2026-11-11)",
+        "source_url": "https://api.worldbank.org/v2/country/LAO/indicator/SP.POP.TOTL?format=json&mrv=2"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "All ages, Total (both sexes)",
+        "blindness_count": 15102,
+        "blindness_crude_pct": 0.2,
+        "blindness_age_std_pct": 0.4,
+        "msvi_count": 176841,
+        "msvi_crude_pct": 2.4,
+        "msvi_age_std_pct": 3.6,
+        "combined_blindness_plus_msvi_count": 191943,
+        "mild_vi_count": 301014,
+        "mild_vi_crude_pct": 4.1,
+        "near_vi_uncorrected_presbyopia_count": 261562,
+        "near_vi_crude_pct": 3.6,
+        "source_name": "IAPB Vision Atlas (Chart_37 / GBD 2019-VLEG 2020 all-age dataset)",
+        "source_url": "https://visionatlas.iapb.org/country-data/lao-peoples-democratic-republic/"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["Lao"],
+        "official_braille_scripts": ["Lao Braille (structurally aligned with Thai Braille independent vowel cells)", "UEB"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "SHARED SEA ENGINEERING: Shares structural vowel/tone layout with Thai Braille, allowing joint Thailand-Laos firmware development in BrailleEntry UTF-8."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Non-Party (neither signatory nor contracting party)",
+        "date": "N/A",
+        "source_url": "https://www.wipo.int/treaties/en/ip/marrakesh/summary_marrakesh.html"
+      },
+      "apicta_membership": {
+        "member_economy": false,
+        "member_org": "Not currently listed on APICTA Member Economies page (as of Nov 2026)",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "230 V",
+        "frequency_hz": "50 Hz",
+        "plug_types": "A / B / C",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 94.2,
+        "year": 2024,
+        "source_name": "World Bank Open Data — Indicator EG.ELC.ACCS.RU.ZS (% of rural population with access to electricity)",
+        "source_url": "https://api.worldbank.org/v2/country/LAO/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=3",
+        "bb1_pcb_adaptability": "94.2% rural electrification (5.8% unserved); AA battery autonomy and JP1=2-3 3-16V solar/battery regulation fit mountainous school outreach."
+      },
+      "target_partner": {
+        "name": "Lao Association of the Blind (LAB)",
+        "type": "National Blind Organization (WBU Member)",
+        "url": "https://wbu.ngo/member/lao-association-of-the-blind/"
+      }
+    },
+    {
+      "country": "Japan",
+      "region": "East Asia",
+      "entry_tier": "Tier 3 Localization",
+      "tier_rationale": "APICTA member (NICT/NAPROCK), Marrakesh Party (2018), 4.25M blind+MSVI (aging demographic), Tier 3 for Tenji Kana/IME localization.",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 123366734,
+        "year_secondary": 2024,
+        "count_secondary": 123975371,
+        "source_name": "World Bank Open Data — Indicator SP.POP.TOTL (lastupdated 2026-11-11)",
+        "source_url": "https://api.worldbank.org/v2/country/JPN/indicator/SP.POP.TOTL?format=json&mrv=2"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "All ages, Total (both sexes)",
+        "blindness_count": 397710,
+        "blindness_crude_pct": 0.3,
+        "blindness_age_std_pct": 0.1,
+        "msvi_count": 3847666,
+        "msvi_crude_pct": 3.0,
+        "msvi_age_std_pct": 1.7,
+        "combined_blindness_plus_msvi_count": 4245376,
+        "mild_vi_count": 7524642,
+        "mild_vi_crude_pct": 5.9,
+        "near_vi_uncorrected_presbyopia_count": 1459452,
+        "near_vi_crude_pct": 1.1,
+        "source_name": "IAPB Vision Atlas (Chart_37 / GBD 2019-VLEG 2020 all-age dataset)",
+        "source_url": "https://visionatlas.iapb.org/country-data/japan/"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["Japanese"],
+        "official_braille_scripts": ["Japanese Braille (Tenji — 6-dot moraic Kana: vowel dots 1-2-4 + consonant dots 3-5-6)", "UEB"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "COMPACT 6-BIT SYNERGY + VOICING PREFIX: Most Kana morae fit single 6-bit chords in BrailleEntry UTF-8, while dakuten/handakuten/yoon use a 2-cell prefix state similar to BB1 Shift."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Contracting Party (Acceded)",
+        "date": "2018-10-01 (in force 2019-01-01)",
+        "source_url": "https://www.wipo.int/treaties/en/ip/marrakesh/summary_marrakesh.html"
+      },
+      "apicta_membership": {
+        "member_economy": true,
+        "member_org": "NICT / NAPROCK",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "100 V",
+        "frequency_hz": "50 Hz (East) / 60 Hz (West)",
+        "plug_types": "A / B",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 100.0,
+        "year": 2024,
+        "source_name": "World Bank Open Data — Indicator EG.ELC.ACCS.RU.ZS (% of rural population with access to electricity)",
+        "source_url": "https://api.worldbank.org/v2/country/JPN/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=3",
+        "bb1_pcb_adaptability": "100% grid; 100V 50/60Hz dual-frequency mains is bypassed completely via universal 5V USB-C & AA batteries."
+      },
+      "target_partner": {
+        "name": "Nippon Lighthouse Welfare Center for the Blind",
+        "type": "National Blind Rehabilitation & Braille Publisher",
+        "url": "https://www.lighthouse.or.jp/"
+      }
+    },
+    {
+      "country": "South Korea",
+      "region": "East Asia",
+      "entry_tier": "Tier 3 Localization",
+      "tier_rationale": "Early Marrakesh Party (2015), 1.46M blind+MSVI, placed in Tier 3 due to stateful Hangul Jamo composition engine requirements.",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 51684564,
+        "year_secondary": 2024,
+        "count_secondary": 51751065,
+        "source_name": "World Bank Open Data — Indicator SP.POP.TOTL (lastupdated 2026-11-11)",
+        "source_url": "https://api.worldbank.org/v2/country/KOR/indicator/SP.POP.TOTL?format=json&mrv=2"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "All ages, Total (both sexes)",
+        "blindness_count": 123757,
+        "blindness_crude_pct": 0.2,
+        "blindness_age_std_pct": 0.2,
+        "msvi_count": 1334006,
+        "msvi_crude_pct": 2.5,
+        "msvi_age_std_pct": 2.0,
+        "combined_blindness_plus_msvi_count": 1457763,
+        "mild_vi_count": 2095026,
+        "mild_vi_crude_pct": 3.9,
+        "near_vi_uncorrected_presbyopia_count": 484098,
+        "near_vi_crude_pct": 0.9,
+        "source_name": "IAPB Vision Atlas (Chart_37 / GBD 2019-VLEG 2020 all-age dataset)",
+        "source_url": "https://visionatlas.iapb.org/country-data/republic-of-korea/"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["Korean"],
+        "official_braille_scripts": ["Korean Braille (Hunmaengjeongeum — contextual initial consonant, vowel, and final batchim Jamo cells)", "UEB"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "STATEFUL JAMO COMPOSITION: Requires initial/medial/final Jamo state machine composing UTF-8 Hangul syllables (U+AC00-U+D7A3) over BLE NUS / USB Serial."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Contracting Party (Ratified)",
+        "date": "2015-10-08 (in force 2016-09-30)",
+        "source_url": "https://www.wipo.int/treaties/en/ip/marrakesh/summary_marrakesh.html"
+      },
+      "apicta_membership": {
+        "member_economy": false,
+        "member_org": "Not currently listed on APICTA Member Economies page (as of Nov 2026)",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "230 V",
+        "frequency_hz": "60 Hz",
+        "plug_types": "C / F",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 100.0,
+        "year": 2024,
+        "source_name": "World Bank Open Data — Indicator EG.ELC.ACCS.RU.ZS (% of rural population with access to electricity)",
+        "source_url": "https://api.worldbank.org/v2/country/KOR/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=3",
+        "bb1_pcb_adaptability": "100% electrified; USB-C 5V / AA portability integrates into smart-classroom mobile BLE tablets."
+      },
+      "target_partner": {
+        "name": "Korean Braille Library",
+        "type": "National Braille Library & Literacy Center",
+        "url": "https://www.kbll.or.kr/"
+      }
+    },
+    {
+      "country": "Australia",
+      "region": "Oceania",
+      "entry_tier": "Tier 3 Localization",
+      "tier_rationale": "Active APICTA member (AIIA) & early Marrakesh Party (2015); mature NDIS assistive-tech market positioned for higher-margin retail/institutional co-funding.",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 27614411,
+        "year_secondary": 2024,
+        "count_secondary": 27194286,
+        "source_name": "World Bank Open Data — Indicator SP.POP.TOTL (lastupdated 2026-11-11)",
+        "source_url": "https://api.worldbank.org/v2/country/AUS/indicator/SP.POP.TOTL?format=json&mrv=2"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "All ages, Total (both sexes)",
+        "blindness_count": 57115,
+        "blindness_crude_pct": 0.2,
+        "blindness_age_std_pct": 0.1,
+        "msvi_count": 630783,
+        "msvi_crude_pct": 2.5,
+        "msvi_age_std_pct": 2.0,
+        "combined_blindness_plus_msvi_count": 687898,
+        "mild_vi_count": 358293,
+        "mild_vi_crude_pct": 1.4,
+        "near_vi_uncorrected_presbyopia_count": 282096,
+        "near_vi_crude_pct": 1.1,
+        "source_name": "IAPB Vision Atlas (Chart_37 / GBD 2019-VLEG 2020 all-age dataset)",
+        "source_url": "https://visionatlas.iapb.org/country-data/australia/"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["English"],
+        "official_braille_scripts": ["Unified English Braille (UEB)"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "UEB NATIVE (GRADE 1 READY): Base 6-bit English BrailleEntry works immediately; optional Grade 2 UEB contraction dictionary fits cleanly in ESP32 flash."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Contracting Party (Ratified)",
+        "date": "2015-12-10 (in force 2016-09-30)",
+        "source_url": "https://www.wipo.int/treaties/en/ip/marrakesh/summary_marrakesh.html"
+      },
+      "apicta_membership": {
+        "member_economy": true,
+        "member_org": "AIIA (Australian Information Industry Association)",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "230 V (240 V common)",
+        "frequency_hz": "50 Hz",
+        "plug_types": "I",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 100.0,
+        "year": 2024,
+        "source_name": "World Bank Open Data — Indicator EG.ELC.ACCS.RU.ZS (% of rural population with access to electricity)",
+        "source_url": "https://api.worldbank.org/v2/country/AUS/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=3",
+        "bb1_pcb_adaptability": "100% electrified; USB-C / AA design bypasses Type I mains plugs, with remote Indigenous/outback AA autonomy."
+      },
+      "target_partner": {
+        "name": "Vision Australia",
+        "type": "National Blindness & Low Vision Organization",
+        "url": "https://www.visionaustralia.org/"
+      }
+    },
+    {
+      "country": "New Zealand",
+      "region": "Oceania",
+      "entry_tier": "Tier 3 Localization",
+      "tier_rationale": "Small mature market (5.32M pop, 131k blind+MSVI) bundled efficiently with Australia UEB deployment and Marrakesh cross-border accessible book sharing.",
+      "population": {
+        "year_primary": 2025,
+        "count_primary": 5324700,
+        "year_secondary": 2024,
+        "count_secondary": 5290000,
+        "source_name": "World Bank Open Data — Indicator SP.POP.TOTL (lastupdated 2026-11-11)",
+        "source_url": "https://api.worldbank.org/v2/country/NZL/indicator/SP.POP.TOTL?format=json&mrv=2"
+      },
+      "vision_impairment": {
+        "data_year": 2020,
+        "age_scope": "All ages, Total (both sexes)",
+        "blindness_count": 11745,
+        "blindness_crude_pct": 0.3,
+        "blindness_age_std_pct": 0.2,
+        "msvi_count": 119370,
+        "msvi_crude_pct": 2.6,
+        "msvi_age_std_pct": 2.1,
+        "combined_blindness_plus_msvi_count": 131115,
+        "mild_vi_count": 68834,
+        "mild_vi_crude_pct": 1.5,
+        "near_vi_uncorrected_presbyopia_count": 41887,
+        "near_vi_crude_pct": 0.9,
+        "source_name": "IAPB Vision Atlas (Chart_37 / GBD 2019-VLEG 2020 all-age dataset)",
+        "source_url": "https://visionatlas.iapb.org/country-data/new-zealand/"
+      },
+      "languages_and_braille": {
+        "primary_languages": ["English", "Te Reo Maori"],
+        "official_braille_scripts": ["Unified English Braille (UEB)", "Maori Braille (UEB macron extensions)"],
+        "script_source": "UNESCO/Perkins World Braille Usage, 3rd ed. (2013)",
+        "script_source_url": "https://www.perkins.org/resource/world-braille-usage/",
+        "bb1_firmware_extensibility": "UEB NATIVE (GRADE 1 READY): English works natively; Te Reo Maori vowel macrons add 5 UTF-8 macron combinations via BLE NUS / USB Serial."
+      },
+      "wipo_marrakesh_treaty": {
+        "status": "Contracting Party (Acceded)",
+        "date": "2019-10-04 (in force 2020-01-04)",
+        "source_url": "https://www.wipo.int/treaties/en/ip/marrakesh/summary_marrakesh.html"
+      },
+      "apicta_membership": {
+        "member_economy": false,
+        "member_org": "Not currently listed on APICTA Member Economies page (as of Nov 2026)",
+        "source_url": "https://apicta.org/member-economies/"
+      },
+      "power_and_grid": {
+        "mains_voltage_v": "230 V",
+        "frequency_hz": "50 Hz",
+        "plug_types": "I",
+        "power_source_url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "rural_electrification_pct": 100.0,
+        "year": 2024,
+        "source_name": "World Bank Open Data — Indicator EG.ELC.ACCS.RU.ZS (% of rural population with access to electricity)",
+        "source_url": "https://api.worldbank.org/v2/country/NZL/indicator/EG.ELC.ACCS.RU.ZS?format=json&mrv=3",
+        "bb1_pcb_adaptability": "100% electrified; standard USB-C / AA power avoids Type I plug dependence."
+      },
+      "target_partner": {
+        "name": "Blind Low Vision NZ",
+        "type": "National Blindness Service Provider",
+        "url": "https://blindlowvision.org.nz/"
+      }
+    }
+  ]
+}

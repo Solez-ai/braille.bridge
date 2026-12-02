@@ -5,9 +5,7 @@ class BootFilter {
     private var suppressAtMs = 0L
 
     companion object {
-        /** Boot spam never legitimately lasts longer than this — a latch beyond it means
-         *  the boot banner was truncated (e.g. app connected mid-boot) and suppressing
-         *  further would eat real typed characters forever. */
+
         private const val SUPPRESS_TIMEOUT_MS = 2000L
 
         val BOOT_PREFIXES = listOf(

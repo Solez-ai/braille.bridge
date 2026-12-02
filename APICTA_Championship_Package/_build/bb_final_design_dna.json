@@ -1,0 +1,5164 @@
+{
+  "source_file": "c:\\Projects\\braile_bridge\\Indonesia Version Docs\\BB FINAL PPT.pptx",
+  "slide_width_in": 13.3333,
+  "slide_height_in": 7.5,
+  "slide_width_emu": 12192000,
+  "slide_height_emu": 6858000,
+  "slide_count": 8,
+  "slide_masters": [
+    {
+      "index": 0,
+      "name": "",
+      "background_fill": {
+        "type": "BACKGROUND (5)"
+      },
+      "shape_count": 5,
+      "shapes": [
+        {
+          "name": "Title Placeholder 1",
+          "shape_type": "PLACEHOLDER (14)",
+          "left_in": 0.9167,
+          "top_in": 0.3993,
+          "width_in": 11.5,
+          "height_in": 1.4497
+        },
+        {
+          "name": "Text Placeholder 2",
+          "shape_type": "PLACEHOLDER (14)",
+          "left_in": 0.9167,
+          "top_in": 1.9965,
+          "width_in": 11.5,
+          "height_in": 4.7587
+        },
+        {
+          "name": "Date Placeholder 3",
+          "shape_type": "PLACEHOLDER (14)",
+          "left_in": 0.9167,
+          "top_in": 6.9514,
+          "width_in": 3.0,
+          "height_in": 0.3993
+        },
+        {
+          "name": "Footer Placeholder 4",
+          "shape_type": "PLACEHOLDER (14)",
+          "left_in": 4.4167,
+          "top_in": 6.9514,
+          "width_in": 4.5,
+          "height_in": 0.3993
+        },
+        {
+          "name": "Slide Number Placeholder 5",
+          "shape_type": "PLACEHOLDER (14)",
+          "left_in": 9.4167,
+          "top_in": 6.9514,
+          "width_in": 3.0,
+          "height_in": 0.3993
+        }
+      ],
+      "layouts": [
+        {
+          "index": 0,
+          "name": "Title Slide",
+          "placeholder_count": 5,
+          "shape_count": 6,
+          "background_fill": {
+            "type": "SOLID (1)",
+            "fore_color": {
+              "type": "RGB (1)",
+              "rgb": "#EDEADE",
+              "theme_color": "NOT_THEME_COLOR (0)",
+              "brightness": 0
+            }
+          }
+        },
+        {
+          "index": 1,
+          "name": "Title and Content",
+          "placeholder_count": 5,
+          "shape_count": 5,
+          "background_fill": {
+            "type": "BACKGROUND (5)"
+          }
+        },
+        {
+          "index": 2,
+          "name": "Section Header",
+          "placeholder_count": 5,
+          "shape_count": 5,
+          "background_fill": {
+            "type": "BACKGROUND (5)"
+          }
+        },
+        {
+          "index": 3,
+          "name": "Two Content",
+          "placeholder_count": 6,
+          "shape_count": 6,
+          "background_fill": {
+            "type": "BACKGROUND (5)"
+          }
+        },
+        {
+          "index": 4,
+          "name": "Comparison",
+          "placeholder_count": 8,
+          "shape_count": 8,
+          "background_fill": {
+            "type": "BACKGROUND (5)"
+          }
+        },
+        {
+          "index": 5,
+          "name": "Title Only",
+          "placeholder_count": 4,
+          "shape_count": 4,
+          "background_fill": {
+            "type": "BACKGROUND (5)"
+          }
+        },
+        {
+          "index": 6,
+          "name": "Blank",
+          "placeholder_count": 3,
+          "shape_count": 3,
+          "background_fill": {
+            "type": "BACKGROUND (5)"
+          }
+        },
+        {
+          "index": 7,
+          "name": "Content with Caption",
+          "placeholder_count": 6,
+          "shape_count": 6,
+          "background_fill": {
+            "type": "BACKGROUND (5)"
+          }
+        },
+        {
+          "index": 8,
+          "name": "Picture with Caption",
+          "placeholder_count": 6,
+          "shape_count": 6,
+          "background_fill": {
+            "type": "BACKGROUND (5)"
+          }
+        },
+        {
+          "index": 9,
+          "name": "Title and Vertical Text",
+          "placeholder_count": 5,
+          "shape_count": 5,
+          "background_fill": {
+            "type": "BACKGROUND (5)"
+          }
+        },
+        {
+          "index": 10,
+          "name": "Vertical Title and Text",
+          "placeholder_count": 5,
+          "shape_count": 5,
+          "background_fill": {
+            "type": "BACKGROUND (5)"
+          }
+        }
+      ]
+    }
+  ],
+  "theme_xml_colors_and_fonts": {
+    "ppt/theme/theme1.xml": {
+      "colors": {
+        "dk1": "#000000",
+        "lt1": "#FFFFFF",
+        "dk2": "#0E2841",
+        "lt2": "#E8E8E8",
+        "accent1": "#156082",
+        "accent2": "#E97132",
+        "accent3": "#196B24",
+        "accent4": "#0F9ED5",
+        "accent5": "#A02B93",
+        "accent6": "#4EA72E",
+        "hlink": "#467886",
+        "folHlink": "#96607D"
+      },
+      "fonts": {
+        "majorFont": "Aptos Display",
+        "minorFont": "Aptos"
+      }
+    }
+  },
+  "slides": [
+    {
+      "slide_num": 1,
+      "layout_name": "Title Slide",
+      "follow_master_bg": true,
+      "background_fill": {
+        "type": "BACKGROUND (5)"
+      },
+      "shapes": [
+        {
+          "order": 0,
+          "name": "Picture 7",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.3649,
+          "top_in": -1.8976,
+          "width_in": 13.3333,
+          "height_in": 9.6155,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            4915,
+            1330
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 1,
+          "name": "Picture 4",
+          "shape_type": "PICTURE (13)",
+          "left_in": -2.4669,
+          "top_in": 1.3635,
+          "width_in": 19.2534,
+          "height_in": 8.6634,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            1529,
+            688
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 2,
+          "name": "TextBox 5",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": -8.225,
+          "top_in": 2.2407,
+          "width_in": 8.1893,
+          "height_in": 4.342,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "Most blind students still dictate exam answers to a scribe. ",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Most blind students ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "still dictate exam answers to a scribe",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": "#FFFF00",
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": ". ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "Privacy, pace and accuracy all ",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Privacy, pace and accuracy all ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "go to someone else, and ",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "go to someone else, and ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "embossed Braille cannot be marked by a teacher who does not read it.",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "embossed ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "Braille cannot be marked by a teacher who does not read it.",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": "#00FF00",
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 3,
+          "name": "Picture 2",
+          "shape_type": "PICTURE (13)",
+          "left_in": 11.8842,
+          "top_in": 6.1365,
+          "width_in": 1.2748,
+          "height_in": 1.2563,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            436,
+            100
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.7673,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 4,
+          "name": "Picture 6",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.1742,
+          "top_in": 6.6964,
+          "width_in": 2.8564,
+          "height_in": 0.6962,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            800,
+            195
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 5,
+          "name": "Picture 9",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.0823,
+          "top_in": 0.1074,
+          "width_in": 1.0759,
+          "height_in": 1.3635,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            808,
+            1024
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "slide_num": 2,
+      "layout_name": "Title Slide",
+      "follow_master_bg": true,
+      "background_fill": {
+        "type": "BACKGROUND (5)"
+      },
+      "shapes": [
+        {
+          "order": 0,
+          "name": "Picture 3",
+          "shape_type": "PICTURE (13)",
+          "left_in": 11.8842,
+          "top_in": 6.1365,
+          "width_in": 1.2748,
+          "height_in": 1.2563,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            436,
+            100
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.7673,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 1,
+          "name": "Picture 4",
+          "shape_type": "PICTURE (13)",
+          "left_in": 3.5844,
+          "top_in": 1.447,
+          "width_in": 16.1617,
+          "height_in": 7.2722,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            1529,
+            688
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 2,
+          "name": "Picture 7",
+          "shape_type": "PICTURE (13)",
+          "left_in": 1.4162,
+          "top_in": -0.4314,
+          "width_in": 10.994,
+          "height_in": 3.404,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            4915,
+            1330
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 3,
+          "name": "TextBox 2",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 0.275,
+          "top_in": 2.2407,
+          "width_in": 8.1893,
+          "height_in": 4.342,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "Most blind students still dictate exam answers to a scribe. ",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Most blind students ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "still dictate exam answers to a scribe",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": "#FFFF00",
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": ". ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "Privacy, pace and accuracy all ",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Privacy, pace and accuracy all ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "go to someone else, and ",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "go to someone else, and ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "embossed Braille cannot be marked by a teacher who does not read it.",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "embossed ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "Braille cannot be marked by a teacher who does not read it.",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": "#00FF00",
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 4,
+          "name": "Picture 5",
+          "shape_type": "PICTURE (13)",
+          "left_in": 3.6386,
+          "top_in": 6.9405,
+          "width_in": 6.0562,
+          "height_in": 4.043,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            367,
+            245
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 5,
+          "name": "Picture 8",
+          "shape_type": "PICTURE (13)",
+          "left_in": 3.6386,
+          "top_in": 10.0405,
+          "width_in": 6.0562,
+          "height_in": 4.043,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            367,
+            245
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 6,
+          "name": "TextBox 10",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": -12.2417,
+          "top_in": 2.5271,
+          "width_in": 12.0108,
+          "height_in": 3.1303,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "A six-key Braille keyboard with a bridge to the teacher. The student types on six real mechanical Braille keys. A small ESP32 chip turns each chord into text, and a browser-based Teacher Software shows the teacher plain readable text, live.",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "A six-key Braille keyboard with a bridge to the teacher.",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": " The student types on six real mechanical Braille keys. A small ESP32 chip turns each chord into text, and a browser-based Teacher Software shows the teacher plain readable text, live.",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": false,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 7,
+          "name": "Picture 9",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.1742,
+          "top_in": 6.6964,
+          "width_in": 2.8564,
+          "height_in": 0.6962,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            800,
+            195
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 8,
+          "name": "Picture 12",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.0823,
+          "top_in": 0.1074,
+          "width_in": 1.0759,
+          "height_in": 1.3635,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            808,
+            1024
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "slide_num": 3,
+      "layout_name": "Title Slide",
+      "follow_master_bg": true,
+      "background_fill": {
+        "type": "BACKGROUND (5)"
+      },
+      "shapes": [
+        {
+          "order": 0,
+          "name": "Picture 7",
+          "shape_type": "PICTURE (13)",
+          "left_in": 1.4162,
+          "top_in": -0.4314,
+          "width_in": 10.994,
+          "height_in": 3.404,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            4915,
+            1330
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 1,
+          "name": "TextBox 2",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 1.025,
+          "top_in": 2.5271,
+          "width_in": 12.0108,
+          "height_in": 3.1303,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "A six-key Braille keyboard with a bridge to the teacher. The student types on six real mechanical Braille keys. A small ESP32 chip turns each chord into text, and a browser-based Teacher Software shows the teacher plain readable text, live.",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "A six-key Braille keyboard with a bridge to the teacher.",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": " The student types on six real mechanical Braille keys. A small ESP32 chip turns each chord into text, and a browser-based Teacher Software shows the teacher plain readable text, live.",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": false,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 2,
+          "name": "Picture 3",
+          "shape_type": "PICTURE (13)",
+          "left_in": 3.6386,
+          "top_in": 4.9738,
+          "width_in": 6.0562,
+          "height_in": 4.043,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            367,
+            245
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 3,
+          "name": "Picture 6",
+          "shape_type": "PICTURE (13)",
+          "left_in": 9.6844,
+          "top_in": 1.447,
+          "width_in": 16.1617,
+          "height_in": 7.2722,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            1529,
+            688
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 4,
+          "name": "TextBox 9",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": -5.8476,
+          "top_in": 1.9881,
+          "width_in": 5.619,
+          "height_in": 4.8132,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "Every other device nails one thing. None of the ones checked gives private Braille writing, a live teacher screen and a class-ready price together",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Every other device ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "nails one thing.",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": "#FFFF00",
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": " None of the ones checked gives ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "private Braille writing, a live teacher screen and a class-ready price together",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": "#00FF00",
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 5,
+          "name": "Picture 11",
+          "shape_type": "PICTURE (13)",
+          "left_in": 13.6873,
+          "top_in": 2.0952,
+          "width_in": 7.2536,
+          "height_in": 4.6661,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            650,
+            410
+          ],
+          "crop": {
+            "left": 0.0194,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 6,
+          "name": "TextBox 13",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 13.604,
+          "top_in": 2.1952,
+          "width_in": 1.5556,
+          "height_in": 0.5722,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "Device",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Device",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 7,
+          "name": "TextBox 15",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 15.2833,
+          "top_in": 2.1826,
+          "width_in": 1.65,
+          "height_in": 0.5722,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "Price",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Price",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 8,
+          "name": "TextBox 17",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 16.3666,
+          "top_in": 2.2162,
+          "width_in": 4.8929,
+          "height_in": 0.5049,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "Teachers View / Class View",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Teachers View / Class View",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 24.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 9,
+          "name": "Picture 4",
+          "shape_type": "PICTURE (13)",
+          "left_in": 11.8842,
+          "top_in": 6.1365,
+          "width_in": 1.2748,
+          "height_in": 1.2563,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            436,
+            100
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.7673,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 10,
+          "name": "Picture 8",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.1742,
+          "top_in": 6.6964,
+          "width_in": 2.8564,
+          "height_in": 0.6962,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            800,
+            195
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 11,
+          "name": "Picture 12",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.0823,
+          "top_in": 0.1074,
+          "width_in": 1.0759,
+          "height_in": 1.3635,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            808,
+            1024
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "slide_num": 4,
+      "layout_name": "Title Slide",
+      "follow_master_bg": true,
+      "background_fill": {
+        "type": "BACKGROUND (5)"
+      },
+      "shapes": [
+        {
+          "order": 0,
+          "name": "Picture 3",
+          "shape_type": "PICTURE (13)",
+          "left_in": 12.4103,
+          "top_in": 6.6548,
+          "width_in": 0.7488,
+          "height_in": 0.7379,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            436,
+            100
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.7673,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 1,
+          "name": "Picture 12",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.1742,
+          "top_in": 6.6964,
+          "width_in": 2.8564,
+          "height_in": 0.6962,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            800,
+            195
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 2,
+          "name": "Picture 16",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.0823,
+          "top_in": 0.1074,
+          "width_in": 1.0759,
+          "height_in": 1.3635,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            808,
+            1024
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 3,
+          "name": "Picture 7",
+          "shape_type": "PICTURE (13)",
+          "left_in": 1.4162,
+          "top_in": -0.4314,
+          "width_in": 10.994,
+          "height_in": 3.404,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            4915,
+            1330
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 4,
+          "name": "TextBox 2",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 0.5357,
+          "top_in": 1.9881,
+          "width_in": 5.619,
+          "height_in": 4.8132,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "Every other device nails one thing. None of the ones checked gives private Braille writing, a live teacher screen and a class-ready price together",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Every other device ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "nails one thing.",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": "#FFFF00",
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": " None of the ones checked gives ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "private Braille writing, a live teacher screen and a class-ready price together",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": "#00FF00",
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 5,
+          "name": "Picture 4",
+          "shape_type": "PICTURE (13)",
+          "left_in": 6.1706,
+          "top_in": 2.0952,
+          "width_in": 7.2536,
+          "height_in": 4.6661,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            650,
+            410
+          ],
+          "crop": {
+            "left": 0.0194,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 6,
+          "name": "Rectangle 5",
+          "shape_type": "AUTO_SHAPE (1)",
+          "left_in": 6.1548,
+          "top_in": 2.1905,
+          "width_in": 7.136,
+          "height_in": 0.4643,
+          "rotation": 0.0,
+          "fill": {
+            "type": "SOLID (1)",
+            "fore_color": {
+              "type": "RGB (1)",
+              "rgb": "#EDEADE",
+              "theme_color": "NOT_THEME_COLOR (0)",
+              "brightness": 0
+            }
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "SOLID (1)",
+              "fore_color": {
+                "type": "RGB (1)",
+                "rgb": "#EDEADE",
+                "theme_color": "NOT_THEME_COLOR (0)",
+                "brightness": 0
+              }
+            }
+          },
+          "auto_shape_type": "RECTANGLE (1)",
+          "adjustments": [],
+          "text_frame": {
+            "word_wrap": null,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "MIDDLE (3)",
+            "paragraphs": [
+              {
+                "text": "",
+                "alignment": "CENTER (2)",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": []
+              }
+            ]
+          }
+        },
+        {
+          "order": 7,
+          "name": "TextBox 6",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 6.1706,
+          "top_in": 2.0952,
+          "width_in": 1.5556,
+          "height_in": 0.5722,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "Device",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Device",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 8,
+          "name": "TextBox 8",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 7.85,
+          "top_in": 2.0826,
+          "width_in": 1.65,
+          "height_in": 0.5722,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "Price",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Price",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 9,
+          "name": "TextBox 9",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 8.9332,
+          "top_in": 2.1162,
+          "width_in": 4.8929,
+          "height_in": 0.5049,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "Teachers View / Class View",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Teachers View / Class View",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 24.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 10,
+          "name": "TextBox 11",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 0.1548,
+          "top_in": 7.9651,
+          "width_in": 7.06,
+          "height_in": 0.7742,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "Scenario VS BrailleBridge",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Scenario VS BrailleBridge",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": "#00FF00",
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 11,
+          "name": "TextBox 13",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 0.3244,
+          "top_in": 8.9697,
+          "width_in": 5.6161,
+          "height_in": 3.7361,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "30 SMART Braillers cost about US$56,850. 30 BrailleBridges cost about US$360 in parts, plus one computer for the teacher.",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "30 SMART ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "Braillers",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": " cost about ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "US$56,850",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": "#FFFF00",
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": ". 30 ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "BrailleBridges",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": " cost about ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "US$360 ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": "#00FF00",
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "in parts, plus one computer for the teacher.",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 12,
+          "name": "TextBox 15",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 6.8061,
+          "top_in": 7.6518,
+          "width_in": 6.3725,
+          "height_in": 5.2844,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "- Real six-key Braille input, no QWERTY to learn",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "- Real six-key Braille input, no QWERTY to learn",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "- Live path to the teacher, no Braille needed to mark",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "- Live path to the teacher, no Braille needed to mark",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "- A whole class on one screen",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "- A whole class on one screen",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "- English and Bangla built in, not an add-on",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "- English and Bangla built in, not an add-on",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "- No phone needed on the student side",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "- No phone needed on the student side",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "- Open and repairable with common parts (GPL 3.0)",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "- Open and repairable with common parts (GPL 3.0)",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slide_num": 5,
+      "layout_name": "Title Slide",
+      "follow_master_bg": true,
+      "background_fill": {
+        "type": "BACKGROUND (5)"
+      },
+      "shapes": [
+        {
+          "order": 0,
+          "name": "Picture 7",
+          "shape_type": "PICTURE (13)",
+          "left_in": 1.4162,
+          "top_in": -0.4314,
+          "width_in": 10.994,
+          "height_in": 3.404,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            4915,
+            1330
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 1,
+          "name": "TextBox 1",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 0.1548,
+          "top_in": 2.1985,
+          "width_in": 7.06,
+          "height_in": 0.7742,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "Scenario VS BrailleBridge",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Scenario VS BrailleBridge",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": "#00FF00",
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 2,
+          "name": "TextBox 3",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 0.3244,
+          "top_in": 3.203,
+          "width_in": 5.6161,
+          "height_in": 3.7361,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "30 SMART Braillers cost about US$56,850. 30 BrailleBridges cost about US$360 in parts, plus one computer for the teacher.",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "30 SMART ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "Braillers",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": " cost about ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "US$56,850",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": "#FFFF00",
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": ". 30 ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "BrailleBridges",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": " cost about ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "US$360 ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": "#00FF00",
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "in parts, plus one computer for the teacher.",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 3,
+          "name": "TextBox 10",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 6.8061,
+          "top_in": 1.8851,
+          "width_in": 6.3725,
+          "height_in": 5.2844,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "- Real six-key Braille input, no QWERTY to learn",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "- Real six-key Braille input, no QWERTY to learn",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "- Live path to the teacher, no Braille needed to mark",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "- Live path to the teacher, no Braille needed to mark",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "- A whole class on one screen",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "- A whole class on one screen",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "- English and Bangla built in, not an add-on",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "- English and Bangla built in, not an add-on",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "- No phone needed on the student side",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "- No phone needed on the student side",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "- Open and repairable with common parts (GPL 3.0)",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "- Open and repairable with common parts (GPL 3.0)",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 4,
+          "name": "TextBox 12",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 0.5357,
+          "top_in": -5.0619,
+          "width_in": 5.619,
+          "height_in": 4.8132,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "Every other device nails one thing. None of the ones checked gives private Braille writing, a live teacher screen and a class-ready price together",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Every other device ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "nails one thing.",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": "#FFFF00",
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": " None of the ones checked gives ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "private Braille writing, a live teacher screen and a class-ready price together",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": "#00FF00",
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 5,
+          "name": "Picture 14",
+          "shape_type": "PICTURE (13)",
+          "left_in": 6.1706,
+          "top_in": -4.9548,
+          "width_in": 7.2536,
+          "height_in": 4.6661,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            650,
+            410
+          ],
+          "crop": {
+            "left": 0.0194,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 6,
+          "name": "Rectangle 16",
+          "shape_type": "AUTO_SHAPE (1)",
+          "left_in": 6.1548,
+          "top_in": -4.8595,
+          "width_in": 7.136,
+          "height_in": 0.4643,
+          "rotation": 0.0,
+          "fill": {
+            "type": "SOLID (1)",
+            "fore_color": {
+              "type": "RGB (1)",
+              "rgb": "#EDEADE",
+              "theme_color": "NOT_THEME_COLOR (0)",
+              "brightness": 0
+            }
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "SOLID (1)",
+              "fore_color": {
+                "type": "RGB (1)",
+                "rgb": "#EDEADE",
+                "theme_color": "NOT_THEME_COLOR (0)",
+                "brightness": 0
+              }
+            }
+          },
+          "auto_shape_type": "RECTANGLE (1)",
+          "adjustments": [],
+          "text_frame": {
+            "word_wrap": null,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "MIDDLE (3)",
+            "paragraphs": [
+              {
+                "text": "",
+                "alignment": "CENTER (2)",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": []
+              }
+            ]
+          }
+        },
+        {
+          "order": 7,
+          "name": "TextBox 18",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 6.1706,
+          "top_in": -4.9548,
+          "width_in": 1.5556,
+          "height_in": 0.5722,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "Device",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Device",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 8,
+          "name": "TextBox 20",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 7.85,
+          "top_in": -4.9674,
+          "width_in": 1.65,
+          "height_in": 0.5722,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "Price",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Price",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 9,
+          "name": "TextBox 22",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 8.9332,
+          "top_in": -4.9338,
+          "width_in": 4.8929,
+          "height_in": 0.5049,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "Teachers View / Class View",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Teachers View / Class View",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 24.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 10,
+          "name": "TextBox 24",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 3.1367,
+          "top_in": -5.6015,
+          "width_in": 7.06,
+          "height_in": 0.6643,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "Business model: buy to give",
+                "alignment": "None",
+                "line_spacing": 0.82,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Business model: buy to give",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": "#00FF00",
+                    "char_spacing_xml": "-65"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 11,
+          "name": "Image 0",
+          "shape_type": "PICTURE (13)",
+          "left_in": -0.2189,
+          "top_in": -4.9244,
+          "width_in": 5.8723,
+          "height_in": 1.8822,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            1560,
+            501
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 12,
+          "name": "TextBox 28",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 6.4078,
+          "top_in": -4.4774,
+          "width_in": 6.7033,
+          "height_in": 4.14,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "City schools pay $30 per device; 70% of surplus funds NGO deliveries to rural schools, 30% goes to the team.",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "City schools ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "pay ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": "#FFFF00",
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "$30 per device",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": "#FFFF00",
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "; 70% of surplus funds NGO ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": "#FFFF00",
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "deliveries to rural schools, 30% goes to the team.",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": []
+              }
+            ]
+          }
+        },
+        {
+          "order": 13,
+          "name": "Table 1",
+          "shape_type": "TABLE (19)",
+          "left_in": 0.36,
+          "top_in": -2.9628,
+          "width_in": 5.6856,
+          "height_in": 2.1996,
+          "rotation": 0.0,
+          "table": {
+            "rows": 4,
+            "cols": 4,
+            "col_widths_in": [
+              1.31,
+              1.6499,
+              1.6499,
+              1.0758
+            ],
+            "data": [
+              [
+                {
+                  "text": "Devices",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "Revenue",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "Fund",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "Free",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "500",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "$14,250",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "$4,725",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "236",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "2,000",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "$57,000",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "$18,900",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "945",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "5,000",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "$142,500",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "$47,250",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "2,362",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "order": 14,
+          "name": "Picture 4",
+          "shape_type": "PICTURE (13)",
+          "left_in": 11.8842,
+          "top_in": 6.1365,
+          "width_in": 1.2748,
+          "height_in": 1.2563,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            436,
+            100
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.7673,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 15,
+          "name": "Picture 6",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.1742,
+          "top_in": 6.9037,
+          "width_in": 2.0058,
+          "height_in": 0.4889,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            800,
+            195
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 16,
+          "name": "Picture 9",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.0823,
+          "top_in": 0.1074,
+          "width_in": 1.0759,
+          "height_in": 1.3635,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            808,
+            1024
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "slide_num": 6,
+      "layout_name": "Title Slide",
+      "follow_master_bg": true,
+      "background_fill": {
+        "type": "BACKGROUND (5)"
+      },
+      "shapes": [
+        {
+          "order": 0,
+          "name": "Picture 7",
+          "shape_type": "PICTURE (13)",
+          "left_in": 1.4162,
+          "top_in": -0.4314,
+          "width_in": 10.994,
+          "height_in": 3.404,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            4915,
+            1330
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 1,
+          "name": "TextBox 1",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 3.1367,
+          "top_in": 2.0985,
+          "width_in": 7.06,
+          "height_in": 0.6643,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "Business model: buy to give",
+                "alignment": "None",
+                "line_spacing": 0.82,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Business model: buy to give",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": "#00FF00",
+                    "char_spacing_xml": "-65"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 2,
+          "name": "Image 0",
+          "shape_type": "PICTURE (13)",
+          "left_in": -0.2189,
+          "top_in": 2.7756,
+          "width_in": 5.8723,
+          "height_in": 1.8822,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            1560,
+            501
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 3,
+          "name": "TextBox 5",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 6.4078,
+          "top_in": 3.2226,
+          "width_in": 6.7033,
+          "height_in": 4.14,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "City schools pay $30 per device; 70% of surplus funds NGO deliveries to rural schools, 30% goes to the team.",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "City schools ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "pay ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": "#FFFF00",
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "$30 per device",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": "#FFFF00",
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "; 70% of surplus funds NGO ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": "#FFFF00",
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "deliveries to rural schools, 30% goes to the team.",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": []
+              }
+            ]
+          }
+        },
+        {
+          "order": 4,
+          "name": "Table 1",
+          "shape_type": "TABLE (19)",
+          "left_in": 0.36,
+          "top_in": 4.7372,
+          "width_in": 5.6856,
+          "height_in": 2.1996,
+          "rotation": 0.0,
+          "table": {
+            "rows": 4,
+            "cols": 4,
+            "col_widths_in": [
+              1.31,
+              1.6499,
+              1.6499,
+              1.0758
+            ],
+            "data": [
+              [
+                {
+                  "text": "Devices",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "Revenue",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "Fund",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "Free",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "500",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "$14,250",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "$4,725",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "236",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "2,000",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "$57,000",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "$18,900",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "945",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "5,000",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "$142,500",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "$47,250",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "2,362",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "order": 5,
+          "name": "TextBox 11",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 0.1548,
+          "top_in": 8.4651,
+          "width_in": 7.06,
+          "height_in": 0.7742,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "Scenario VS BrailleBridge",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Scenario VS BrailleBridge",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": "#00FF00",
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 6,
+          "name": "TextBox 13",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 0.3244,
+          "top_in": 9.4697,
+          "width_in": 5.6161,
+          "height_in": 3.7361,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "30 SMART Braillers cost about US$56,850. 30 BrailleBridges cost about US$360 in parts, plus one computer for the teacher.",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "30 SMART ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "Braillers",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": " cost about ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "US$56,850",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": "#FFFF00",
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": ". 30 ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "BrailleBridges",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": " cost about ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "US$360 ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": "#00FF00",
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "in parts, plus one computer for the teacher.",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 7,
+          "name": "TextBox 15",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 6.8061,
+          "top_in": 8.1518,
+          "width_in": 6.3725,
+          "height_in": 5.2844,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "- Real six-key Braille input, no QWERTY to learn",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "- Real six-key Braille input, no QWERTY to learn",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "- Live path to the teacher, no Braille needed to mark",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "- Live path to the teacher, no Braille needed to mark",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "- A whole class on one screen",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "- A whole class on one screen",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "- English and Bangla built in, not an add-on",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "- English and Bangla built in, not an add-on",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "- No phone needed on the student side",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "- No phone needed on the student side",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "- Open and repairable with common parts (GPL 3.0)",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "- Open and repairable with common parts (GPL 3.0)",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 28.0,
+                    "bold": true,
+                    "italic": false,
+                    "color": {
+                      "type": "None"
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 8,
+          "name": "Picture 3",
+          "shape_type": "PICTURE (13)",
+          "left_in": 11.8842,
+          "top_in": 6.1365,
+          "width_in": 1.2748,
+          "height_in": 1.2563,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            436,
+            100
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.7673,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 9,
+          "name": "Picture 9",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.1742,
+          "top_in": 7.0548,
+          "width_in": 1.3858,
+          "height_in": 0.3378,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            800,
+            195
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 10,
+          "name": "Picture 12",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.0823,
+          "top_in": 0.1074,
+          "width_in": 1.0759,
+          "height_in": 1.3635,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            808,
+            1024
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "slide_num": 7,
+      "layout_name": "Title Slide",
+      "follow_master_bg": true,
+      "background_fill": {
+        "type": "BACKGROUND (5)"
+      },
+      "shapes": [
+        {
+          "order": 0,
+          "name": "Picture 7",
+          "shape_type": "PICTURE (13)",
+          "left_in": 1.4162,
+          "top_in": -0.4314,
+          "width_in": 10.994,
+          "height_in": 3.404,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            4915,
+            1330
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 1,
+          "name": "TextBox 1",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 0.8373,
+          "top_in": 2.1972,
+          "width_in": 12.1518,
+          "height_in": 1.7683,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "FAQ: How is BrailleBridge different from a normal keyboard, and why can't we just raise the dots on the keyboard?",
+                "alignment": "None",
+                "line_spacing": 0.82,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "FAQ: ",
+                    "font_name": "Noto Sans Bengali",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": "-52"
+                  },
+                  {
+                    "text": "How is BrailleBridge different from a normal keyboard",
+                    "font_name": "Noto Sans Bengali",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": "#FFFF00",
+                    "char_spacing_xml": "-52"
+                  },
+                  {
+                    "text": ", and why can't we just raise the dots on the keyboard?",
+                    "font_name": "Noto Sans Bengali",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": "-52"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 2,
+          "name": "Picture 3",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.1268,
+          "top_in": 3.0813,
+          "width_in": 12.2834,
+          "height_in": 5.5272,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            1529,
+            688
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 3,
+          "name": "TextBox 9",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 16.4534,
+          "top_in": 2.0985,
+          "width_in": 7.06,
+          "height_in": 0.6643,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "Business model: buy to give",
+                "alignment": "None",
+                "line_spacing": 0.82,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "Business model: buy to give",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": "#00FF00",
+                    "char_spacing_xml": "-65"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 4,
+          "name": "Image 0",
+          "shape_type": "PICTURE (13)",
+          "left_in": 13.0977,
+          "top_in": 2.7756,
+          "width_in": 5.8723,
+          "height_in": 1.8822,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            1560,
+            501
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 5,
+          "name": "TextBox 13",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 19.7245,
+          "top_in": 3.2226,
+          "width_in": 6.7033,
+          "height_in": 4.14,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "City schools pay $30 per device; 70% of surplus funds NGO deliveries to rural schools, 30% goes to the team.",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "City schools ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "pay ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": "#FFFF00",
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "$30 per device",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": "#FFFF00",
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "; 70% of surplus funds NGO ",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": "#FFFF00",
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "deliveries to rural schools, 30% goes to the team.",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 40.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              },
+              {
+                "text": "",
+                "alignment": "None",
+                "line_spacing": null,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": []
+              }
+            ]
+          }
+        },
+        {
+          "order": 6,
+          "name": "Table 1",
+          "shape_type": "TABLE (19)",
+          "left_in": 13.6767,
+          "top_in": 4.7372,
+          "width_in": 5.6856,
+          "height_in": 2.1996,
+          "rotation": 0.0,
+          "table": {
+            "rows": 4,
+            "cols": 4,
+            "col_widths_in": [
+              1.31,
+              1.6499,
+              1.6499,
+              1.0758
+            ],
+            "data": [
+              [
+                {
+                  "text": "Devices",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "Revenue",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "Fund",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "Free",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "500",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "$14,250",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "$4,725",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "236",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "2,000",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "$57,000",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "$18,900",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "945",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "5,000",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "$142,500",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "$47,250",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                },
+                {
+                  "text": "2,362",
+                  "fill": {
+                    "type": "BACKGROUND (5)"
+                  }
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "order": 7,
+          "name": "Picture 4",
+          "shape_type": "PICTURE (13)",
+          "left_in": 11.8842,
+          "top_in": 6.1365,
+          "width_in": 1.2748,
+          "height_in": 1.2563,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            436,
+            100
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.7673,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 8,
+          "name": "Picture 6",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.1742,
+          "top_in": 6.6964,
+          "width_in": 0.6631,
+          "height_in": 0.6962,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            800,
+            195
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.7679,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 9,
+          "name": "Picture 10",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.0823,
+          "top_in": 0.1074,
+          "width_in": 1.0759,
+          "height_in": 1.3635,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            808,
+            1024
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "slide_num": 8,
+      "layout_name": "Title Slide",
+      "follow_master_bg": true,
+      "background_fill": {
+        "type": "BACKGROUND (5)"
+      },
+      "shapes": [
+        {
+          "order": 0,
+          "name": "Picture 7",
+          "shape_type": "PICTURE (13)",
+          "left_in": 1.4162,
+          "top_in": -0.4314,
+          "width_in": 10.994,
+          "height_in": 3.404,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            4915,
+            1330
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 1,
+          "name": "TextBox 1",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 0.8373,
+          "top_in": 2.1485,
+          "width_in": 12.1518,
+          "height_in": 1.6015,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "FAQ: How is BrailleBridge different from a normal keyboard, and why can't we just raise the dots on the keyboard?",
+                "alignment": "None",
+                "line_spacing": 0.82,
+                "space_before_pt": null,
+                "space_after_pt": null,
+                "runs": [
+                  {
+                    "text": "FAQ: ",
+                    "font_name": "Noto Sans Bengali",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": "-52"
+                  },
+                  {
+                    "text": "How is BrailleBridge different from a normal keyboard",
+                    "font_name": "Noto Sans Bengali",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": "#FFFF00",
+                    "char_spacing_xml": "-52"
+                  },
+                  {
+                    "text": ", and why can't we just raise the dots on the keyboard?",
+                    "font_name": "Noto Sans Bengali",
+                    "font_size_pt": 36.0,
+                    "bold": true,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": "-52"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 2,
+          "name": "TextBox 2",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 0.7673,
+          "top_in": 3.8526,
+          "width_in": 5.9827,
+          "height_in": 3.3998,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "A normal keyboard requires a blind person to physically hunt and peck across 104 separate keys over a 45-centimeter surface area. Even with raised stickers, your fingers have to constantly wander, search, count rows, and re-orient home keys.",
+                "alignment": "None",
+                "line_spacing": 1.18,
+                "space_before_pt": null,
+                "space_after_pt": 10.0,
+                "runs": [
+                  {
+                    "text": "A normal keyboard requires a blind person to physically hunt and peck across 104 separate keys over a 45-centimeter surface area. Even with raised stickers, your fingers have to constantly wander, search, count rows, and re-orient home keys.",
+                    "font_name": "SF Pro Display",
+                    "font_size_pt": 24.0,
+                    "bold": null,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 3,
+          "name": "TextBox 4",
+          "shape_type": "TEXT_BOX (17)",
+          "left_in": 6.9132,
+          "top_in": 3.6526,
+          "width_in": 5.9827,
+          "height_in": 2.4544,
+          "rotation": 0.0,
+          "fill": {
+            "type": "BACKGROUND (5)"
+          },
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "text_frame": {
+            "word_wrap": true,
+            "margins_in": {
+              "left": 0.1,
+              "right": 0.1,
+              "top": 0.05,
+              "bottom": 0.05
+            },
+            "vertical_anchor": "None",
+            "paragraphs": [
+              {
+                "text": "For standard English, maybe you could map A to A. But on a normal keyboard, how do you type complex phonetics like ক্ষ, ড়, ঞ, ং, or dependent vowel signs (কার/মাত্রা)?",
+                "alignment": "None",
+                "line_spacing": 1.18,
+                "space_before_pt": null,
+                "space_after_pt": 10.0,
+                "runs": [
+                  {
+                    "text": "For standard English, maybe you could map A to A. But on a normal keyboard, how do you type complex phonetics like ",
+                    "font_name": "Noto Sans Bengali",
+                    "font_size_pt": 24.0,
+                    "bold": null,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "ক্ষ",
+                    "font_name": "Noto Sans Bengali",
+                    "font_size_pt": 24.0,
+                    "bold": null,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": ", ",
+                    "font_name": "Noto Sans Bengali",
+                    "font_size_pt": 24.0,
+                    "bold": null,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "ড়",
+                    "font_name": "Noto Sans Bengali",
+                    "font_size_pt": 24.0,
+                    "bold": null,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": ", ঞ, ং, or dependent vowel signs (",
+                    "font_name": "Noto Sans Bengali",
+                    "font_size_pt": 24.0,
+                    "bold": null,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "কার",
+                    "font_name": "Noto Sans Bengali",
+                    "font_size_pt": 24.0,
+                    "bold": null,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "/",
+                    "font_name": "Noto Sans Bengali",
+                    "font_size_pt": 24.0,
+                    "bold": null,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": "মাত্রা",
+                    "font_name": "Noto Sans Bengali",
+                    "font_size_pt": 24.0,
+                    "bold": null,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  },
+                  {
+                    "text": ")?",
+                    "font_name": "Noto Sans Bengali",
+                    "font_size_pt": 24.0,
+                    "bold": null,
+                    "italic": null,
+                    "color": {
+                      "type": "RGB (1)",
+                      "rgb": "#000000",
+                      "theme_color": "NOT_THEME_COLOR (0)",
+                      "brightness": 0
+                    },
+                    "highlight_xml": null,
+                    "char_spacing_xml": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "order": 4,
+          "name": "Picture 6",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.5249,
+          "top_in": 5.9313,
+          "width_in": 12.2834,
+          "height_in": 5.5272,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            1529,
+            688
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 5,
+          "name": "Picture 5",
+          "shape_type": "PICTURE (13)",
+          "left_in": 11.8842,
+          "top_in": 6.1365,
+          "width_in": 1.2748,
+          "height_in": 1.2563,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            436,
+            100
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.7673,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 6,
+          "name": "Picture 9",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.1742,
+          "top_in": 6.6964,
+          "width_in": 0.5931,
+          "height_in": 0.6962,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            800,
+            195
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.7924,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        },
+        {
+          "order": 7,
+          "name": "Picture 11",
+          "shape_type": "PICTURE (13)",
+          "left_in": 0.0823,
+          "top_in": 0.1074,
+          "width_in": 1.0759,
+          "height_in": 1.3635,
+          "rotation": 0.0,
+          "line": {
+            "width_pt": 0.0,
+            "fill": {
+              "type": "None"
+            }
+          },
+          "image_ext": "png",
+          "image_size_px": [
+            808,
+            1024
+          ],
+          "crop": {
+            "left": 0.0,
+            "right": 0.0,
+            "top": 0.0,
+            "bottom": 0.0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -36,7 +36,7 @@ class BleDeviceConn(
         private set
     var isDesired = true
         private set
-    /** True once the NUS TX CCCD write has been dispatched (subscribe attempt made). */
+
     @Volatile
     private var subscribeAttempted = false
 
@@ -45,11 +45,9 @@ class BleDeviceConn(
     private val reassembler = Utf8Reassembler()
     private val lineFeed = LineFeed(onLine, onChars)
 
-    /** Set true the moment any NUS notification bytes arrive. */
     @Volatile
     private var notificationsFlowing = false
 
-    /** Current live GATT handle for the watchdog (guarded to the main thread). */
     private var gattRef: BluetoothGatt? = null
 
     private val gattCallback = object : BluetoothGattCallback() {
@@ -70,7 +68,7 @@ class BleDeviceConn(
                 try {
                     gatt.close()
                 } catch (e: Exception) {
-                    // Ignore
+
                 }
                 this@BleDeviceConn.gatt = null
                 if (isDesired) {
@@ -99,7 +97,7 @@ class BleDeviceConn(
                 Log.e(TAG, "NUS TX characteristic not found on ${device.address}")
                 return
             }
-            // Local subscription enable — must precede the CCCD write.
+
             if (!gatt.setCharacteristicNotification(txChar, true)) {
                 onDebug("[WARN] Local notification enable returned false")
                 Log.e(TAG, "setCharacteristicNotification returned false for NUS TX")
@@ -108,7 +106,6 @@ class BleDeviceConn(
             subscribeNusCccd(gatt)
         }
 
-        /** Write the CCCD that actually turns firmware notifications ON. Retried by watchdog. */
         private fun subscribeNusCccd(gatt: BluetoothGatt) {
             val txChar = gatt.getService(SERVICE_UUID)?.getCharacteristic(TX_CHAR_UUID)
             val descriptor = txChar?.getDescriptor(CCCD_UUID)
@@ -136,7 +133,7 @@ class BleDeviceConn(
                     Log.e(TAG, "NUS CCCD write failed: status=$status — continuing without optimized MTU")
                 }
                 // Proceed regardless: default 23-byte MTU still carries the small
-                // character chunks; retrying the CCCD is the watchdog's job.
+
                 gatt.requestMtu(247)
             }
         }
@@ -144,14 +141,13 @@ class BleDeviceConn(
         override fun onMtuChanged(gatt: BluetoothGatt, mtu: Int, status: Int) {
             Log.d(TAG, "MTU changed to $mtu, status=$status")
             onDebug("[MTU] Negotiated: $mtu bytes")
-            // Faster connection interval → snappier character-by-character notifications
+
             try {
                 gatt.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_HIGH)
             } catch (e: Exception) {
                 Log.w(TAG, "requestConnectionPriority unavailable: ${e.message}")
             }
-            // Watchdog: if the CCCD write never completed (some stacks silently drop
-            // it right after bonding), retry exactly once now that security is up.
+
             handler.postDelayed({
                 val g = gattRef
                 if (g != null && isConnected && !notificationsFlowing && subscribeAttempted) {
@@ -170,7 +166,6 @@ class BleDeviceConn(
             }, 2500)
         }
 
-        // For Android 13+ (API 33+)
         override fun onCharacteristicChanged(
             gatt: BluetoothGatt,
             characteristic: BluetoothGattCharacteristic,
@@ -181,7 +176,6 @@ class BleDeviceConn(
             }
         }
 
-        // For Android < 13
         @Deprecated("Deprecated in Java")
         override fun onCharacteristicChanged(
             gatt: BluetoothGatt,

@@ -10,10 +10,10 @@ data class TimedChar(
 )
 
 data class FormattedBlock(
-    var type: String, // "title", "heading", "question", "answer", "math", "callout", "para", "bullet", "numbered"
+    var type: String,
     var text: String,
     val time: Long,
-    val level: Int = 0 // for headings: 1, 2, 3, 4
+    val level: Int = 0
 )
 
 data class FormattedLine(
@@ -29,11 +29,6 @@ object AutoFormatter {
         return timeFormat.format(Date(timestamp))
     }
 
-    /**
-     * Normalize incoming TimedChar stream so single-character packet newlines
-     * (from Serial.println per character) are stripped and characters join
-     * naturally into words and sentences.
-     */
     private fun normalizeStream(chars: List<TimedChar>): List<TimedChar> {
         val out = ArrayList<TimedChar>(chars.size)
         var charsSinceNewline = 0
@@ -73,9 +68,6 @@ object AutoFormatter {
         return out
     }
 
-    /**
-     * Group characters into readable wrapped lines of words and sentences.
-     */
     fun buildReadableLog(chars: List<TimedChar>, maxLine: Int = 52): List<FormattedLine> {
         val normalized = normalizeStream(chars)
         val lines = mutableListOf<FormattedLine>()
@@ -124,9 +116,6 @@ object AutoFormatter {
         return lines
     }
 
-    /**
-     * Splits normalized char stream into logical lines where space is a word boundary.
-     */
     private fun toLines(chars: List<TimedChar>): List<FormattedLine> {
         val normalized = normalizeStream(chars)
         val lines = mutableListOf<FormattedLine>()
@@ -200,21 +189,17 @@ object AutoFormatter {
 
     fun fixPunctuation(text: String): String {
         var t = text.replace('\u00a0', ' ')
-        // No space before punctuation
+
         t = t.replace(Regex(" +([.,;:!?।])"), "$1")
-        // Exactly one space after punctuation
+
         t = t.replace(Regex("([.,;:!?।])(?=[^\\s\\d.,;:!?।])"), "$1 ")
-        // Normalize ellipses
+
         t = t.replace(Regex("\\.{4,}"), "...")
-        // Collapse multiple spaces
+
         t = t.replace(Regex(" {2,}"), " ")
         return t.trim()
     }
 
-    /**
-     * Smartly organizes student character stream into conditional formatting blocks:
-     * "title", "heading", "question", "answer", "math", "callout", "bullet", "numbered", "para"
-     */
     fun format(chars: List<TimedChar>): List<FormattedBlock> {
         val rawLines = toLines(chars)
         val blocks = mutableListOf<FormattedBlock>()
@@ -268,7 +253,6 @@ object AutoFormatter {
                 continue
             }
 
-            // Split line into sentences so questions, answers, math, and callouts get smart conditional cards
             val sentences = t.split(Regex("(?<=[.!?।])\\s+")).map { it.trim() }.filter { it.isNotEmpty() }
             for (s in sentences) {
                 val kind = classifySentence(s)

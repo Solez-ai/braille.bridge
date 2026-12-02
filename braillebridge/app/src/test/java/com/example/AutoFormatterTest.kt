@@ -30,7 +30,7 @@ class AutoFormatterTest {
     @Test
     fun `test single char packet newlines stripped into sentences`() {
         val now = System.currentTimeMillis()
-        // Simulate hardware sending Serial.println per character
+
         val raw = listOf("h", "\n", "e", "\n", "l", "\n", "l", "\n", "o", "\n", " ", "\n", "w", "\n", "o", "\n", "r", "\n", "l", "\n", "d")
         val chars = raw.map { TimedChar(it, now) }
         val blocks = AutoFormatter.format(chars)

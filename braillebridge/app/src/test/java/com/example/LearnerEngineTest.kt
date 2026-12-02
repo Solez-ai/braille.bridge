@@ -83,7 +83,7 @@ class LearnerEngineTest {
 
     @Test
     fun `test bangla greedy multi-char matching`() {
-        // 'ক্ষ' should match as single chord 0b011111 (dots 1, 2, 3, 4, 5)
+
         val ksh = LearnerEngine.decodeText("ক্ষ", isBangla = true)
         assertEquals(1, ksh.size)
         val step = ksh[0] as DecodedStep.ChordStep
@@ -91,14 +91,13 @@ class LearnerEngineTest {
         assertEquals(listOf(1, 2, 3, 4, 5), step.dots)
         assertEquals(false, step.shift)
 
-        // 'বাংলা' sequence
         val banglaSteps = LearnerEngine.decodeText("বাংলা", isBangla = true)
         assertEquals(5, banglaSteps.size)
-        assertEquals(listOf(1, 2), (banglaSteps[0] as DecodedStep.ChordStep).dots)       // ব
-        assertEquals(listOf(3, 4, 5), (banglaSteps[1] as DecodedStep.ChordStep).dots)    // া
-        assertEquals(listOf(5, 6), (banglaSteps[2] as DecodedStep.ChordStep).dots)       // ং
-        assertEquals(listOf(1, 2, 3), (banglaSteps[3] as DecodedStep.ChordStep).dots)    // ল
-        assertEquals(listOf(3, 4, 5), (banglaSteps[4] as DecodedStep.ChordStep).dots)    // া
+        assertEquals(listOf(1, 2), (banglaSteps[0] as DecodedStep.ChordStep).dots)
+        assertEquals(listOf(3, 4, 5), (banglaSteps[1] as DecodedStep.ChordStep).dots)
+        assertEquals(listOf(5, 6), (banglaSteps[2] as DecodedStep.ChordStep).dots)
+        assertEquals(listOf(1, 2, 3), (banglaSteps[3] as DecodedStep.ChordStep).dots)
+        assertEquals(listOf(3, 4, 5), (banglaSteps[4] as DecodedStep.ChordStep).dots)
     }
 
     @Test
@@ -109,6 +108,6 @@ class LearnerEngineTest {
 
         val iKar = LearnerEngine.decodeText("ি", isBangla = true)[0] as DecodedStep.ChordStep
         assertEquals(listOf(2, 3, 6), iKar.dots)
-        assertEquals(false, iKar.shift) // unshifted in Bharati Braille dictionary
+        assertEquals(false, iKar.shift)
     }
 }

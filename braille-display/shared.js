@@ -1,14 +1,9 @@
-/* BrailleBridge — shared.js Teacher Account UI · Google Translate bridge · Log Auto-Formatter · Exports library (saved + reviewable exports) Loaded by BOTH apps: - braille-desktop / braille-display  (teacher platform) - website                            (showcase site, demo exports) Exposes globals: BBTranslate, BBAutoFormat, BBExports, BBAccount Everything is self-contained — no dependencies on script.js. */
 (function () {
   'use strict';
 
-  /* 1. GOOGLE TRANSLATE BRIDGE - ALL LANGUAGES Uses the public translate_a/single endpoint (gtx client) with a v2 fallback. Source language is auto-detected by the API (sl=auto) and reported back so the UI can show "Bangla -> Spanish" etc. The full Google Translate catalogue is supported: every language Google Translate offers (~110+ codes). */
   const BBTranslate = {
     cache: new Map(),
 
-    // Full Google Translate catalogue: [code, English name, flag country code].
-    // Flag emoji are generated from the 2-letter country code at runtime.
-    // 'auto' first, then English + Bangla (primary audience), then the rest.
     LANGUAGES: [
       ['auto', 'Detect language', ''],
       ['en', 'English', 'GB'],
@@ -140,9 +135,8 @@
       ['zu', 'Zulu', 'ZA']
     ],
 
-    // Regional-indicator flag emoji from a 2-letter country code
     flag(cc) {
-      if (!cc || cc.length !== 2) return '\uD83C\uDF10'; // globe for world languages
+      if (!cc || cc.length !== 2) return '\uD83C\uDF10';
       const A = 0x1F1E6;
       const up = cc.toUpperCase();
       return String.fromCodePoint(A + up.charCodeAt(0) - 65, A + up.charCodeAt(1) - 65);
@@ -158,7 +152,6 @@
       return l ? (l[2] ? this.flag(l[2]) + ' ' + l[1] : l[1]) : code;
     },
 
-    // innerHTML for a <select> that picks a target language
     optionsHTML(selected) {
       return this.LANGUAGES.map(l =>
         '<option value="' + l[0] + '"' + (l[0] === selected ? ' selected' : '') + '>' +
@@ -170,8 +163,6 @@
       return /[\u0980-\u09FF]/.test(text);
     },
 
-    // Best-effort local source-language guess (Google's own detection,
-    // returned as res.detected, always takes precedence when available).
     detectLanguage(text) {
       if (!text) return null;
       if (this.hasBengali(text)) return 'bn';
@@ -187,11 +178,6 @@
       return 'en';
     },
 
-    // translate(text, target[, source]) -> { ok, text, detected } |
-    //                                        { ok: false, error }
-    // source 'auto' (default) lets Google detect; the detected code comes
-    // back in .detected so the UI can show "Bangla -> French".
-    // Results are cached per (source, target, text).
     async translate(text, target, source) {
       const trimmed = (text || '').trim();
       if (!trimmed) return { ok: false, text: '', error: 'nothing to translate' };
@@ -205,8 +191,6 @@
         return r;
       };
 
-      // Primary: gtx single endpoint (no key needed, generous limits).
-      // data[2] is the detected source language code when sl=auto.
       try {
         const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=' +
           encodeURIComponent(src) + '&tl=' + encodeURIComponent(target) +
@@ -219,9 +203,8 @@
             if (out) return done(out, typeof data[2] === 'string' ? data[2] : null);
           }
         }
-      } catch (e) { /* fall through to v2 */ }
+      } catch (e) {  }
 
-      // Fallback: simple v2 endpoint
       try {
         const url2 = 'https://translate.googleapis.com/language/translate/v2?target=' +
           encodeURIComponent(target) +
@@ -233,17 +216,14 @@
           const t = j && j.data && j.data.translations && j.data.translations[0];
           if (t && t.translatedText) return done(t.translatedText, t.detectedSourceLanguage || null);
         }
-      } catch (e) { /* ignore */ }
+      } catch (e) {  }
 
       return { ok: false, text: '', error: 'Translation unavailable (offline?)' };
     }
   };
 
-  /* 2. AUTO-FORMATTER Understands what the student typed and turns the raw character stream into structured, reviewable documents: titles · headings (Chapter/Section/Lesson/Exercise + Bangla) paragraphs (sentence spacing) · bullet lists · numbered lists per-line timestamps preserved from the original typing session */
   const BBAutoFormat = {
 
-    // Split a raw char stream (with optional {char, time} entries) into
-    // logical lines. Returns [{ text, time }] — time = first char typed.
     toLines(chars) {
       const lines = [];
       let cur = '', curTime = null;
@@ -257,7 +237,7 @@
         const ch = isObj ? entry.char : entry;
         if (ch === undefined || ch === null) continue;
         if (ch === ' ') {
-          // collapse runs of spaces into one word boundary
+
           if (cur !== '' && !cur.endsWith(' ')) cur += ' ';
           continue;
         }
@@ -269,7 +249,6 @@
       return lines;
     },
 
-    // Detect heading level from the words on a line.
     headingLevel(text) {
       const t = text.trim();
       if (/^(chapter|অধ্যায়)\b/i.test(t)) return 1;
@@ -284,30 +263,24 @@
       const t = line.text.trim();
       if (t.length === 0 || t.length > 60) return false;
       if (t.split(/\s+/).length > 6) return false;
-      if (/[.,;:!?।]$/.test(t)) return false; // titles don't end with punctuation
+      if (/[.,;:!?।]$/.test(t)) return false;
       return true;
     },
 
-    // Fix sentence spacing + punctuation positioning inside one line.
     fixPunctuation(text) {
       let t = text.replace(/\u00a0/g, ' ');
-      t = t.replace(/ +([.,;:!?।])/g, '$1');        // no space BEFORE punctuation
-      t = t.replace(/([.,;:!?।])(?=[^\s\d.,;:!?।])/g, '$1 '); // one space AFTER
-      t = t.replace(/\.{4,}/g, '...');               // normalize ellipses
+      t = t.replace(/ +([.,;:!?।])/g, '$1');
+      t = t.replace(/([.,;:!?।])(?=[^\s\d.,;:!?।])/g, '$1 ');
+      t = t.replace(/\.{4,}/g, '...');
       t = t.replace(/ {2,}/g, ' ');
       return t.trim();
     },
 
-    // Main entry: raw chars -> structured blocks
-    // blocks: { type: 'title'|'heading'|'para'|'bullet'|'numbered', text, time, level }
     format(chars) {
       const rawLines = this.toLines(chars);
       const blocks = [];
 
-      // Paragraphs: group consecutive lines; a blank gap (no way to know from
-      // char stream) or heading keyword starts a new block. Bullets/numbers
-      // start list items.
-      let para = null; // { lines: [{text,time}] }
+      let para = null;
       const flushPara = () => {
         if (!para || !para.lines.length) { para = null; return; }
         const joined = para.lines.map(l => l.text.trim()).join(' ');
@@ -340,13 +313,11 @@
         }
         if (!para) para = { lines: [] };
         para.lines.push(line);
-        // A line ending a sentence hard > 80 chars naturally wraps; we keep
-        // flowing unless the NEXT line starts a new construct.
+
         if (idx === rawLines.length - 1) flushPara();
       });
       flushPara();
 
-      // Title detection: very first block if it looks like one
       const first = blocks.find(b => b.type === 'para' || b.type === 'heading');
       if (first && first.type === 'para' && this.looksLikeTitle({ text: first.text }, true, blocks.length)) {
         first.type = 'title';
@@ -354,7 +325,6 @@
       return blocks;
     },
 
-    // Render blocks into a container (used by review modal)
     render(blocks, container, withTranslate) {
       container.innerHTML = '';
       if (!blocks.length) {
@@ -384,7 +354,6 @@
       }
     },
 
-    // Blocks -> clean plain text (for .txt downloads)
     toText(blocks) {
       const out = [];
       let n = 0;
@@ -399,7 +368,6 @@
     }
   };
 
-  /* 3. EXPORTS LIBRARY "Save to Exports" persists every export (student log, class log, demo session) into localStorage. The teacher opens the Exports tab later to review formatted documents, translate them, and re-download — a proper archive instead of loose .txt files. */
   const STORE_KEY = window.location.pathname.indexOf('website') >= 0
     ? 'bb-site-exports-v1' : 'bb-exports-v1';
 
@@ -414,12 +382,12 @@
 
   const BBExports = {
     list: loadExports(),
-    viewing: null, // id of export under review
+    viewing: null,
 
     all() { return this.list; },
 
     save(payload) {
-      // payload: { title, student, mode, source, chars, charsCount, stats }
+
       const blocks = BBAutoFormat.format(payload.chars || []);
       const doc = {
         id: 'ex_' + Date.now() + '_' + Math.floor(Math.random() * 1e4),
@@ -434,20 +402,18 @@
         created: Date.now()
       };
       this.list.unshift(doc);
-      if (this.list.length > 100) this.list.length = 100; // archive cap
+      if (this.list.length > 100) this.list.length = 100;
       persistExports(this.list);
       if (this._modalVisible) this.render();
       return doc.id;
     },
 
-    // Convenience wrappers used by script.js
     saveFromStudent(student, mode) {
       const readable = (typeof buildReadableLog === 'function')
         ? buildReadableLog(student.chars).map(l => ({
             char: ' ', time: l.time, _line: l.text
           })) : null;
-      // buildReadableLog joins words per line — feed the formatter line by
-      // line by re-splitting into word chars while keeping the line time.
+
       let chars;
       if (readable) {
         chars = [];
@@ -473,7 +439,7 @@
     saveClass(studentsArr, totalChars, mode) {
       let chars = [];
       for (const s of studentsArr) {
-        chars.push({ char: ' ', time: Date.now() }); // paragraph separators
+        chars.push({ char: ' ', time: Date.now() });
         chars = chars.concat(s.chars);
       }
       return this.save({
@@ -499,13 +465,11 @@
       this.render();
     },
 
-    /* ---------------- Modal UI ---------------- */
     _modalVisible: false,
 
     ensureModals() {
       if (document.getElementById('bbExportsModal')) return;
 
-      // ---- Exports modal ----
       const wrap = document.createElement('div');
       wrap.className = 'bb-modal-overlay';
       wrap.id = 'bbExportsModal';
@@ -529,7 +493,6 @@
         </div>`;
       document.body.appendChild(wrap);
 
-      // ---- Account modal ----
       const acc = document.createElement('div');
       acc.className = 'bb-modal-overlay';
       acc.id = 'bbAccountModal';
@@ -570,7 +533,6 @@
         </div>`;
       document.body.appendChild(acc);
 
-      // wire closers
       wrap.addEventListener('click', e => { if (e.target === wrap) this.closeModal(); });
       acc.addEventListener('click', e => { if (e.target === acc) this.closeAccount(); });
       wrap.querySelector('#bbExportsClose').addEventListener('click', () => this.closeModal());
@@ -595,8 +557,7 @@
 
     openAccount() {
       this.ensureModals();
-      // Live stats from whatever the host app exposes. script.js declares
-      // `students` with let (global lexical, not on window) — probe via typeof.
+
       try {
         let roster = null, totalChars = null;
         try { if (typeof students !== 'undefined' && Array.isArray(students)) roster = students; } catch (e) {}
@@ -610,7 +571,7 @@
           document.getElementById('bbAccStatChars').textContent = '—';
         }
         document.getElementById('bbAccStatExports').textContent = this.list.length;
-      } catch (e) { /* ignore */ }
+      } catch (e) {  }
       document.getElementById('bbAccountModal').classList.add('visible');
       document.body.style.overflow = 'hidden';
       this._accountVisible = true;
@@ -728,8 +689,8 @@
       BBAutoFormat.render(ex.blocks, doc, false);
 
       let showingRaw = false;
-      let currentBlocks = ex.blocks;   // what's on screen (original or translated)
-      let originalBlocks = ex.blocks;  // untouched original
+      let currentBlocks = ex.blocks;
+      let originalBlocks = ex.blocks;
 
       bar.querySelector('#bbReviewBack').addEventListener('click', () => { this.viewing = null; this.render(); });
       bar.querySelector('#bbReviewDl').addEventListener('click', () => this.download(ex, currentBlocks === originalBlocks ? null : currentBlocks));
@@ -746,7 +707,6 @@
       };
       bar.querySelector('#bbReviewRaw').addEventListener('click', () => { showingRaw = !showingRaw; showBlocks(); });
 
-      // ---- Translate into ANY of the 128 catalogue languages ----
       const showOrigBtn = bar.querySelector('#bbReviewShowOrig');
       bar.querySelector('#bbReviewTranslate').addEventListener('click', async () => {
         const lbl = document.getElementById('bbReviewTranslateLbl');
@@ -756,7 +716,7 @@
         lbl.textContent = 'Translating…';
         sel.disabled = true;
         const texts = currentBlocks.map(b => b.text);
-        const joined = texts.join('\n\u241F\n'); // segment separator preserved by translator
+        const joined = texts.join('\n\u241F\n');
         const res = await BBTranslate.translate(joined, target);
         sel.disabled = false;
         if (res.ok) {
@@ -771,7 +731,7 @@
           setTimeout(() => { lbl.textContent = 'Translate'; }, 2000);
         }
       });
-      // Show original restores the untouched document
+
       showOrigBtn.addEventListener('click', () => {
         currentBlocks = originalBlocks;
         showOrigBtn.style.display = 'none';
@@ -823,7 +783,6 @@
     }
   };
 
-  /* 4. ACCOUNT ENTRY POINTS The host page provides a trigger element (#accountChip or #siteAccountChip); shared.js wires it to the modal. */
   function init() {
     BBExports.ensureModals();
     const chip = document.getElementById('accountChip') || document.getElementById('siteAccountChip');

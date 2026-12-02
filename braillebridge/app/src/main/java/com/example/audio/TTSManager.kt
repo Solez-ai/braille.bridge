@@ -204,4 +204,3 @@ class TTSManager(context: Context) : TextToSpeech.OnInitListener {
         _isTtsReady.value = false
     }
 }
-

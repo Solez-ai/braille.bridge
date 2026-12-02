@@ -2,7 +2,6 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Dark Palette (default)
 val BgDark = Color(0xFF0F111A)
 val BgPanel = Color(0xFF161822)
 val BgCard = Color(0xFF1C1F2E)
@@ -23,7 +22,6 @@ val AccentBlue = Color(0xFF5A8AE0)
 val AccentPurple = Color(0xFF8A6AD4)
 val AccentTeal = Color(0xFF4AC8B8)
 
-// Light Palette
 val LightBgDark = Color(0xFFF4F3F0)
 val LightBgPanel = Color(0xFFFFFFFF)
 val LightBgCard = Color(0xFFFAF9F6)

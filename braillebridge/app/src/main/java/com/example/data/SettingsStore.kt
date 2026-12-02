@@ -34,7 +34,7 @@ class SettingsStore(context: Context) {
                 map[k] = obj.getString(k)
             }
         } catch (e: Exception) {
-            // Ignore
+
         }
         return map
     }

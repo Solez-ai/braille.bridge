@@ -1,11 +1,3 @@
-"""BrailleBridge — Pure Python Native Desktop Application (PyQt6).
-
-Replaces the legacy pywebview website wrapper with a 100% native Python GUI
-featuring direct multi-Bluetooth Low Energy (Bleak + WinRT) and USB Serial
-connectivity, interactive 6-dot Braille cells, expanded Student View,
-multi-student Teacher Mode, Smart Conditional Logs View (replacing Exam View),
-and Learner Freeplay & Chord Sequence Trainer.
-"""
 import json
 import os
 import sys
@@ -38,9 +30,7 @@ STUDENT_COLORS = [
     '#8a6ad4', '#4ac8b8', '#e08a5a', '#5ab8b8'
 ]
 
-
 _UI_FONT_NAME: str | None = None
-
 
 def get_ui_font_family() -> str:
     global _UI_FONT_NAME
@@ -54,18 +44,14 @@ def get_ui_font_family() -> str:
             _UI_FONT_NAME = "Segoe UI"
     return _UI_FONT_NAME
 
-
 def ui_font(size: int = 12, weight: QFont.Weight = QFont.Weight.Normal) -> QFont:
     return QFont(get_ui_font_family(), size, weight)
-
 
 def get_initials(name: str) -> str:
     parts = [w[0] for w in (name or 'S').split() if w]
     return ''.join(parts).upper()[:2] or 'ST'
 
-
 class ThemePalette:
-    """Official BrailleBridge design tokens — Midnight Navy primary, Cream/White paper, Bridge Orange accents."""
 
     DARK = {
         'bg_window': '#000B29',
@@ -115,20 +101,17 @@ class ThemePalette:
         'purple': '#6D28D9',
     }
 
-
 class RelayBridge(QObject):
     """Thread-safe Qt signal bridge from RelayManager background threads to GUI."""
-    sig_data = pyqtSignal(str, str)       # port_name, chunk
-    sig_ports = pyqtSignal(list)          # list of port dicts
-    sig_event = pyqtSignal(str, str)      # port_name, kind ('open'|'close'|'reconnect')
-    sig_scan_done = pyqtSignal(bool)      # silent
-    sig_student_conn_done = pyqtSignal(str, bool)  # port_name, ok
-    sig_roster_conn_done = pyqtSignal(int, bool, bool, str)  # student_id, is_disconnect, ok, port_name
-    sig_sim_char = pyqtSignal(int, str, int)  # student_id, ch, chord
-
+    sig_data = pyqtSignal(str, str)
+    sig_ports = pyqtSignal(list)
+    sig_event = pyqtSignal(str, str)
+    sig_scan_done = pyqtSignal(bool)
+    sig_student_conn_done = pyqtSignal(str, bool)
+    sig_roster_conn_done = pyqtSignal(int, bool, bool, str)
+    sig_sim_char = pyqtSignal(int, str, int)
 
 class BrailleDotButton(QPushButton):
-    """Custom-painted circular Braille dot button with smooth spring pop animation."""
 
     def __init__(self, dot_number: int, parent=None):
         super().__init__(parent)
@@ -191,9 +174,7 @@ class BrailleDotButton(QPushButton):
             p.setPen(QColor(pal['text_secondary']))
         p.drawText(rect, Qt.AlignmentFlag.AlignCenter, str(self.dot_number))
 
-
 class MiniBrailleCell(QWidget):
-    """Compact 6-dot Braille cell indicator for Student Feed Cards and Chord Trainer."""
 
     def __init__(self, chord: int = 0, size_scale: float = 1.0, is_dark: bool = False, parent=None):
         super().__init__(parent)
@@ -236,7 +217,6 @@ class MiniBrailleCell(QWidget):
                 p.setPen(QPen(QColor(pal['border']), 1.0))
             p.drawEllipse(QRectF(cx - r, cy - r, r * 2, r * 2))
 
-
 class StatusDot(QWidget):
     """Crisp anti-aliased status circle replacing raw bullet characters."""
 
@@ -257,7 +237,6 @@ class StatusDot(QWidget):
         p.setPen(Qt.PenStyle.NoPen)
         p.drawEllipse(QRectF(0.5, 0.5, self.width() - 1, self.height() - 1))
 
-
 class BrailleBridgeWindow(QMainWindow):
     """Main Native Desktop Window for BrailleBridge."""
 
@@ -267,19 +246,17 @@ class BrailleBridgeWindow(QMainWindow):
         self.resize(1420, 900)
         self.setMinimumSize(1040, 680)
 
-        # State (Light mode only)
         self.is_dark = False
-        self.current_mode = 'student'  # 'student' | 'teacher' | 'logs' | 'learn'
+        self.current_mode = 'student'
         self.speech = SpeechEngine()
 
-        # Student view state
         self.student_dots = set()
         self.student_chord = 0
         self.is_bangla = False
         self.shift_active = False
-        self.caps_mode = 'OFF'  # 'OFF' | 'ONCE' | 'LOCK'
-        self.student_chars = []        # list of {'char': str, 'time': int_ms}
-        self.student_recent = []       # last 60 chars
+        self.caps_mode = 'OFF'
+        self.student_chars = []
+        self.student_recent = []
         self.student_port = None
         self.student_connected = False
         self.student_output_expanded = False  # Full-window expansion toggle
@@ -293,41 +270,33 @@ class BrailleBridgeWindow(QMainWindow):
         self._caret_timer.timeout.connect(self._toggle_caret_blink)
         self._caret_timer.start(520)
 
-        # Teacher roster state
-        self.students = []             # list of student dicts
+        self.students = []
         self.student_id_seq = 1
         self.active_teacher_student_id = None
         self.braille_pad_visible = False
         self.available_ports = []
 
-        # Logs state (persisted per-student log records)
-        self.student_logs = []         # list of exported log records
+        self.student_logs = []
         self.selected_log_student = None
-        self.selected_log_session_id = None  # None = 'All Today / Combined'
+        self.selected_log_session_id = None
         self.log_raw_mode = False
         self.log_translated_blocks = None
         self.log_translated_label = None
 
-        # Learner state
         self.learner_lang = 'en'
         self.decoder_lang = 'en'
         self.learner_words = []
         self.last_spoken_word = ''
 
-        # Teacher / Classroom profile (persisted in SETTINGS_FILE)
         self.teacher_name = "Teacher"
         self.school_name = "BrailleBridge Classroom"
         self.teacher_email = ""
-        # Hardware chord timing defaults (0 ms window = instant decode-on-release, 15 ms debounce)
         self.chord_debounce_ms = 15
         self.chord_window_ms = 0
 
-        # Load persisted data
         self._load_persisted_state()
 
-        # Build UI
         self._build_ui()
-        # Prevent buttons/dropdowns/scrollareas from stealing Spacebar or Enter clicks
         from PyQt6.QtWidgets import QComboBox, QCheckBox, QScrollArea
         for w in self.findChildren((QPushButton, QComboBox, QCheckBox, QScrollArea)):
             w.setFocusPolicy(Qt.FocusPolicy.NoFocus)
@@ -336,7 +305,6 @@ class BrailleBridgeWindow(QMainWindow):
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self._apply_theme()
 
-        # Initialize RelayManager with thread-safe signal bridge
         self.bridge = RelayBridge()
         self.bridge.sig_data.connect(self._on_relay_data)
         self.bridge.sig_ports.connect(self._on_relay_ports)
@@ -348,10 +316,8 @@ class BrailleBridgeWindow(QMainWindow):
 
         self.relay = RelayManager(self._relay_emit_callback)
 
-        # Populate initial ports
         QTimer.singleShot(200, self._initial_port_scan)
 
-    # ================================================================ PERSISTENCE
     def _load_persisted_state(self):
         os.makedirs(DATA_DIR, exist_ok=True)
         try:
@@ -381,7 +347,6 @@ class BrailleBridgeWindow(QMainWindow):
         except Exception:
             self.student_logs = []
 
-        # Always start Teacher roster empty on launch (no pre-populated/demo students)
         self.students = []
         try:
             if os.path.exists(ROSTER_FILE):
@@ -433,7 +398,6 @@ class BrailleBridgeWindow(QMainWindow):
         except Exception:
             pass
 
-    # ================================================================ RELAY BRIDGE
     def _relay_emit_callback(self, kind, port, payload):
         if kind == 'data':
             self.bridge.sig_data.emit(str(port or ''), str(payload or ''))
@@ -492,11 +456,9 @@ class BrailleBridgeWindow(QMainWindow):
         if not chunk:
             return
 
-        # 1. Check if this port is the Student View device
         if port_name == self.student_port or (self.student_port is None and not any(s.get('portName') == port_name for s in self.students)):
             self._process_incoming_chunk_for_student(chunk)
 
-        # 2. Check if this port belongs to any student in Teacher Roster
         for s in self.students:
             if s.get('portName') == port_name:
                 self._process_incoming_chunk_for_roster_student(s, chunk)
@@ -581,7 +543,6 @@ class BrailleBridgeWindow(QMainWindow):
             self._update_single_student_card(student)
             self._update_teacher_stats()
 
-    # ================================================================ UI CONSTRUCTION
     def _build_ui(self):
         self._section_headers = []
         central = QWidget()
@@ -591,14 +552,12 @@ class BrailleBridgeWindow(QMainWindow):
         self.root_layout.setContentsMargins(20, 16, 20, 16)
         self.root_layout.setSpacing(14)
 
-        # ── Global Top Header Bar ───────────────────────────────────────────
         self.header_frame = QFrame()
         self.header_frame.setObjectName("HeaderFrame")
         header_layout = QHBoxLayout(self.header_frame)
         header_layout.setContentsMargins(16, 10, 16, 10)
         header_layout.setSpacing(10)
 
-        # Brand Logo & Title
         self.logo_badge = QLabel()
         self.logo_badge.setFixedSize(36, 36)
         self.logo_badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -610,7 +569,6 @@ class BrailleBridgeWindow(QMainWindow):
 
         header_layout.addStretch(1)
 
-        # Mode Segmented Control (Student | Teacher | Logs | Learn)
         self.nav_container = QFrame()
         self.nav_container.setObjectName("NavContainer")
         nav_layout = QHBoxLayout(self.nav_container)
@@ -641,7 +599,6 @@ class BrailleBridgeWindow(QMainWindow):
 
         header_layout.addWidget(self.nav_container)
 
-        # Teacher Profile Pill
         self.profile_btn = QPushButton(f"{get_initials(self.teacher_name)}  {self.teacher_name}")
         self.profile_btn.setIconSize(QSize(15, 15))
         self.profile_btn.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
@@ -649,7 +606,6 @@ class BrailleBridgeWindow(QMainWindow):
         self.profile_btn.clicked.connect(self._open_account_dialog)
         header_layout.addWidget(self.profile_btn)
 
-        # Chord Timing / Speed Button
         self.timing_btn = QPushButton("Timing")
         self.timing_btn.setIconSize(QSize(15, 15))
         self.timing_btn.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
@@ -658,7 +614,6 @@ class BrailleBridgeWindow(QMainWindow):
         self.timing_btn.clicked.connect(self._open_timing_dialog)
         header_layout.addWidget(self.timing_btn)
 
-        # Connection Status Pill
         conn_pill = QWidget()
         conn_pill_lay = QHBoxLayout(conn_pill)
         conn_pill_lay.setContentsMargins(8, 4, 8, 4)
@@ -672,7 +627,6 @@ class BrailleBridgeWindow(QMainWindow):
 
         self.root_layout.addWidget(self.header_frame)
 
-        # ── Main Stacked Views ──────────────────────────────────────────────
         self.stack = QStackedWidget()
         self.view_student = self._build_student_view()
         self.view_teacher = self._build_teacher_view()
@@ -686,28 +640,24 @@ class BrailleBridgeWindow(QMainWindow):
 
         self.root_layout.addWidget(self.stack, 1)
 
-        # Toast notification banner at bottom
         self.toast_lbl = QLabel("")
         self.toast_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.toast_lbl.setFixedHeight(36)
         self.toast_lbl.hide()
         self.root_layout.addWidget(self.toast_lbl)
 
-    # ---------------------------------------------------------------- VIEW 1: STUDENT (Microsoft Word Document Workspace)
     def _build_student_view(self) -> QWidget:
         page = QWidget()
         root = QVBoxLayout(page)
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(10)
 
-        # 1. Word-style Top Ribbon (Connection + Audio + Script + Document Actions)
         ribbon = QFrame()
         ribbon.setProperty("card", True)
         rib_lay = QVBoxLayout(ribbon)
         rib_lay.setContentsMargins(16, 12, 16, 12)
         rib_lay.setSpacing(10)
 
-        # Row 1: Device & Connection
         row1 = QHBoxLayout()
         row1.setSpacing(10)
 
@@ -749,7 +699,6 @@ class BrailleBridgeWindow(QMainWindow):
         row1.addWidget(self.student_conn_info)
         rib_lay.addLayout(row1)
 
-        # Row 2: Audio, Script, Braille Pad Drawer Toggle, Document Actions
         row2 = QHBoxLayout()
         row2.setSpacing(10)
 
@@ -811,7 +760,6 @@ class BrailleBridgeWindow(QMainWindow):
         rib_lay.addLayout(row2)
         root.addWidget(ribbon)
 
-        # 2. Document Body: Optional Left Braille Pad Drawer + Centered Word Paper Sheet
         body_row = QHBoxLayout()
         body_row.setContentsMargins(0, 0, 0, 0)
         body_row.setSpacing(14)
@@ -886,7 +834,6 @@ class BrailleBridgeWindow(QMainWindow):
         self.student_left_panel.hide()
         body_row.addWidget(self.student_left_panel)
 
-        # Centered Word Desk + Paper Sheet
         desk = QFrame()
         desk.setProperty("desk", True)
         desk_lay = QHBoxLayout(desk)
@@ -901,7 +848,6 @@ class BrailleBridgeWindow(QMainWindow):
         out_lay.setContentsMargins(46, 30, 46, 22)
         out_lay.setSpacing(12)
 
-        # Document Header inside paper
         doc_hdr = QHBoxLayout()
         self.live_out_title = SectionHeader("file_text", "STUDENT DOCUMENT")
         self._section_headers.append(self.live_out_title)
@@ -926,7 +872,6 @@ class BrailleBridgeWindow(QMainWindow):
         sep.setProperty("hairline", True)
         out_lay.addWidget(sep)
 
-        # Main Word-Style Paper Text Canvas (permanently zoomed for readability)
         self.live_text_edit = QTextEdit()
         self.live_text_edit.setReadOnly(True)
         self.live_text_edit.setProperty("paperEditor", True)
@@ -934,7 +879,6 @@ class BrailleBridgeWindow(QMainWindow):
         self.live_text_edit.setFont(ui_font(22))
         out_lay.addWidget(self.live_text_edit, 1)
 
-        # Hidden legacy container so recent_chars_lbl updates never error
         self.recent_card = QFrame()
         self.recent_card.hide()
         self.recent_chars_lbl = QLabel("")
@@ -966,14 +910,12 @@ class BrailleBridgeWindow(QMainWindow):
         root.addLayout(body_row, 1)
         return page
 
-    # ---------------------------------------------------------------- VIEW 2: TEACHER (Student Document Tabs + Paper)
     def _build_teacher_view(self) -> QWidget:
         page = QWidget()
         layout = QVBoxLayout(page)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(10)
 
-        # 1. Teacher Top Ribbon: Inline Add Student + Class Actions
         ribbon = QFrame()
         ribbon.setProperty("card", True)
         rib_lay = QVBoxLayout(ribbon)
@@ -1050,7 +992,6 @@ class BrailleBridgeWindow(QMainWindow):
 
         layout.addWidget(ribbon)
 
-        # 2. Horizontal Student Document Tab Bar (Switch between each student's document!)
         self.teacher_tabs_bar = QFrame()
         self.teacher_tabs_bar.setProperty("card", True)
         tabs_outer = QHBoxLayout(self.teacher_tabs_bar)
@@ -1070,7 +1011,6 @@ class BrailleBridgeWindow(QMainWindow):
         tabs_outer.addWidget(self.teacher_tabs_scroll, 1)
         layout.addWidget(self.teacher_tabs_bar)
 
-        # 3. Centered Microsoft Word-Style Active Student Document Desk
         desk = QFrame()
         desk.setProperty("desk", True)
         desk_lay = QHBoxLayout(desk)
@@ -1085,7 +1025,6 @@ class BrailleBridgeWindow(QMainWindow):
         tp_lay.setContentsMargins(46, 26, 46, 24)
         tp_lay.setSpacing(12)
 
-        # Active Student Document Header + Controls
         self.teacher_doc_hdr = QWidget()
         td_hdr = QHBoxLayout(self.teacher_doc_hdr)
         td_hdr.setContentsMargins(0, 0, 0, 0)
@@ -1153,21 +1092,18 @@ class BrailleBridgeWindow(QMainWindow):
         desk_lay.addStretch(1)
         layout.addWidget(desk, 1)
 
-        # Keep hidden dummy containers so legacy helpers never fail
         self.roster_scroll = QScrollArea()
         self.roster_scroll.hide()
         self.feed_scroll = QScrollArea()
         self.feed_scroll.hide()
         return page
 
-    # ---------------------------------------------------------------- VIEW 3: LOGS / EXPORTS
     def _build_logs_view(self) -> QWidget:
         page = QWidget()
         root = QVBoxLayout(page)
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(10)
 
-        # 1. Full-Width Word-style Exports Ribbon (never crowds the paper header)
         ribbon = QFrame()
         ribbon.setProperty("card", True)
         rib_lay = QHBoxLayout(ribbon)
@@ -1218,7 +1154,6 @@ class BrailleBridgeWindow(QMainWindow):
 
         root.addWidget(ribbon)
 
-        # 2. Body: Slim Student List Sidebar + Centered Word Document Reader
         body = QHBoxLayout()
         body.setContentsMargins(0, 0, 0, 0)
         body.setSpacing(14)
@@ -1268,7 +1203,6 @@ class BrailleBridgeWindow(QMainWindow):
         right_lay.setContentsMargins(46, 28, 46, 24)
         right_lay.setSpacing(12)
 
-        # Clean Paper Header (only Title + Metadata — zero cramped controls)
         doc_top = QHBoxLayout()
         doc_top.setSpacing(12)
         self.log_doc_title = QLabel("Select a Student")
@@ -1287,7 +1221,6 @@ class BrailleBridgeWindow(QMainWindow):
         sep.setProperty("hairline", True)
         right_lay.addWidget(sep)
 
-        # Scrollable Formatted Document Canvas
         self.log_doc_scroll = QScrollArea()
         self.log_doc_scroll.setWidgetResizable(True)
         self.log_doc_scroll.setFrameShape(QFrame.Shape.NoFrame)
@@ -1305,14 +1238,12 @@ class BrailleBridgeWindow(QMainWindow):
         root.addLayout(body, 1)
         return page
 
-    # ---------------------------------------------------------------- VIEW 4: LEARN
     def _build_learn_view(self) -> QWidget:
         page = QWidget()
         layout = QVBoxLayout(page)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(16)
 
-        # Card 1: Freeplay Playground
         fp_card = QFrame()
         fp_card.setProperty("card", True)
         fp_lay = QVBoxLayout(fp_card)
@@ -1376,7 +1307,6 @@ class BrailleBridgeWindow(QMainWindow):
 
         layout.addWidget(fp_card)
 
-        # Card 2: Chord Sequence Trainer ("See What Codes You Need")
         tr_card = QFrame()
         tr_card.setProperty("card", True)
         tr_lay = QVBoxLayout(tr_card)
@@ -1434,7 +1364,6 @@ class BrailleBridgeWindow(QMainWindow):
         layout.addWidget(tr_card, 1)
         return page
 
-    # ================================================================ NAVIGATION & THEME
     def switch_mode(self, mode: str):
         self.current_mode = mode
         idx_map = {'student': 0, 'teacher': 1, 'logs': 2, 'learn': 3}
@@ -1485,7 +1414,6 @@ class BrailleBridgeWindow(QMainWindow):
                     f"border: none; border-radius: 4px; padding: 4px 16px;"
                 )
 
-        # Crisp vector icons on all toolbar & action buttons
         self.profile_btn.setIcon(svg_icon('user', gold, 15))
         self.timing_btn.setIcon(svg_icon('clock', fg, 15))
         self.btn_scan_ble.setIcon(svg_icon('refresh', fg, 14))
@@ -1695,7 +1623,6 @@ class BrailleBridgeWindow(QMainWindow):
         self.toast_lbl.show()
         QTimer.singleShot(3200, self.toast_lbl.hide)
 
-    # ================================================================ STUDENT VIEW HANDLERS
     def _refresh_port_combos(self):
         pal = ThemePalette.DARK if self.is_dark else ThemePalette.LIGHT
         fg = pal['text_primary']
@@ -1718,7 +1645,6 @@ class BrailleBridgeWindow(QMainWindow):
             if idx >= 0:
                 self.student_port_combo.setCurrentIndex(idx)
 
-        # 2) Teacher combo: filtered by teacher_conn_type_combo (ble / usb / later)
         prev_tc = self.teacher_port_combo.currentData()
         self.teacher_port_combo.clear()
         conn_mode = self.teacher_conn_type_combo.currentData() if hasattr(self, 'teacher_conn_type_combo') else 'ble'
@@ -1940,13 +1866,11 @@ class BrailleBridgeWindow(QMainWindow):
         if len(self.student_recent) > 60:
             self.student_recent.pop(0)
 
-        # Speech feedback
         if ch == ' ':
             self.speech.speak('space', self.is_bangla)
         else:
             self.speech.speak(ch, self.is_bangla)
 
-        # Mirror to teacher student if active
         if self.mirror_student_id is not None:
             for s in self.students:
                 if s['id'] == self.mirror_student_id:
@@ -1954,7 +1878,6 @@ class BrailleBridgeWindow(QMainWindow):
                     s['lastChord'] = CHAR_TO_CHORD.get(ch, 0)
                     break
 
-        # Trigger typing animations: 6-dot pulse + O(1) incremental text append
         self._animate_dots_for_char(ch)
         self._append_live_text_fast(ch)
 
@@ -1965,7 +1888,6 @@ class BrailleBridgeWindow(QMainWindow):
         pass
 
     def _append_live_text_fast(self, ch: str):
-        """O(1) incremental append to QTextEdit without re-parsing HTML DOM on every keystroke."""
         text_len = len(self.student_chars)
         words = len(''.join(x['char'] for x in self.student_chars).split()) if text_len else 0
         self.live_out_stats.setText(f"{words} words · {text_len} chars")
@@ -2105,7 +2027,6 @@ class BrailleBridgeWindow(QMainWindow):
         self.btn_ind_caps.setStyleSheet(active_style if self.caps_mode != 'OFF' else idle_style)
         self.btn_ind_shift.setStyleSheet(active_style if self.shift_active else idle_style)
 
-        # Keep the prominent Sound ON/OFF button in the Student View main menu synced
         self.btn_student_sound_toggle.setText("Sound ON" if self.speech.enabled else "Sound OFF")
         self.btn_student_sound_toggle.setIcon(
             svg_icon('volume_on' if self.speech.enabled else 'volume_off', pal['green'] if self.speech.enabled else muted, 14)
@@ -2179,7 +2100,6 @@ class BrailleBridgeWindow(QMainWindow):
         self.show_toast("Student View mirrored to Teacher Mode!")
         self.switch_mode('teacher')
 
-    # ================================================================ TEACHER VIEW HANDLERS
     def _add_student_from_form(self):
         name = self.input_student_name.text().strip()
         if not name:
@@ -2214,7 +2134,6 @@ class BrailleBridgeWindow(QMainWindow):
         self._save_persisted_roster()
         self._rebuild_teacher_ui()
 
-        # Advance combo to next unassigned device so adding multiple students is seamless
         used_ports = {s.get('portName') for s in self.students if s.get('portName')}
         for idx in range(self.teacher_port_combo.count()):
             cand = self.teacher_port_combo.itemData(idx)
@@ -2391,7 +2310,6 @@ class BrailleBridgeWindow(QMainWindow):
         pal = ThemePalette.DARK if self.is_dark else ThemePalette.LIGHT
         self._update_teacher_stats()
 
-        # 1. Rebuild Horizontal Student Document Tab Bar
         while self.teacher_tabs_layout.count():
             item = self.teacher_tabs_layout.takeAt(0)
             if item.widget():
@@ -2436,7 +2354,6 @@ class BrailleBridgeWindow(QMainWindow):
             s['_tab_btn'] = btn
         self.teacher_tabs_layout.addStretch(1)
 
-        # 2. Populate Active Student's Word Paper Sheet
         self.td_avatar.setText(get_initials(active['name']))
         self.td_avatar.setStyleSheet(
             f"background-color: {pal['navy']}; color: #ffffff; border: 2px solid {pal['gold']}; "
@@ -2552,7 +2469,6 @@ class BrailleBridgeWindow(QMainWindow):
         lay.addWidget(big_text, 1)
         dlg.exec()
 
-    # ================================================================ LOGS VIEW & SMART CONDITIONAL FORMATTING
     def export_single_student_to_logs(self, student: dict):
         chars = student.get('chars', [])
         if not chars:
@@ -2570,12 +2486,8 @@ class BrailleBridgeWindow(QMainWindow):
             self._rebuild_logs_ui()
 
     def export_all_to_logs(self):
-        """Export All button handler (works from both Student View and Teacher View).
-        Saves each student's writing into the Student Logs record so clicking a student
-        in the Logs tab displays everything they wrote that day."""
         exported_count = 0
 
-        # 1. If Student View has characters (and isn't already mirrored), record Student View
         if self.student_chars and self.mirror_student_id is None:
             self._save_student_log_entry(
                 student_name="Student View",
@@ -2585,7 +2497,6 @@ class BrailleBridgeWindow(QMainWindow):
             )
             exported_count += 1
 
-        # 2. Export every student in Teacher Roster
         for s in self.students:
             if s['chars']:
                 self._save_student_log_entry(
@@ -2596,7 +2507,6 @@ class BrailleBridgeWindow(QMainWindow):
                 )
                 exported_count += 1
 
-        # Also flush hardware relay logs to disk
         self.relay.save_all_logs()
         self._save_persisted_logs()
 
@@ -2628,11 +2538,8 @@ class BrailleBridgeWindow(QMainWindow):
         self.selected_log_student = student_name
 
     def _get_student_directory_groups(self):
-        """Aggregate all students from saved logs + active roster so the Logs tab
-        always lists every student and their writing."""
         groups = {}
 
-        # 1. From saved exports/logs
         for entry in self.student_logs:
             sname = entry.get('studentName') or 'Student'
             if sname not in groups:
@@ -2644,7 +2551,6 @@ class BrailleBridgeWindow(QMainWindow):
                 }
             groups[sname]['sessions'].append(entry)
 
-        # 2. Also include active roster students (even if not exported yet, or with live chars)
         for idx, s in enumerate(self.students):
             sname = s['name']
             if sname not in groups:
@@ -2670,7 +2576,6 @@ class BrailleBridgeWindow(QMainWindow):
                     'timeStr': 'Live Session',
                 })
 
-        # 3. Also include Student View if it has live chars and no saved logs yet
         if self.student_chars and 'Student View' not in groups:
             blocks = SmartFormatter.format_blocks(self.student_chars)
             plain = ''.join(x['char'] for x in self.student_chars)
@@ -2698,7 +2603,6 @@ class BrailleBridgeWindow(QMainWindow):
         pal = ThemePalette.DARK if self.is_dark else ThemePalette.LIGHT
         groups = self._get_student_directory_groups()
 
-        # Clear student list on left
         while self.logs_students_layout.count():
             item = self.logs_students_layout.takeAt(0)
             if item.widget():
@@ -2728,7 +2632,6 @@ class BrailleBridgeWindow(QMainWindow):
             total_chars = sum(s.get('charsCount', 0) for s in sessions)
             latest_date = sessions[0].get('dateStr', 'Today') if sessions else 'No writing yet'
 
-            # Preview snippet
             snippet = "No writing exported yet"
             if sessions and sessions[0].get('blocks'):
                 snippet = sessions[0]['blocks'][0].get('text', '')[:65]
@@ -2832,7 +2735,6 @@ class BrailleBridgeWindow(QMainWindow):
         sessions = grp['sessions']
         sel_id = self.selected_log_session_id
         if not sel_id or sel_id == "ALL":
-            # Combine blocks across sessions in chronological order
             combined = []
             for s in reversed(sessions):
                 combined.extend(s.get('blocks', []))
@@ -2845,9 +2747,6 @@ class BrailleBridgeWindow(QMainWindow):
         self._render_log_document_blocks(blocks)
 
     def _render_log_document_blocks(self, blocks: list):
-        """Render the student's writing in a nice, big editorial layout with
-        Smart Conditional Formatting (Title, Section Heading, Question, Answer,
-        Math Expression, Highlight Callout, Lists, and Large Prose Paragraphs)."""
         pal = ThemePalette.DARK if self.is_dark else ThemePalette.LIGHT
 
         while self.log_doc_layout.count():
@@ -3013,7 +2912,6 @@ class BrailleBridgeWindow(QMainWindow):
                 self.log_doc_layout.addWidget(row_w)
 
             else:
-                # Standard Big Readable Prose Paragraph
                 p_card = QFrame()
                 p_card.setStyleSheet(
                     f"background-color: {pal['bg_surface']}; border-radius: 10px; padding: 14px 18px;"
@@ -3100,7 +2998,6 @@ class BrailleBridgeWindow(QMainWindow):
         self._rebuild_logs_ui()
         self.show_toast("Cleared saved log history.")
 
-    # ================================================================ LEARN VIEW HANDLERS
     def _set_learner_lang(self, lang: str):
         self.learner_lang = lang
         self.is_bangla = (lang == 'bn')
@@ -3197,7 +3094,6 @@ class BrailleBridgeWindow(QMainWindow):
 
         self.decoder_grid.addStretch(1)
 
-    # ================================================================ ACCOUNT DIALOG
     def _open_account_dialog(self):
         pal = ThemePalette.DARK if self.is_dark else ThemePalette.LIGHT
         dlg = QDialog(self)
@@ -3270,7 +3166,6 @@ class BrailleBridgeWindow(QMainWindow):
         lay.addLayout(btn_row)
         dlg.exec()
 
-    # ================================================================ LIVE CHORD TIMING DIALOG
     def _open_timing_dialog(self):
         from PyQt6.QtWidgets import QSlider
         pal = ThemePalette.DARK if self.is_dark else ThemePalette.LIGHT
@@ -3379,7 +3274,6 @@ class BrailleBridgeWindow(QMainWindow):
         lay.addLayout(btn_row)
         dlg.exec()
 
-    # ================================================================ KEYBOARD SHORTCUTS & BLE KEYBOARD CAPTURE
     def keyPressEvent(self, event: QKeyEvent):
         if event.isAutoRepeat():
             return
@@ -3392,7 +3286,6 @@ class BrailleBridgeWindow(QMainWindow):
         mods = event.modifiers()
         txt = event.text()
 
-        # Alt+L toggles language, Alt+S toggles shift
         if (mods & Qt.KeyboardModifier.AltModifier) and key == Qt.Key.Key_L:
             self._toggle_language()
             return
@@ -3401,7 +3294,6 @@ class BrailleBridgeWindow(QMainWindow):
             return
 
         if self.current_mode == 'student':
-            # When connected via USB Serial or BLE NUS, ignore OS HID keystrokes so
             # BLE HID + Serial/NUS never double-type the same character.
             if self.student_connected and self.student_port != "KEYBOARD":
                 event.accept()
@@ -3437,13 +3329,11 @@ class BrailleBridgeWindow(QMainWindow):
             self.relay.shutdown()
         super().closeEvent(event)
 
-
 def main():
     app = QApplication(sys.argv)
     win = BrailleBridgeWindow()
     win.show()
     sys.exit(app.exec())
-
 
 if __name__ == '__main__':
     main()

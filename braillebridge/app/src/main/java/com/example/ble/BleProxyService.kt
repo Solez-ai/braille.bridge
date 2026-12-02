@@ -46,7 +46,7 @@ sealed class BleEvent {
     data class DeviceDisconnected(val address: String) : BleEvent()
     data class IncomingLine(val address: String, val line: String) : BleEvent()
     data class IncomingChars(val address: String, val chars: String) : BleEvent()
-    /** Human-readable pipeline diagnostic, surfaced in the in-app console. */
+
     data class Debug(val message: String) : BleEvent()
 }
 
@@ -89,7 +89,6 @@ class BleProxyService : Service() {
     private var isHighDutyScan = false
     private var periodicScanRunnable: Runnable? = null
 
-    // Native Bluetooth state and connection broadcast receiver
     private val nativeBluetoothReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             val action = intent.action ?: return
@@ -132,11 +131,9 @@ class BleProxyService : Service() {
                         }
                     }
                 }
-                // API 33+: fires whenever any LE device enters/leaves the GATT-connected
+
                 // set — including the OS's own HID-host connection to BrailleBridge.
-                // ACTION_ACL_CONNECTED does NOT fire for that path (it is classic-BR/EDR
-                // oriented), so this broadcast is the reliable trigger on modern phones.
-                // NOTE: the framework constant is @hide — match the literal action string.
+
                 "android.bluetooth.action.GATT_CONNECTED_DEVICES_CHANGED" -> {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                         checkSystemConnectedDevices()
@@ -165,13 +162,12 @@ class BleProxyService : Service() {
             deviceMap[address] = ScannedBleDevice(device, name, address, rssi)
 
             val now = SystemClock.uptimeMillis()
-            // Throttle UI emissions: only emit on new discovery or at most once every 1200ms
+
             if (isNew || now - lastScanEmitTime > 1200L) {
                 lastScanEmitTime = now
                 _scannedDevices.value = deviceMap.values.toList()
             }
 
-            // Auto-connect when a scan reveals an assigned student device, or when an unassigned BrailleBridge device appears
             if (isBrailleBridgeDevice(name) && (connections[address]?.isConnected != true)) {
                 val assignments = settingsStore.getAssignments()
                 val isAssigned = assignments.containsValue(address)
@@ -203,7 +199,6 @@ class BleProxyService : Service() {
         createNotificationChannel()
         promoteToForeground()
 
-        // Register broadcast receiver for native phone Bluetooth connections
         val filter = IntentFilter().apply {
             addAction(BluetoothDevice.ACTION_ACL_CONNECTED)
             addAction(BluetoothDevice.ACTION_ACL_DISCONNECTED)
@@ -211,7 +206,7 @@ class BleProxyService : Service() {
             addAction(BluetoothAdapter.ACTION_CONNECTION_STATE_CHANGED)
             addAction(BluetoothAdapter.ACTION_STATE_CHANGED)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                // Constant is @hide; the literal action string is the public contract
+
                 addAction("android.bluetooth.action.GATT_CONNECTED_DEVICES_CHANGED")
             }
         }
@@ -221,10 +216,8 @@ class BleProxyService : Service() {
             Log.e(TAG, "Failed to register nativeBluetoothReceiver", e)
         }
 
-        // Check already connected / bonded devices natively on the phone
         checkSystemConnectedDevices()
 
-        // Start low-power periodic scan
         startPeriodicScanner()
     }
 
@@ -241,7 +234,7 @@ class BleProxyService : Service() {
         try {
             unregisterReceiver(nativeBluetoothReceiver)
         } catch (e: Exception) {
-            // Ignore
+
         }
         stopScan()
         periodicScanRunnable?.let { handler.removeCallbacks(it) }
@@ -266,8 +259,6 @@ class BleProxyService : Service() {
 
         Log.d(TAG, "Native device connected: '$name' ($address)")
 
-        // Recognition is NAME-based only — fresh HID bonds frequently report an
-        // empty device.name, so address/assignment checks must never gate pickup.
         if (!isBrailleBridgeDevice(name)) {
             return
         }
@@ -283,9 +274,8 @@ class BleProxyService : Service() {
         val adapter = bluetoothAdapter ?: return
         if (!adapter.isEnabled) return
 
-        // 1. HIGHEST RELIABILITY: devices the system reports as GATT-connected right
         //    now (covers the OS's own HID-host connection to BrailleBridge, where
-        //    device.name may still be blank on a fresh bond).
+
         try {
             val manager = bluetoothManager
             if (manager != null) {
@@ -304,10 +294,6 @@ class BleProxyService : Service() {
             Log.e(TAG, "Error checking connected GATT devices", e)
         }
 
-        // 2. Fallback: bonded (paired) devices — picks BrailleBridge up again after
-        //    an app restart or BT toggle when the OS has not yet reported it GATT-
-        //    connected. connectGatt() is idempotent-ish: it joins the existing ACL
-        //    link if one is already up.
         try {
             val bonded = adapter.bondedDevices
             if (bonded != null) {
@@ -325,7 +311,6 @@ class BleProxyService : Service() {
             Log.e(TAG, "Error checking bonded devices", e)
         }
 
-        // 3. Assigned student devices from settings
         try {
             val assignments = settingsStore.getAssignments()
             for ((studentName, devAddr) in assignments) {
@@ -415,7 +400,7 @@ class BleProxyService : Service() {
         val scanner = bluetoothAdapter?.bluetoothLeScanner ?: return
         if (isScanning) {
             if (isHighDutyScan == highDuty) return
-            // Reconfigure mode
+
             try {
                 scanner.stopScan(scanCallback)
             } catch (_: Exception) {}
@@ -448,7 +433,7 @@ class BleProxyService : Service() {
 
     fun startManualScan() {
         startScan(highDuty = true)
-        // Automatically revert to low power scan after 7 seconds to prevent CPU & battery drain
+
         handler.postDelayed({
             if (isScanning && isHighDutyScan) {
                 stopScan()
@@ -462,12 +447,9 @@ class BleProxyService : Service() {
         val r = object : Runnable {
             override fun run() {
             try {
-                // Safety net: if BrailleBridge connected through the phone's native
-                // Bluetooth settings and no broadcast caught it (app was backgrounded,
-                // or this OEM build never sends it), the periodic poll picks it up.
+
                 checkSystemConnectedDevices()
 
-                // Check if already connected - if connected, we do not need continuous aggressive scanning
                 val hasConnected = connections.values.any { it.isConnected }
                     if (!hasConnected) {
                         startScan(highDuty = false)
@@ -476,9 +458,9 @@ class BleProxyService : Service() {
                         }, 4000)
                     }
                 } catch (e: Exception) {
-                    // Ignore
+
                 }
-                // Periodic scan cycle every 15 seconds to minimize CPU and radio usage
+
                 handler.postDelayed(this, 15000)
             }
         }
@@ -551,4 +533,3 @@ class BleProxyService : Service() {
         return connections[address]?.isConnected == true
     }
 }
-

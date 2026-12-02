@@ -21,22 +21,20 @@ class BrailleDictTest {
 
     @Test
     fun `test dot 6 capital indicator`() {
-        // Unshifted 'a' with CAPS_ONCE produces uppercase 'A'
+
         val capitalA = BrailleDict.resolveChord(0b000001, isBangla = false, shiftActive = false, capsMode = BrailleDict.CapsMode.ONCE)
         assertEquals("A", capitalA)
 
-        // Unshifted 'z' with CAPS_LOCK produces uppercase 'Z'
         val capitalZ = BrailleDict.resolveChord(0b110101, isBangla = false, shiftActive = false, capsMode = BrailleDict.CapsMode.LOCK)
         assertEquals("Z", capitalZ)
 
-        // Unshifted 'a' with CAPS_OFF produces lowercase 'a'
         val lowerA = BrailleDict.resolveChord(0b000001, isBangla = false, shiftActive = false, capsMode = BrailleDict.CapsMode.OFF)
         assertEquals("a", lowerA)
     }
 
     @Test
     fun `test numbers via shift`() {
-        // Shift + a-j chords produce digits 1-0
+
         assertEquals("1", BrailleDict.resolveChord(0b000001, isBangla = false, shiftActive = true))
         assertEquals("2", BrailleDict.resolveChord(0b000011, isBangla = false, shiftActive = true))
         assertEquals("3", BrailleDict.resolveChord(0b001001, isBangla = false, shiftActive = true))

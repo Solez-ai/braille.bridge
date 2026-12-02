@@ -1,7 +1,3 @@
-"""BrailleBridge protocol module — Braille dictionary, chord resolver,
-Learner chord-sequence decoder, Google Translate bridge, and Speech Engine.
-Mirrors braile/braile.ino and Android BrailleDict.kt 100%.
-"""
 import json
 import re
 import subprocess
@@ -10,7 +6,6 @@ import threading
 import urllib.parse
 import urllib.request
 
-# 6-dot Bharati + English Braille dictionary (dot 1 = bit 0 ... dot 6 = bit 5)
 BRAILLE_DICT = [
     (0b000001, 'a', 'অ'),
     (0b000011, 'b', 'ব'),
@@ -115,19 +110,16 @@ for _c, _kar in BANGLA_SHIFT_MAP:
     if _kar:
         CHAR_TO_CHORD[_kar] = _c
 
-
 def lookup_chord(chord: int, is_bangla: bool):
     for c, en, bn in BRAILLE_DICT:
         if c == chord:
             return bn if is_bangla else en
     return None
 
-
 def lookup_number(chord: int):
     if chord in NUMBER_CHORDS:
         return NUMBER_MAP[NUMBER_CHORDS.index(chord)]
     return None
-
 
 def lookup_shift_symbol(chord: int):
     for c, sym in SHIFT_SYMBOLS:
@@ -135,13 +127,11 @@ def lookup_shift_symbol(chord: int):
             return sym
     return None
 
-
 def lookup_bangla_shift(chord: int):
     for c, kar in BANGLA_SHIFT_MAP:
         if c == chord:
             return kar
     return None
-
 
 def resolve_chord(chord: int, is_bangla: bool, shift: bool, caps_mode: str = 'OFF'):
     """Resolve a 6-bit chord into its output string."""
@@ -170,12 +160,9 @@ def resolve_chord(chord: int, is_bangla: bool, shift: bool, caps_mode: str = 'OF
             return res.upper()
         return res
 
-
 def chord_dots_list(chord: int):
     return [d + 1 for d in range(6) if (chord & (1 << d))]
 
-
-# Reverse maps for Learner Chord Sequence Trainer
 REVERSE_EN = {}
 REVERSE_BN = {}
 for _c, _en, _bn in BRAILLE_DICT:
@@ -193,7 +180,6 @@ for _code in range(26):
     _uc = _lc.upper()
     if _lc in REVERSE_EN:
         _l_chord = REVERSE_EN[_lc][0]
-        # Letters a-j with Shift produce numbers 1-0, so uppercase A-J use Dot 6 Capital prefix
         _is_a_to_j = _l_chord in NUMBER_CHORDS
         REVERSE_EN[_uc] = (_l_chord, not _is_a_to_j, _is_a_to_j)
 for _c, _sym in SHIFT_SYMBOLS:
@@ -209,7 +195,6 @@ BANGLA_MULTI = sorted(
     [(bn, c) for c, _, bn in BRAILLE_DICT if bn and len(bn) > 1],
     key=lambda x: -len(x[0])
 )
-
 
 def decode_text_to_steps(text: str, lang: str = 'en'):
     """Decode any English or Bangla string into a sequence of Braille chord steps."""
@@ -268,8 +253,6 @@ def decode_text_to_steps(text: str, lang: str = 'en'):
         p += 1
     return steps
 
-
-# Catalogue of languages for Google Translate
 TRANSLATE_LANGUAGES = [
     ('en', 'English'),
     ('bn', 'Bangla (বাংলা)'),
@@ -298,7 +281,6 @@ TRANSLATE_LANGUAGES = [
     ('vi', 'Vietnamese'),
 ]
 
-
 def translate_text(text: str, target_lang: str = 'en', source_lang: str = 'auto'):
     """Translate text using Google Translate public gtx endpoint."""
     trimmed = (text or '').strip()
@@ -321,19 +303,16 @@ def translate_text(text: str, target_lang: str = 'en', source_lang: str = 'auto'
         return {'ok': False, 'text': '', 'detected': None, 'error': f'Translation unavailable: {e}'}
     return {'ok': False, 'text': '', 'detected': None, 'error': 'Translation failed'}
 
-
 SYMBOL_SPEECH = {
     '+': 'plus', '-': 'minus', '×': 'times', '÷': 'divided by',
     '=': 'equals', ',': 'comma', ';': 'semicolon', ':': 'colon', '.': 'period'
 }
 
-
 class SpeechEngine:
-    """Zero-lag persistent Windows SAPI TTS worker with PCM software Sound Booster (100%-300%)."""
 
     def __init__(self):
         self.enabled = True
-        self.boost_pct = 200  # Default 200% (2x software gain over SAPI 100%)
+        self.boost_pct = 200
         self._lock = threading.Lock()
         self._pending: tuple[str, int] | None = None
         self._event = threading.Event()

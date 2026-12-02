@@ -30,18 +30,15 @@ object LearnerEngine {
             if (!reverseBn.containsKey(ch)) reverseBn[ch] = ReverseEntry(chord, shift)
         }
 
-        // Unshifted entries
         for (e in BrailleDict.brailleDict) {
             e.english?.let { putEn(it, e.chord, false) }
             e.bangla?.let { putBn(it, e.chord, false) }
         }
 
-        // Shift numbers (1-0 map to a-j chords)
         for (i in BrailleDict.numberMap.indices) {
             putEn(BrailleDict.numberMap[i], BrailleDict.numberChords[i], true)
         }
 
-        // Shift uppercase English letters
         for (i in 0 until 26) {
             val lc = ('a'.code + i).toChar().toString()
             reverseEn[lc]?.let {
@@ -49,17 +46,14 @@ object LearnerEngine {
             }
         }
 
-        // Shift math & punctuation symbols
         for (s in BrailleDict.shiftSymbols) {
             putEn(s.symbol, s.chord, true)
         }
 
-        // Shift Bangla vowel signs (kar)
         for (s in BrailleDict.banglaShiftMap) {
             s.kar?.let { putBn(it, s.chord, true) }
         }
 
-        // Multi-character Bangla strings (e.g. ক্ষ) matched greedily
         val multi = mutableListOf<Pair<String, Int>>()
         for (e in BrailleDict.brailleDict) {
             if (e.bangla != null && e.bangla.length > 1) {
@@ -100,7 +94,7 @@ object LearnerEngine {
             }
 
             if (isBangla) {
-                // Greedy multi-character conjunct match first
+
                 var hit: Pair<String, Int>? = null
                 for (m in banglaMulti) {
                     if (chars.startsWith(m.first, p)) {

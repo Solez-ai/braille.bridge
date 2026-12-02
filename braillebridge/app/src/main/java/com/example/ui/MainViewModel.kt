@@ -47,7 +47,6 @@ enum class AppMode {
     LEARN
 }
 
-
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val db = AppDatabase.getDatabase(application)
@@ -61,16 +60,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         emptyList()
     )
 
-    // Navigation & Appearance
     val currentMode = MutableStateFlow(AppMode.STUDENT)
     val isDarkTheme = MutableStateFlow(settingsStore.getTheme() == "dark")
 
-    // Audio & Speech Feedback
     val ttsManager = TTSManager(application)
     val isAudioFeedbackEnabled = MutableStateFlow(true)
     val capsMode = MutableStateFlow(BrailleDict.CapsMode.OFF)
 
-    // Student View State
     val studentPressedDots = MutableStateFlow<Set<Int>>(emptySet())
     val studentChord = MutableStateFlow(0)
     val isBangla = MutableStateFlow(false)
@@ -79,11 +75,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val studentRecentChars = MutableStateFlow<List<TimedChar>>(emptyList())
     val studentTranslateResult = MutableStateFlow<TranslateResult?>(null)
     val isStudentTranslating = MutableStateFlow(false)
-    val studentTranslateTarget = MutableStateFlow("en") // defaults to "en"
+    val studentTranslateTarget = MutableStateFlow("en")
     val studentTranslateError = MutableStateFlow<String?>(null)
     private var translateJob: Job? = null
 
-    // Learner View State
     val learnerLangIsBangla = MutableStateFlow(false)
     val learnerInputText = MutableStateFlow("")
     val learnerSpokenWords = MutableStateFlow<List<String>>(emptyList())
@@ -91,12 +86,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val learnerDecoderIsBangla = MutableStateFlow(false)
     val learnerDecodedSteps = MutableStateFlow<List<DecodedStep>>(emptyList())
 
-
-    // Teacher View State
     val students = MutableStateFlow<List<StudentModel>>(emptyList())
     val totalCharsAllStudents = MutableStateFlow(0)
 
-    // Active Dialogs & Modals
     val showAccountDialog = MutableStateFlow(false)
     val showAddStudentDialog = MutableStateFlow(false)
     val showBleScanDialog = MutableStateFlow(false)
@@ -106,14 +98,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val reviewExport = MutableStateFlow<ExportEntity?>(null)
     val selectedLogStudentName = MutableStateFlow<String?>(null)
 
-    // Active BLE Connection for Student View
     val activeStudentDeviceAddress = MutableStateFlow<String?>(null)
     val isStudentDeviceConnected = MutableStateFlow(false)
 
-    // Scanned BLE Devices
     val scannedDevices = MutableStateFlow<List<ScannedBleDevice>>(emptyList())
 
-    // Connection diagnostics console (most recent last, capped)
     val debugLog = MutableStateFlow<List<String>>(emptyList())
     private fun emitDebug(message: String) {
         val stamped = java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.US)
@@ -127,7 +116,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val handler = Handler(Looper.getMainLooper())
 
     init {
-        // Load initial students from Room DB
+
         viewModelScope.launch {
             studentDao.getAllStudents().collect { entities ->
                 val existing = students.value.associateBy { it.id }
@@ -152,7 +141,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
 
-        // Connect to BLE Proxy Service events
         viewModelScope.launch {
             while (true) {
                 val service = BleProxyService.instance
@@ -173,7 +161,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
 
-        // Periodic 500ms failsafe refresh for teacher feeds
         startFailsafeRefresh()
     }
 
@@ -246,7 +233,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             isBangla.value = true
             learnerLangIsBangla.value = true
         } else if (trimmed == "Invalid" || trimmed == "SHIFT" || trimmed.startsWith("SYSTEM:")) {
-            // Drop control line
+
         } else {
             handleIncomingChars(address, trimmed)
         }
@@ -268,7 +255,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         for (c in chars) {
             val timed = TimedChar(char = c.toString(), time = now)
             timedList.add(timed)
-            // Push to teacher student
+
             targetStudent?.let {
                 it.chars.add(timed)
                 it.lastChord = BrailleDict.charToChord[c.toString()] ?: 0
@@ -278,7 +265,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             students.value = list.map { it.copy() }
         }
 
-        // Animate 6-dot cell visualizer for incoming character (auto-clears after 450ms)
         if (address == activeStudentDeviceAddress.value || activeStudentDeviceAddress.value == null) {
             val lastC = chars.lastOrNull()?.toString()
             if (lastC != null && lastC != " ") {
@@ -297,7 +283,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
 
-        // Learner Mode typing mirror
         if (currentMode.value == AppMode.LEARN) {
             for (c in chars) {
                 if (c == ' ') {
@@ -308,10 +293,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
 
-        // Push batch to student view if matching or active
         if (address == activeStudentDeviceAddress.value || activeStudentDeviceAddress.value == null) {
             appendStudentChars(timedList)
-            // Student View Audio Feedback (evaluated with newly appended characters)
+
             if (isAudioFeedbackEnabled.value) {
                 for (c in chars) {
                     if (c == ' ') {
@@ -330,9 +314,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-
     fun handleBackspace(address: String? = null) {
-        // Remove last character from student view
+
         val curList = studentChars.value.toMutableList()
         if (curList.isNotEmpty()) {
             curList.removeAt(curList.size - 1)
@@ -344,7 +327,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             studentRecentChars.value = curRecent
         }
 
-        // Also remove from matching teacher student feed
         val list = students.value
         for (s in list) {
             if (address == null || s.deviceAddress == address || (s.isMirror && address == activeStudentDeviceAddress.value)) {
@@ -397,7 +379,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
         studentPressedDots.value = set
 
-        // Compute chord integer (dot 1 = bit 0, dot 2 = bit 1, etc.)
         var c = 0
         for (d in set) {
             c = c or (1 shl (d - 1))
@@ -408,7 +389,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun commitChord() {
         val chord = studentChord.value
         if (chord > 0) {
-            // Dot 6 alone (0b100000 = 32) without Shift in English mode toggles capital indicator
+
             if (chord == 0b100000 && !shiftActive.value && !isBangla.value) {
                 capsMode.value = when (capsMode.value) {
                     BrailleDict.CapsMode.OFF -> BrailleDict.CapsMode.ONCE
@@ -435,7 +416,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         appendLearnerChar(ch.toString())
                     }
                 }
-                // Feed to mirrored student in teacher roster if exists
+
                 val mirror = students.value.find { it.isMirror }
                 mirror?.let {
                     for (ch in resolved) {
@@ -473,7 +454,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun toggleAudioFeedback() {
         isAudioFeedbackEnabled.value = !isAudioFeedbackEnabled.value
     }
-
 
     fun toggleLanguage() {
         val next = !isBangla.value
@@ -526,7 +506,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    // Teacher Management
     fun addStudent(name: String, baud: Int, deviceAddress: String?) {
         viewModelScope.launch {
             val entity = StudentEntity(
@@ -539,7 +518,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             studentDao.insertStudent(entity)
             if (!deviceAddress.isNullOrEmpty()) {
                 settingsStore.setAssignment(name, deviceAddress)
-                // Connect to assigned device
+
                 val service = BleProxyService.instance
                 service?.connectDeviceByAddress(deviceAddress, name)
             }
@@ -648,7 +627,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val now = System.currentTimeMillis()
         val entriesToInsert = mutableListOf<ExportEntity>()
 
-        // 1. Export each student in the roster who has characters (or create an entry for active students)
         for (s in students.value) {
             if (s.chars.isNotEmpty()) {
                 val blocks = AutoFormatter.format(s.chars)
@@ -677,7 +655,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
 
-        // 2. Also export the local Student View stream if it has text and wasn't already mirrored
         val hasMirroredChars = students.value.any { it.isMirror && it.chars.isNotEmpty() }
         if (studentChars.value.isNotEmpty() && !hasMirroredChars) {
             val blocks = AutoFormatter.format(studentChars.value)
@@ -769,7 +746,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 )
             }
         } catch (e: Exception) {
-            // Ignore
+
         }
         return list
     }
@@ -791,7 +768,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    // ── Learner Mode Handlers ────────────────────────────────────────────────
     fun setLearnerLang(isBn: Boolean) {
         learnerLangIsBangla.value = isBn
         isBangla.value = isBn
@@ -909,7 +885,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             exportDao.insertExport(export)
             Toast.makeText(context, "Learner progress saved to Exports", Toast.LENGTH_SHORT).show()
 
-            // Also provide instant sharing / file export
             try {
                 val blocks = parseBlocks(export.blocksJson)
                 val textContent = AutoFormatter.toText(blocks)
@@ -923,7 +898,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
                 })
             } catch (e: Exception) {
-                // Ignore if chooser cannot open
+
             }
         }
     }
@@ -953,4 +928,3 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         ttsManager.shutdown()
     }
 }
-

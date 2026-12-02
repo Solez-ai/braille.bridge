@@ -80,7 +80,6 @@ fun ReviewScreen(
     val scope = rememberCoroutineScope()
     val timeFormat = remember { SimpleDateFormat("MMM dd · HH:mm", Locale.US) }
 
-    // Allow viewing all sessions combined ("ALL") or a specific session ID
     var selectedSessionId by remember(initialExport) {
         mutableStateOf(initialExport?.id ?: "ALL")
     }
@@ -94,7 +93,7 @@ fun ReviewScreen(
             val found = studentGroup.sessions.find { it.id == selectedSessionId }
             if (found != null) viewModel.parseBlocks(found.blocksJson) else emptyList()
         }
-        // Re-run through AutoFormatter if legacy single-char blocks exist so text is always sentences/words
+
         if (rawBlocks.size > 3 && rawBlocks.all { it.text.length <= 2 }) {
             val chars = rawBlocks.map { com.example.protocol.TimedChar(it.text, it.time) }
             AutoFormatter.format(chars)
@@ -172,7 +171,7 @@ fun ReviewScreen(
             .fillMaxSize()
             .padding(16.dp)
     ) {
-        // Top Header Card: Student identity + Back + Share + Translate
+
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(14.dp),
@@ -259,7 +258,6 @@ fun ReviewScreen(
                     }
                 }
 
-                // Session Filter Chips if student has multiple saved exports
                 if (studentGroup.sessions.size > 1) {
                     Spacer(modifier = Modifier.height(10.dp))
                     LazyRow(
@@ -309,7 +307,6 @@ fun ReviewScreen(
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                // Multi-language Google Translate Bar
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -391,7 +388,6 @@ fun ReviewScreen(
 
         Spacer(modifier = Modifier.height(14.dp))
 
-        // Main Big Editorial Document Reader with Smart Conditional Formatting
         Surface(
             modifier = Modifier
                 .fillMaxWidth()

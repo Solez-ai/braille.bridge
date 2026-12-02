@@ -64,7 +64,6 @@ object BBTranslate {
             return@withContext it
         }
 
-        // Primary: gtx single endpoint (sl=auto detects ANY source language)
         try {
             val encodedQuery = URLEncoder.encode(trimmed, "UTF-8")
             val url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=$target&dt=t&q=$encodedQuery"
@@ -111,10 +110,9 @@ object BBTranslate {
                 }
             }
         } catch (e: Exception) {
-            // Fall through to fallback
+
         }
 
-        // Fallback: v2 shape
         try {
             val encodedQuery = URLEncoder.encode(trimmed, "UTF-8")
             val url = "https://translate.googleapis.com/language/translate/v2?target=$target&q=$encodedQuery"
@@ -149,7 +147,7 @@ object BBTranslate {
                 }
             }
         } catch (e: Exception) {
-            // Ignore
+
         }
 
         TranslateResult(
@@ -161,4 +159,3 @@ object BBTranslate {
         )
     }
 }
-

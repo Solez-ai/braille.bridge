@@ -76,7 +76,7 @@ fun TeacherAccountChip(
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Gold avatar SY
+
             Box(
                 modifier = Modifier
                     .size(26.dp)
@@ -147,7 +147,7 @@ fun AccountDialog(
             tonalElevation = 8.dp
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
-                // Navy/Gold pattern banner
+
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -172,13 +172,12 @@ fun AccountDialog(
                     }
                 }
 
-                // Profile body overlapping the banner
                 Column(
                     modifier = Modifier
                         .padding(horizontal = 20.dp)
                         .offset(y = (-38).dp)
                 ) {
-                    // 78dp gold avatar overlapping banner
+
                     Box(
                         modifier = Modifier
                             .size(76.dp)
@@ -227,7 +226,6 @@ fun AccountDialog(
 
                     Spacer(modifier = Modifier.height(12.dp))
 
-                    // Badges row
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -239,7 +237,6 @@ fun AccountDialog(
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    // Live stats table
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
                         color = MaterialTheme.colorScheme.surfaceVariant,
@@ -271,7 +268,6 @@ fun AccountDialog(
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    // Details list
                     DetailRow(icon = Icons.Default.Email, text = "samin.yeasar@braillebridge.edu")
                     DetailRow(icon = Icons.Default.School, text = "Special Education — BrailleBridge Academy")
                     DetailRow(icon = Icons.Default.Language, text = "English · বাংলা · Google Translate enabled")
@@ -279,7 +275,6 @@ fun AccountDialog(
 
                     Spacer(modifier = Modifier.height(20.dp))
 
-                    // Buttons
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)

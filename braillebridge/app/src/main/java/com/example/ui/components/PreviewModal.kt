@@ -73,7 +73,7 @@ fun PreviewModal(
                     .fillMaxSize()
                     .padding(20.dp)
             ) {
-                // Header
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -104,7 +104,6 @@ fun PreviewModal(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                // Action buttons: Save to Logs + Export .txt
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -142,7 +141,6 @@ fun PreviewModal(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                // Editorial Document Box
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()

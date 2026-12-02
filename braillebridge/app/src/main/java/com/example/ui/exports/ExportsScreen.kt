@@ -89,7 +89,6 @@ fun ExportsScreen(
 
     val dateFormat = remember { SimpleDateFormat("MMM dd, yyyy · HH:mm", Locale.US) }
 
-    // Group all saved exports by student name
     val studentGroups = remember(exports, rosterStudents) {
         val grouped = exports.groupBy { (it.studentName ?: it.title).ifBlank { "Student 1" } }
         val allNames = linkedSetOf<String>()
@@ -120,7 +119,6 @@ fun ExportsScreen(
         }.sortedByDescending { it.latestTimestamp }
     }
 
-    // If a specific student or export is selected, show the big editorial ReviewScreen
     val activeGroup = remember(selectedStudentName, reviewExport, studentGroups) {
         when {
             selectedStudentName != null -> studentGroups.find { it.studentName == selectedStudentName }
@@ -157,7 +155,7 @@ fun ExportsScreen(
             .fillMaxSize()
             .padding(16.dp)
     ) {
-        // Header Banner: Student Writing Logs Directory
+
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(14.dp),
@@ -460,7 +458,6 @@ fun ExportsScreen(
         }
     }
 
-    // Delete student's logs confirmation
     studentToDelete?.let { name ->
         AlertDialog(
             onDismissRequest = { studentToDelete = null },
@@ -489,7 +486,6 @@ fun ExportsScreen(
         )
     }
 
-    // Clear all logs confirmation
     if (showClearAllConfirm) {
         AlertDialog(
             onDismissRequest = { showClearAllConfirm = false },

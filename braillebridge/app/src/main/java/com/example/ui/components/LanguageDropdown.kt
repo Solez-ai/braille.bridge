@@ -121,7 +121,7 @@ fun LanguageDropdown(
                 .heightIn(max = 340.dp)
                 .background(MaterialTheme.colorScheme.surface)
         ) {
-            // Search field
+
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },

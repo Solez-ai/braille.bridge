@@ -1,11 +1,6 @@
-/* BrailleBridge — Learner update
-   Freeplay Playground (device + keyboard input, speech feedback)
-   See What Codes You Need (chord-sequence trainer tool). */
 (function () {
   'use strict';
 
-  /* CHORD TABLES — mirror braile/braile.ino exactly. Any change there is a
-     change here. Entries are matched in array order, same as the firmware. */
   var DICT = [
     { chord: 0x01, english: 'a', bangla: 'অ' },
     { chord: 0x03, english: 'b', bangla: 'ব' },
@@ -82,9 +77,6 @@
     { chord: 0x15, kar: 'ো' }, { chord: 0x2a, kar: 'ৌ' },
   ];
 
-  /* REVERSE MAPS — char -> { chord, shift:bool }. Built to reproduce the
-     firmware's own priority so the trainer never teaches a wrong keypress:
-     Bangla unshifted dict first, then shift-only kar signs. */
   var REVERSE = { en: {}, bn: {} };
 
   function put(map, ch, chord, shift) { if (!(ch in map)) map[ch] = { chord: chord, shift: shift }; }
@@ -101,8 +93,6 @@
   SHIFT_SYMBOLS.forEach(function (s) { put(REVERSE.en, s.symbol, s.chord, true); });
   BANGLA_SHIFT_MAP.forEach(function (s) { if (s.kar) put(REVERSE.bn, s.kar, s.chord, true); });
 
-  // Multi-character Bangla strings (e.g. ক্ষ) matched greedily so the trainer
-  // recommends the single chord the firmware offers instead of three presses.
   var BANGLA_MULTI = DICT.filter(function (e) { return e.bangla && e.bangla.length > 1; })
     .map(function (e) { return { text: e.bangla, chord: e.chord }; })
     .sort(function (a, b) { return b.text.length - a.text.length; });
@@ -113,8 +103,6 @@
     return dots;
   }
 
-  /* decodeText(text, lang) -> [{ type:'chord'|'space'|'newline'|'unknown',
-     char, chord, shift, dots, text? }] */
   function decodeText(text, lang) {
     var steps = [];
     var map = lang === 'bn' ? REVERSE.bn : REVERSE.en;
@@ -125,8 +113,7 @@
       if (c === ' ') { steps.push({ type: 'space' }); p++; continue; }
       if (c === '\n' || c === '\r' || c === '\t') { steps.push({ type: 'newline' }); p++; continue; }
       if (lang === 'bn') {
-        // Greedy multi-character match first, so conjuncts like ক্ষ decode to
-        // the one chord the firmware provides instead of three presses.
+
         var hit = null;
         for (var m = 0; m < BANGLA_MULTI.length; m++) {
           var n = Array.from(BANGLA_MULTI[m].text);
@@ -148,22 +135,17 @@
     return steps;
   }
 
-  /* SPEECH — produce what the synthesizer should say for one character. */
   var SYMBOL_NAMES = { '+': 'plus', '-': 'minus', '×': 'times', '÷': 'divided by', '=': 'equals', ',': 'comma', ';': 'semicolon', ':': 'colon', '.': 'period' };
   function speechTextFor(ch) {
     if (/[A-Z]/.test(ch)) return 'capital ' + ch.toLowerCase();
     return SYMBOL_NAMES[ch] || ch;
   }
 
-  // Node test export (browser wiring below needs no DOM-independent pieces).
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = { decodeText: decodeText, chordDotsList: chordDotsList, speechTextFor: speechTextFor, REVERSE: REVERSE };
     return;
   }
 
-  /* ================================================================
-     BROWSER WIRING — everything below touches the DOM.
-     ================================================================ */
   var view = document.getElementById('viewLearn');
   if (!view) return;
 
@@ -181,7 +163,6 @@
   var lastWord = '';
   var lastValue = '';
 
-  /* Speech */
   var voices = [];
   var onlineBanglaAudio = new Audio();
   function refreshVoices() { if ('speechSynthesis' in window) voices = window.speechSynthesis.getVoices() || []; updateVoiceChip(); }
@@ -248,7 +229,6 @@
   window.BBUtter = utter;
   function langOfChar(ch) { return /[\u0980-\u09FF]/.test(ch) ? 'bn' : learnerLang; }
 
-  /* Playground */
   var wordHistory = [];
   try { wordHistory = JSON.parse(store.get('braillebridge-learner-words', '[]')) || []; } catch (e) { wordHistory = []; }
   if (!Array.isArray(wordHistory)) wordHistory = [];
@@ -272,7 +252,7 @@
     wordsBox.appendChild(chip);
     wordsBox.scrollTop = wordsBox.scrollHeight;
   }
-  // Restore the word history from the previous session (chips only — nothing spoken).
+
   function restoreWords() {
     if (!wordHistory.length) return;
     var empty = wordsBox.querySelector('.learn-words-empty');
@@ -301,7 +281,7 @@
 
   input.addEventListener('input', function () {
     var prev = lastValue, now = input.value;
-    // Speak only the characters added at the end (device + typing updates).
+
     if (now.length > prev.length && now.indexOf(prev) === 0) {
       var added = now.slice(prev.length);
       var wasWord = /\s$/.test(added);
@@ -328,8 +308,7 @@
     wordsBox.innerHTML = '<span class="learn-words-empty">Spoken words appear here</span>';
     wordHistory = []; saveWords();
   });
-  // Progress log: every word the student has spoken, oldest first, plus a
-  // frequency list — saved as a plain .txt file.
+
   $('learnerExportBtn').addEventListener('click', function () {
     if (!wordHistory.length) {
       try { if (typeof showToast === 'function') showToast('Nothing to export yet — speak a word first.'); } catch (e) {}
@@ -357,8 +336,6 @@
     URL.revokeObjectURL(url);
   });
 
-  // Language toggle: controls which language the keyboard fallback speaks for
-  // ASCII input; Bangla speech follows the actual characters typed.
   var learnerLangBtns = $('learnerLangToggle').querySelectorAll('.learn-lang-btn');
   learnerLangBtns.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -369,17 +346,13 @@
       input.focus();
     });
   });
-  // Restore the playground language toggle.
+
   var savedLearnerLang = store.get('braillebridge-learner-lang', '');
   if (savedLearnerLang === 'en' || savedLearnerLang === 'bn') {
     learnerLangBtns.forEach(function (x) { x.classList.toggle('active', x.dataset.lang === savedLearnerLang); });
     learnerLang = savedLearnerLang;
   }
 
-  /* Serial connection — mirrors the Student view transports.
-     Relay mode (desktop app): wrap the Python relay callbacks so learner
-     feeds receive their port's data without disturbing other views.
-     Browser: a private Web Serial connection. */
   var learnerFeeds = new Map();
   var learnerRelayPort = null;
   var learnerSerialPort = null, learnerSerialReader = null;
@@ -495,7 +468,7 @@
             try { learnerSerialReader.releaseLock(); } catch (e) {}
             learnerSerialReader = null;
           }
-        } catch (err) { /* canceled or unplugged */ }
+        } catch (err) {  }
       })();
     } catch (err) {
       if (err.name !== 'NotFoundError') setLearnerConnectedUI(false, 'Connection failed: ' + err.message);
@@ -504,7 +477,6 @@
     }
   });
 
-  /* Decode tool */
   function renderDecoder() {
     var text = decoderInput.value;
     var steps = decodeText(text, decoderLang);
@@ -537,7 +509,7 @@
         sp.innerHTML = '<span class="decode-step">' + seq + '</span><span class="decode-dots">SPACE key</span>';
         decoderSequence.appendChild(sp);
       } else if (s.type === 'newline') {
-        // no newline chord on the device — skip silently
+
       } else {
         var un = document.createElement('div');
         un.className = 'decode-chip decode-unknown';

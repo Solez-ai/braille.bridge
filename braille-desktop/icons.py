@@ -1,8 +1,3 @@
-"""Crisp Lucide-style SVG vector icon engine for BrailleBridge Desktop (PyQt6).
-
-Renders monochrome vector SVG icons tinted to any theme color without using
-any Unicode emojis.
-"""
 from PyQt6.QtCore import QByteArray, Qt
 from PyQt6.QtGui import QIcon, QPainter, QPixmap
 from PyQt6.QtSvg import QSvgRenderer
@@ -203,7 +198,6 @@ _ICON_PATHS = {
 
 _PIXMAP_CACHE: dict[tuple[str, str, int], QPixmap] = {}
 
-
 def svg_pixmap(name: str, color: str = '#f5f5f7', size: int = 16) -> QPixmap:
     key = (name, color, size)
     cached = _PIXMAP_CACHE.get(key)
@@ -228,10 +222,8 @@ def svg_pixmap(name: str, color: str = '#f5f5f7', size: int = 16) -> QPixmap:
     _PIXMAP_CACHE[key] = pm
     return pm
 
-
 def svg_icon(name: str, color: str = '#f5f5f7', size: int = 16) -> QIcon:
     return QIcon(svg_pixmap(name, color, size))
-
 
 class SectionHeader(QWidget):
     """Clean overline header with a crisp vector icon + uppercase title."""

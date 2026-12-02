@@ -5,8 +5,7 @@ class LineFeed(
     private val onChars: (String) -> Unit
 ) {
     companion object {
-        // Device control lines — must NEVER appear as typed characters.
-        // Matches the Python relay: CONTROL_PREFIXES = ('SYSTEM:', 'LANG:', 'Invalid', 'SHIFT')
+
         val CONTROL_PREFIXES = listOf("SYSTEM:", "LANG:", "Invalid", "SHIFT")
 
         fun isControlLine(text: String): Boolean {
@@ -34,10 +33,7 @@ class LineFeed(
         if (buffer.isNotEmpty()) {
             val rest = buffer.toString()
             buffer.setLength(0)
-            // Defensive: a newline-less chunk that IS a control line (firmware
-            // split text/newline across notifications) gets handled as a control
-            // line — so backspace and language toggles still work and nothing
-            // control-ish is ever shown as typed text.
+
             val trimmed = rest.trim { it <= ' ' || it == '\r' }
             if (isControlLine(trimmed)) {
                 onLine(trimmed)

@@ -67,7 +67,6 @@ class LineFeedTest {
         feed.feed("load:0x3fff001c,len:1044\n")
         feed.feed("entry 0x400804f0\n")
 
-        // Once entry is reached, firmware banner appears
         feed.feed("SYSTEM: BrailleBridge Connected.\n")
         feed.feed("a")
 

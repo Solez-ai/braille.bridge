@@ -1,0 +1,1098 @@
+{
+  "schema_version": "1.0.0",
+  "brand": {
+    "name": "BrailleBridge",
+    "mark": "b°bridge",
+    "creator": "Samin Yeasar",
+    "org": "Solez-ai",
+    "website": "https://solez.vercel.app/",
+    "docs_url": "https://braille.mintlify.site/",
+    "license_reconciled": "Apache 2.0",
+    "colors": {
+      "midnight_navy": "#001242",
+      "deep_navy": "#000B29",
+      "mid_navy": "#0A2463",
+      "ice_blue": "#AFC4FA",
+      "navy_tint": "#EDF1FA",
+      "warm_cream": "#FAF6F0",
+      "cream_deep": "#F3ECE1",
+      "paper_white": "#FFFDF9",
+      "bridge_orange": "#FF7315",
+      "jet_ink": "#111111",
+      "slate_muted": "#64748B"
+    },
+    "fonts": {
+      "serif": "Noto Serif",
+      "sans": "Poppins",
+      "body": "Garet",
+      "bangla": "Noto Sans Bengali"
+    }
+  },
+  "bb1_hardware": {
+    "enclosure_mm": {
+      "length": 180,
+      "width": 80,
+      "front_height": 30,
+      "back_height": 40,
+      "tilt_deg": 7.1
+    },
+    "switches": "8 x Outemu Red linear mechanical switches (6 dots + Space + Shift)",
+    "bom_parts_usd": 11.7,
+    "bom_parts_rounded_usd": 12.0,
+    "bom_breakdown_usd": {
+      "esp32_devkit_38pin": 5.0,
+      "outemu_red_x8": 3.0,
+      "keycaps_3d_printed_x8": 1.0,
+      "perfboard_or_pcb": 0.8,
+      "pla_filament_30g": 1.2,
+      "m3_screws_wire_solder": 0.7
+    },
+    "landed_production_cost_usd": 15.0,
+    "firmware": {
+      "source_file": "c:\\Projects\\braile_bridge\\braile\\braile.ino",
+      "gpio_mapping": {
+        "DOT_1": 14,
+        "DOT_2": 12,
+        "DOT_3": 13,
+        "DOT_4": 27,
+        "DOT_5": 26,
+        "DOT_6": 25,
+        "SPACE": 33,
+        "SHIFT": 32
+      },
+      "timing_ms": {
+        "DEFAULT_DEBOUNCE_MS": 15,
+        "DEFAULT_WINDOW_MS": 0,
+        "CHORD_HOLD_MAX_MS": 5000,
+        "SHIFT_TAP_MAX_MS": 1500,
+        "SHIFT_TAP_MIN_MS": 25,
+        "SHIFT_BKSP_COOLDOWN_MS": 100
+      },
+      "timing_summary": {
+        "mode": "decode-on-release",
+        "debounce_ms": 15,
+        "debounce_tunable_range_ms": [
+          5,
+          50
+        ],
+        "default_window_ms": 0,
+        "window_tunable_range_ms": [
+          50,
+          300
+        ],
+        "peak_wpm": "100+",
+        "sustained_wpm_range": "40-70",
+        "stuck_key_safety_ms": 5000,
+        "lang_toggle_chord": "0b111000 (Dots 4+5+6 held 500 ms)",
+        "capital_sign": "0b100000 (Dot 6 once=CAPS_ONCE, twice=CAPS_LOCK)",
+        "shift_tap_backspace_ms": [
+          25,
+          1500
+        ]
+      },
+      "dictionary_counts": {
+        "brailleDict_total_entries": 54,
+        "english_grade1_letters": 26,
+        "bangla_bharati_entries": 52,
+        "shift_digits": 10,
+        "shift_math_punctuation_count": 9,
+        "shift_math_punctuation_symbols": [
+          "+",
+          "-",
+          "×",
+          "=",
+          "÷",
+          ",",
+          ";",
+          ":",
+          "."
+        ],
+        "bangla_dependent_vowel_kars": 9,
+        "addressable_6bit_nonempty_chords": 63,
+        "layers_exposed": 4,
+        "max_addressable_outputs": 252
+      },
+      "hamming_analysis_english_6bit": {
+        "total_letters": 26,
+        "total_letter_pairs": 325,
+        "hamming_distance_1_pair_count": 51,
+        "max_neighbors_count": 5,
+        "max_neighbors_letters": [
+          "f",
+          "g",
+          "k",
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "q"
+        ],
+        "min_neighbors_count": 1,
+        "min_neighbors_letters": [
+          "w"
+        ],
+        "neighbor_counts_by_letter": {
+          "a": 4,
+          "b": 4,
+          "c": 4,
+          "d": 4,
+          "e": 4,
+          "f": 5,
+          "g": 5,
+          "h": 4,
+          "i": 3,
+          "j": 4,
+          "k": 5,
+          "l": 5,
+          "m": 5,
+          "n": 5,
+          "o": 5,
+          "p": 5,
+          "q": 5,
+          "r": 4,
+          "s": 3,
+          "t": 3,
+          "u": 4,
+          "v": 2,
+          "w": 1,
+          "x": 3,
+          "y": 3,
+          "z": 3
+        },
+        "neighbors_by_letter": {
+          "a": [
+            "b",
+            "c",
+            "e",
+            "k"
+          ],
+          "b": [
+            "a",
+            "f",
+            "h",
+            "l"
+          ],
+          "c": [
+            "a",
+            "d",
+            "f",
+            "m"
+          ],
+          "d": [
+            "c",
+            "e",
+            "g",
+            "n"
+          ],
+          "e": [
+            "a",
+            "d",
+            "h",
+            "o"
+          ],
+          "f": [
+            "b",
+            "c",
+            "g",
+            "i",
+            "p"
+          ],
+          "g": [
+            "d",
+            "f",
+            "h",
+            "j",
+            "q"
+          ],
+          "h": [
+            "b",
+            "e",
+            "g",
+            "r"
+          ],
+          "i": [
+            "f",
+            "j",
+            "s"
+          ],
+          "j": [
+            "g",
+            "i",
+            "t",
+            "w"
+          ],
+          "k": [
+            "a",
+            "l",
+            "m",
+            "o",
+            "u"
+          ],
+          "l": [
+            "b",
+            "k",
+            "p",
+            "r",
+            "v"
+          ],
+          "m": [
+            "c",
+            "k",
+            "n",
+            "p",
+            "x"
+          ],
+          "n": [
+            "d",
+            "m",
+            "o",
+            "q",
+            "y"
+          ],
+          "o": [
+            "e",
+            "k",
+            "n",
+            "r",
+            "z"
+          ],
+          "p": [
+            "f",
+            "l",
+            "m",
+            "q",
+            "s"
+          ],
+          "q": [
+            "g",
+            "n",
+            "p",
+            "r",
+            "t"
+          ],
+          "r": [
+            "h",
+            "l",
+            "o",
+            "q"
+          ],
+          "s": [
+            "i",
+            "p",
+            "t"
+          ],
+          "t": [
+            "j",
+            "q",
+            "s"
+          ],
+          "u": [
+            "k",
+            "v",
+            "x",
+            "z"
+          ],
+          "v": [
+            "l",
+            "u"
+          ],
+          "w": [
+            "j"
+          ],
+          "x": [
+            "m",
+            "u",
+            "y"
+          ],
+          "y": [
+            "n",
+            "x",
+            "z"
+          ],
+          "z": [
+            "o",
+            "u",
+            "y"
+          ]
+        },
+        "distance_1_pairs": [
+          {
+            "pair": "a-b",
+            "a": "a",
+            "b": "b",
+            "a_bin": "0b000001",
+            "b_bin": "0b000011",
+            "differing_dot": 2
+          },
+          {
+            "pair": "a-c",
+            "a": "a",
+            "b": "c",
+            "a_bin": "0b000001",
+            "b_bin": "0b001001",
+            "differing_dot": 4
+          },
+          {
+            "pair": "a-e",
+            "a": "a",
+            "b": "e",
+            "a_bin": "0b000001",
+            "b_bin": "0b010001",
+            "differing_dot": 5
+          },
+          {
+            "pair": "a-k",
+            "a": "a",
+            "b": "k",
+            "a_bin": "0b000001",
+            "b_bin": "0b000101",
+            "differing_dot": 3
+          },
+          {
+            "pair": "b-f",
+            "a": "b",
+            "b": "f",
+            "a_bin": "0b000011",
+            "b_bin": "0b001011",
+            "differing_dot": 4
+          },
+          {
+            "pair": "b-h",
+            "a": "b",
+            "b": "h",
+            "a_bin": "0b000011",
+            "b_bin": "0b010011",
+            "differing_dot": 5
+          },
+          {
+            "pair": "b-l",
+            "a": "b",
+            "b": "l",
+            "a_bin": "0b000011",
+            "b_bin": "0b000111",
+            "differing_dot": 3
+          },
+          {
+            "pair": "c-d",
+            "a": "c",
+            "b": "d",
+            "a_bin": "0b001001",
+            "b_bin": "0b011001",
+            "differing_dot": 5
+          },
+          {
+            "pair": "c-f",
+            "a": "c",
+            "b": "f",
+            "a_bin": "0b001001",
+            "b_bin": "0b001011",
+            "differing_dot": 2
+          },
+          {
+            "pair": "c-m",
+            "a": "c",
+            "b": "m",
+            "a_bin": "0b001001",
+            "b_bin": "0b001101",
+            "differing_dot": 3
+          },
+          {
+            "pair": "d-e",
+            "a": "d",
+            "b": "e",
+            "a_bin": "0b011001",
+            "b_bin": "0b010001",
+            "differing_dot": 4
+          },
+          {
+            "pair": "d-g",
+            "a": "d",
+            "b": "g",
+            "a_bin": "0b011001",
+            "b_bin": "0b011011",
+            "differing_dot": 2
+          },
+          {
+            "pair": "d-n",
+            "a": "d",
+            "b": "n",
+            "a_bin": "0b011001",
+            "b_bin": "0b011101",
+            "differing_dot": 3
+          },
+          {
+            "pair": "e-h",
+            "a": "e",
+            "b": "h",
+            "a_bin": "0b010001",
+            "b_bin": "0b010011",
+            "differing_dot": 2
+          },
+          {
+            "pair": "e-o",
+            "a": "e",
+            "b": "o",
+            "a_bin": "0b010001",
+            "b_bin": "0b010101",
+            "differing_dot": 3
+          },
+          {
+            "pair": "f-g",
+            "a": "f",
+            "b": "g",
+            "a_bin": "0b001011",
+            "b_bin": "0b011011",
+            "differing_dot": 5
+          },
+          {
+            "pair": "f-i",
+            "a": "f",
+            "b": "i",
+            "a_bin": "0b001011",
+            "b_bin": "0b001010",
+            "differing_dot": 1
+          },
+          {
+            "pair": "f-p",
+            "a": "f",
+            "b": "p",
+            "a_bin": "0b001011",
+            "b_bin": "0b001111",
+            "differing_dot": 3
+          },
+          {
+            "pair": "g-h",
+            "a": "g",
+            "b": "h",
+            "a_bin": "0b011011",
+            "b_bin": "0b010011",
+            "differing_dot": 4
+          },
+          {
+            "pair": "g-j",
+            "a": "g",
+            "b": "j",
+            "a_bin": "0b011011",
+            "b_bin": "0b011010",
+            "differing_dot": 1
+          },
+          {
+            "pair": "g-q",
+            "a": "g",
+            "b": "q",
+            "a_bin": "0b011011",
+            "b_bin": "0b011111",
+            "differing_dot": 3
+          },
+          {
+            "pair": "h-r",
+            "a": "h",
+            "b": "r",
+            "a_bin": "0b010011",
+            "b_bin": "0b010111",
+            "differing_dot": 3
+          },
+          {
+            "pair": "i-j",
+            "a": "i",
+            "b": "j",
+            "a_bin": "0b001010",
+            "b_bin": "0b011010",
+            "differing_dot": 5
+          },
+          {
+            "pair": "i-s",
+            "a": "i",
+            "b": "s",
+            "a_bin": "0b001010",
+            "b_bin": "0b001110",
+            "differing_dot": 3
+          },
+          {
+            "pair": "j-t",
+            "a": "j",
+            "b": "t",
+            "a_bin": "0b011010",
+            "b_bin": "0b011110",
+            "differing_dot": 3
+          },
+          {
+            "pair": "j-w",
+            "a": "j",
+            "b": "w",
+            "a_bin": "0b011010",
+            "b_bin": "0b111010",
+            "differing_dot": 6
+          },
+          {
+            "pair": "k-l",
+            "a": "k",
+            "b": "l",
+            "a_bin": "0b000101",
+            "b_bin": "0b000111",
+            "differing_dot": 2
+          },
+          {
+            "pair": "k-m",
+            "a": "k",
+            "b": "m",
+            "a_bin": "0b000101",
+            "b_bin": "0b001101",
+            "differing_dot": 4
+          },
+          {
+            "pair": "k-o",
+            "a": "k",
+            "b": "o",
+            "a_bin": "0b000101",
+            "b_bin": "0b010101",
+            "differing_dot": 5
+          },
+          {
+            "pair": "k-u",
+            "a": "k",
+            "b": "u",
+            "a_bin": "0b000101",
+            "b_bin": "0b100101",
+            "differing_dot": 6
+          },
+          {
+            "pair": "l-p",
+            "a": "l",
+            "b": "p",
+            "a_bin": "0b000111",
+            "b_bin": "0b001111",
+            "differing_dot": 4
+          },
+          {
+            "pair": "l-r",
+            "a": "l",
+            "b": "r",
+            "a_bin": "0b000111",
+            "b_bin": "0b010111",
+            "differing_dot": 5
+          },
+          {
+            "pair": "l-v",
+            "a": "l",
+            "b": "v",
+            "a_bin": "0b000111",
+            "b_bin": "0b100111",
+            "differing_dot": 6
+          },
+          {
+            "pair": "m-n",
+            "a": "m",
+            "b": "n",
+            "a_bin": "0b001101",
+            "b_bin": "0b011101",
+            "differing_dot": 5
+          },
+          {
+            "pair": "m-p",
+            "a": "m",
+            "b": "p",
+            "a_bin": "0b001101",
+            "b_bin": "0b001111",
+            "differing_dot": 2
+          },
+          {
+            "pair": "m-x",
+            "a": "m",
+            "b": "x",
+            "a_bin": "0b001101",
+            "b_bin": "0b101101",
+            "differing_dot": 6
+          },
+          {
+            "pair": "n-o",
+            "a": "n",
+            "b": "o",
+            "a_bin": "0b011101",
+            "b_bin": "0b010101",
+            "differing_dot": 4
+          },
+          {
+            "pair": "n-q",
+            "a": "n",
+            "b": "q",
+            "a_bin": "0b011101",
+            "b_bin": "0b011111",
+            "differing_dot": 2
+          },
+          {
+            "pair": "n-y",
+            "a": "n",
+            "b": "y",
+            "a_bin": "0b011101",
+            "b_bin": "0b111101",
+            "differing_dot": 6
+          },
+          {
+            "pair": "o-r",
+            "a": "o",
+            "b": "r",
+            "a_bin": "0b010101",
+            "b_bin": "0b010111",
+            "differing_dot": 2
+          },
+          {
+            "pair": "o-z",
+            "a": "o",
+            "b": "z",
+            "a_bin": "0b010101",
+            "b_bin": "0b110101",
+            "differing_dot": 6
+          },
+          {
+            "pair": "p-q",
+            "a": "p",
+            "b": "q",
+            "a_bin": "0b001111",
+            "b_bin": "0b011111",
+            "differing_dot": 5
+          },
+          {
+            "pair": "p-s",
+            "a": "p",
+            "b": "s",
+            "a_bin": "0b001111",
+            "b_bin": "0b001110",
+            "differing_dot": 1
+          },
+          {
+            "pair": "q-r",
+            "a": "q",
+            "b": "r",
+            "a_bin": "0b011111",
+            "b_bin": "0b010111",
+            "differing_dot": 4
+          },
+          {
+            "pair": "q-t",
+            "a": "q",
+            "b": "t",
+            "a_bin": "0b011111",
+            "b_bin": "0b011110",
+            "differing_dot": 1
+          },
+          {
+            "pair": "s-t",
+            "a": "s",
+            "b": "t",
+            "a_bin": "0b001110",
+            "b_bin": "0b011110",
+            "differing_dot": 5
+          },
+          {
+            "pair": "u-v",
+            "a": "u",
+            "b": "v",
+            "a_bin": "0b100101",
+            "b_bin": "0b100111",
+            "differing_dot": 2
+          },
+          {
+            "pair": "u-x",
+            "a": "u",
+            "b": "x",
+            "a_bin": "0b100101",
+            "b_bin": "0b101101",
+            "differing_dot": 4
+          },
+          {
+            "pair": "u-z",
+            "a": "u",
+            "b": "z",
+            "a_bin": "0b100101",
+            "b_bin": "0b110101",
+            "differing_dot": 5
+          },
+          {
+            "pair": "x-y",
+            "a": "x",
+            "b": "y",
+            "a_bin": "0b101101",
+            "b_bin": "0b111101",
+            "differing_dot": 5
+          },
+          {
+            "pair": "y-z",
+            "a": "y",
+            "b": "z",
+            "a_bin": "0b111101",
+            "b_bin": "0b110101",
+            "differing_dot": 4
+          }
+        ]
+      }
+    },
+    "pcb_v4": {
+      "source_csv": "c:\\Projects\\braile_bridge\\hardware\\bb1_wiring_board_v4\\exports\\bb1_wiring_board_v4_pins.csv",
+      "board_name": "BB1 Wiring Board v4",
+      "dimensions_mm": [
+        66.0,
+        52.0,
+        1.2
+      ],
+      "corner_radius_mm": 1.5,
+      "layers": 2,
+      "surface_finish": "Lead-Free HASL",
+      "copper_weight_oz": 1,
+      "power_trace_width_mm": 1.0,
+      "signal_trace_width_mm": 0.3,
+      "total_pins_checked": 71,
+      "connected_pins": 41,
+      "nc_pins": 30,
+      "active_nets_count": 15,
+      "active_nets": [
+        "BAT_POS",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "DIODE_IN",
+        "GND",
+        "MOD_IN",
+        "SHIFT",
+        "SPACE",
+        "SW_BACK",
+        "V5_MOD",
+        "VIN"
+      ],
+      "gnd_pins_count": 12,
+      "gnd_pins": [
+        "J1.2",
+        "J1.4",
+        "J1.6",
+        "J1.8",
+        "J1.10",
+        "J1.12",
+        "J1.14",
+        "J1.16",
+        "J2.14",
+        "J3.4",
+        "J4.1",
+        "J5.2"
+      ],
+      "total_vias": 31,
+      "gnd_stitching_vias": 27,
+      "signal_vias": 4,
+      "erc_errors": 0,
+      "erc_warnings": 0,
+      "drc_violations": 0,
+      "netlist_parity_mismatches": 0,
+      "j2_pin19_net": "VIN",
+      "j5_pinout": {
+        "1": {
+          "function": "VIN_1",
+          "net": "MOD_IN"
+        },
+        "2": {
+          "function": "GND_2",
+          "net": "GND"
+        },
+        "3": {
+          "function": "VOUT_3",
+          "net": "V5_MOD"
+        },
+        "4": {
+          "function": "EN_4",
+          "net": "NC"
+        }
+      },
+      "jp1_pinout": {
+        "1": {
+          "net": "SW_BACK"
+        },
+        "2": {
+          "net": "DIODE_IN"
+        },
+        "3": {
+          "net": "V5_MOD"
+        }
+      },
+      "power_modes": {
+        "mode_a_1_2": "AA direct bypass (max 6.5V, J5 optional)",
+        "mode_b_2_3": "Regulated 5V buck-boost via D2 + J5 Pololu S9V11F5 (3-16V max)",
+        "no_shunt": "Battery isolated; center-common DIODE_IN prevents SW_BACK/V5_MOD short"
+      },
+      "jlcpcb_gerber_archive": "hardware/bb1_wiring_board_v4/bb1_wiring_board_v4_jlcpcb.zip"
+    },
+    "multi_esp32": {
+      "source_file": "c:\\Projects\\braile_bridge\\braille-desktop\\relay.py",
+      "nus_service_uuid": "6E400001-B5A3-F393-E0A9-E50E24DCCA9E",
+      "nus_tx_uuid": "6E400002-B5A3-F393-E0A9-E50E24DCCA9E",
+      "nus_rx_uuid": "6E400003-B5A3-F393-E0A9-E50E24DCCA9E",
+      "ble_hid_service_uuid": "0x1812",
+      "mtu_bytes": 247,
+      "usb_serial_baud": 115200,
+      "verified_classroom_units": [
+        {
+          "name": "BrailleBridge 2",
+          "mac": "70:4B:CA:04:33:C2"
+        },
+        {
+          "name": "BrailleBridge 3",
+          "mac": "not recorded (placeholder removed)"
+        },
+        {
+          "name": "BrailleBridge",
+          "role": "Production BB1 input unit"
+        }
+      ],
+      "failover_architecture": "None implemented: each student connects over BLE NUS or USB serial (user-selected). Windows Bluetooth radio is auto-enabled before a BLE scan.",
+      "desktop_exe": "braille-desktop/dist/BrailleBridge_v12.exe",
+      "tts_booster_range_pct": [
+        100,
+        300
+      ],
+      "android_translate_languages_approx": 128
+    }
+  },
+  "competitor_benchmarks": {
+    "devices": [
+      {
+        "name": "BrailleBridge 1 (Parts BOM)",
+        "price_usd": 12,
+        "note": "$11.70 exact BOM; $15 landed"
+      },
+      {
+        "name": "BrailleBridge 1 (List)",
+        "price_usd": 30,
+        "note": "Standalone; 0 student phone needed"
+      },
+      {
+        "name": "Orbit Writer",
+        "price_usd": 149,
+        "note": "Requires student phone/host"
+      },
+      {
+        "name": "Orbit Reader 20",
+        "price_usd": 799,
+        "note": "20-cell single-line"
+      },
+      {
+        "name": "Perkins Classic Brailler",
+        "price_usd": 810,
+        "note": "4.8 kg mechanical paper; no live digital view"
+      },
+      {
+        "name": "Perkins SMART Brailler",
+        "price_usd": 1895,
+        "note": "Single-student screen; no multi-student console; no Bengali"
+      },
+      {
+        "name": "Mantis Q40",
+        "price_usd": 1995,
+        "note": "APH price ($2,682-$2,699 retail)"
+      },
+      {
+        "name": "40-Cell Piezo Displays",
+        "price_range_usd": [
+          4000,
+          6000
+        ],
+        "note": "$100-$150/cell"
+      }
+    ],
+    "class_of_30_exam_hall_usd": {
+      "bb1_parts_30": 360,
+      "bb1_list_30": 900,
+      "bb1_school_pack_25_plus_5": 825,
+      "orbit_writer_30_excl_phones": 4470,
+      "perkins_classic_30": 24300,
+      "perkins_smart_30": 56850,
+      "perkins_smart_reconciliation_note": "30 x $1,895 = $56,850 (corrects $44,850 typo in Comparison.docx line 131)"
+    }
+  },
+  "buy_to_give_financials": {
+    "source_doc": "C:\\Users\\Samin Yeasar\\Downloads\\BrailleBridge_Business_Model.docx",
+    "unit_economics": {
+      "list_price_usd": 30.0,
+      "avg_realized_price_usd": 28.5,
+      "landed_cost_usd": 15.0,
+      "gross_surplus_at_list_usd": 15.0,
+      "impact_fund_share_of_surplus_pct": 70,
+      "impact_fund_at_list_usd": 10.5,
+      "team_share_of_surplus_pct": 30,
+      "team_share_at_list_usd": 4.5,
+      "free_rural_unit_full_cost_usd": 20.0,
+      "free_units_per_paid_unit_at_list": 0.525
+    },
+    "packages": [
+      {
+        "name": "Single Device",
+        "units": 1,
+        "price_usd": 30.0,
+        "free_funded": 0.5
+      },
+      {
+        "name": "Starter Pack",
+        "units": 5,
+        "price_usd": 150.0,
+        "free_funded": 2.6
+      },
+      {
+        "name": "Classroom Pack (5% disc)",
+        "units": 10,
+        "price_usd": 285.0,
+        "free_funded": 4.7
+      },
+      {
+        "name": "School Pack (10% disc)",
+        "units": 25,
+        "price_usd": 675.0,
+        "free_funded": 10.5
+      },
+      {
+        "name": "Sponsor a Classroom (Donor)",
+        "units": 10,
+        "price_usd": 200.0,
+        "team_margin_usd": 0.0,
+        "free_funded": 10.0
+      }
+    ],
+    "three_year_targets_at_28_50_avg": {
+      "years": [
+        {
+          "year": 1,
+          "sold": 500,
+          "revenue_usd": 14250,
+          "prod_cost_usd": 7500,
+          "surplus_usd": 6750,
+          "impact_fund_usd": 4725,
+          "team_share_usd": 2025,
+          "free_units": 236
+        },
+        {
+          "year": 2,
+          "sold": 2000,
+          "revenue_usd": 57000,
+          "prod_cost_usd": 30000,
+          "surplus_usd": 27000,
+          "impact_fund_usd": 18900,
+          "team_share_usd": 8100,
+          "free_units": 945
+        },
+        {
+          "year": 3,
+          "sold": 5000,
+          "revenue_usd": 142500,
+          "prod_cost_usd": 75000,
+          "surplus_usd": 67500,
+          "impact_fund_usd": 47250,
+          "team_share_usd": 20250,
+          "free_units": 2362
+        }
+      ],
+      "cumulative": {
+        "sold": 7500,
+        "revenue_usd": 213750,
+        "prod_cost_usd": 112500,
+        "surplus_usd": 101250,
+        "impact_fund_usd": 70875,
+        "team_share_usd": 30375,
+        "free_units": 3543
+      }
+    }
+  },
+  "field_validation": {
+    "logo_isolation_rule": "BERDO, Dhaka University, and Sightsavers logos ONLY on Slide 10 (and optional Appendix A7)",
+    "berdo": {
+      "name": "Blind Education and Rehabilitation Development Organization (BERDO)",
+      "founded": "17 July 1991",
+      "location": "Rupnagar, Mirpur, Dhaka, Bangladesh",
+      "founder_executive_director": "Md. Saidul Huq",
+      "founder_honors": [
+        "2026 Independence Award (Swadhinata Puruskar)",
+        "2023 Ekushey Padak",
+        "Ashoka Fellow (1995)",
+        "Rotary International (1994)",
+        "World Bank McNamara Fellow (2001)"
+      ],
+      "published_figures_note": "BERDO published organizational figures across reporting periods (not independently audited totals)",
+      "published_figures": {
+        "braille_books_students_reached_by_2025": 15118,
+        "braille_books_2025": 1548,
+        "people_trained": 2012,
+        "jobs_supported": 400
+      },
+      "video_url": "https://youtu.be/4cl6KOXK6Is"
+    },
+    "dhaka_university_sightsavers": {
+      "facility": "Resource Centre for the Visually Impaired Students, Dhaka University Central Library",
+      "established": 2007,
+      "joint_sponsors": [
+        "Dhaka University Library",
+        "Sightsavers"
+      ],
+      "benchmark": "Side-by-side testing against mechanical Perkins Brailler with visually impaired students (English + Bharati Bangla)",
+      "video_url": "https://youtu.be/cBVkKMnPTk8"
+    }
+  },
+  "bb2_rd_roadmap": {
+    "honest_stage": "Early-stage physical Mini V0 prototype built & bench-assembled; PC unit tests pass; quantitative bench endurance, Bangla, blind-reader trials, and 1x (40x25) miniaturization remain open R&D items.",
+    "mini_v0": {
+      "cells": "6x1",
+      "passive_pins": 36,
+      "actuators_total": 5,
+      "actuator_breakdown": "3x SG90 row levers + 1x 28BYJ-48 stepper + 1x MG90S reset crank",
+      "scale_factor": 3.6,
+      "dot_pitch_mm": 9.0,
+      "cell_pitch_mm": 26.0,
+      "stroke_mm": 2.0,
+      "enclosure_mm": [
+        293,
+        113,
+        53
+      ],
+      "control": "ESP32 Wi-Fi SoftAP (192.168.4.1), REST API, UEB Grade 1",
+      "target_cost_bdt": [
+        2000,
+        3000
+      ],
+      "target_cost_usd_approx": [
+        17,
+        25
+      ],
+      "modelled_write_time_bridge_s": 33.0,
+      "modelled_write_time_36dots_s": 43.1,
+      "power_free_memory": true
+    },
+    "tablet_concept_40x25": {
+      "cells": "40x25 (1,000 cells / 6,000 dots)",
+      "standard": "UKAAF B008 (2.5 mm dot pitch, 6.0 mm cell pitch, 10.0 mm line spacing)",
+      "actuator_scaling_model": [
+        {
+          "architecture": "Conventional 40x25 (1 per dot)",
+          "actuators": 6000
+        },
+        {
+          "architecture": "BB2 25-head (1 head/line)",
+          "actuators": 101,
+          "modelled_page_min": 1.1
+        },
+        {
+          "architecture": "BB2 Comb-bar (1 pusher/line)",
+          "actuators": 28,
+          "modelled_page_min": 3.0
+        },
+        {
+          "architecture": "BB2 5-head",
+          "actuators": 25,
+          "modelled_page_min": 5.2
+        },
+        {
+          "architecture": "BB2 1-head / Mini V0",
+          "actuators": 5,
+          "modelled_page_min": 26.1
+        }
+      ],
+      "status": "3D concept model only — NOT yet built at 2.5 mm scale"
+    }
+  }
+}

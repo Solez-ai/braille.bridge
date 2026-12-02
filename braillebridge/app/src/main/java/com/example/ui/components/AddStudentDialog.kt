@@ -89,7 +89,6 @@ fun AddStudentDialog(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                // Row 1: Student Name
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
@@ -100,7 +99,6 @@ fun AddStudentDialog(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                // Row 2: Transport Type (Bluetooth Low Energy)
                 Text(
                     text = "Connection Transport",
                     fontSize = 12.sp,
@@ -134,7 +132,6 @@ fun AddStudentDialog(
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                // Row 3: Baud row for UI parity (disabled for Bluetooth)
                 Text(
                     text = "Serial Baud Rate (USB Parity — Disabled on BLE)",
                     fontSize = 11.sp,
@@ -161,7 +158,6 @@ fun AddStudentDialog(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                // Row 4: Device picker
                 Text(
                     text = "Assigned Device",
                     fontSize = 12.sp,

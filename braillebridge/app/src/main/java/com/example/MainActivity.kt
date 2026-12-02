@@ -81,7 +81,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        // Pick up any Bluetooth devices connected natively in phone settings
+
         BleProxyService.instance?.checkSystemConnectedDevices()
     }
 
@@ -94,7 +94,6 @@ class MainActivity : ComponentActivity() {
             val isDarkTheme by viewModel.isDarkTheme.collectAsState()
             val currentMode by viewModel.currentMode.collectAsState()
 
-            // Request Bluetooth & Notification runtime permissions
             RequestPermissionsEffect()
 
             BrailleBridgeTheme(darkTheme = isDarkTheme) {
@@ -127,14 +126,13 @@ class MainActivity : ComponentActivity() {
                                 )
                             },
                             actions = {
-                                // Teacher Account Chip (Samin Yeasar)
+
                                 TeacherAccountChip(
                                     onClick = { viewModel.showAccountDialog.value = true }
                                 )
 
                                 Spacer(modifier = Modifier.width(4.dp))
 
-                                // Dark / Light theme toggle
                                 IconButton(onClick = { viewModel.toggleTheme() }) {
                                     Icon(
                                         imageVector = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
@@ -225,8 +223,6 @@ class MainActivity : ComponentActivity() {
                     }
                 }
 
-
-                // Global Modals
                 if (showAccount) {
                     AccountDialog(
                         studentCount = students.size,
@@ -317,7 +313,6 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        // Support physical keyboard shortcuts: 1-6 for dots, Space, Enter commit, Esc clear, L language, S shift
         when (keyCode) {
             KeyEvent.KEYCODE_1 -> { viewModel.toggleDot(1); return true }
             KeyEvent.KEYCODE_2 -> { viewModel.toggleDot(2); return true }

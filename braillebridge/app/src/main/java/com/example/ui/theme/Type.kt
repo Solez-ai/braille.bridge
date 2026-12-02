@@ -6,8 +6,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-// v2: bumped the whole scale — previous sizes (11–14sp body) were too small
-// on phones, especially for a classroom accessibility tool.
 val Typography = Typography(
     displayLarge = TextStyle(
         fontFamily = FontFamily.Serif,

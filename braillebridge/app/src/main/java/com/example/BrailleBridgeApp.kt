@@ -16,8 +16,7 @@ class BrailleBridgeApp : Application() {
         Log.d("BrailleBridgeApp", "Initializing BrailleBridge application and starting BleProxyService")
         try {
             val serviceIntent = Intent(this, BleProxyService::class.java)
-            // Android 12+ requires startForegroundService whenever the app is not in
-            // a foreground state at start time; ContextCompat picks the right call.
+
             ContextCompat.startForegroundService(this, serviceIntent)
         } catch (e: Exception) {
             Log.e("BrailleBridgeApp", "Could not start BleProxyService immediately", e)

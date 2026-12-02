@@ -1,17 +1,3 @@
-// ============================================================================
-// BrailleBridge 3 — Multi-Student Classroom Demo Firmware (ESP32 #2)
-// Bluetooth Name: "BrailleBridge 3"
-//
-// Behavior:
-// - Advertises over Bluetooth Low Energy as "BrailleBridge 3" with the
-//   Nordic UART Service (NUS) expected by the BrailleBridge Teacher Software.
-// - Waits until the Teacher Software connects to it (or sends SYSTEM:START).
-// - Immediately begins typing a beginner-sized description of BrailleBridge
-//   at a natural beginner Perkins Brailler chording pace (character-by-character,
-//   with realistic finger-placement delays, word/sentence pauses, Dot-6 capital
-//   pauses, and occasional beginner self-corrections via SYSTEM:BKSP).
-// ============================================================================
-
 #include <Arduino.h>
 #include <BLEDevice.h>
 #include <BLEServer.h>
@@ -21,8 +7,8 @@
 #define DEVICE_BLE_NAME  "BrailleBridge 3"
 
 #define NUS_SERVICE_UUID "6E400001-B5A3-F393-E0A9-E50E24DCCA9E"
-#define NUS_TX_UUID      "6E400002-B5A3-F393-E0A9-E50E24DCCA9E" // ESP32 -> Teacher App (Notify)
-#define NUS_RX_UUID      "6E400003-B5A3-F393-E0A9-E50E24DCCA9E" // Teacher App -> ESP32 (Write)
+#define NUS_TX_UUID      "6E400002-B5A3-F393-E0A9-E50E24DCCA9E"
+#define NUS_RX_UUID      "6E400003-B5A3-F393-E0A9-E50E24DCCA9E"
 
 BLEServer* pServer = nullptr;
 BLECharacteristic* pTxChar = nullptr;
@@ -32,7 +18,6 @@ volatile bool bleConnected = false;
 volatile bool startRequested = false;
 volatile unsigned long connectedAtMs = 0;
 
-// Beginner-sized paragraph describing BrailleBridge (Student #2's perspective)
 const char* DEMO_TEXT =
   "BrailleBridge turns six tactile braille buttons into a live digital document. "
   "Before this, learning on a paper Perkins Brailler meant my teacher could not see my words right away. "
@@ -42,7 +27,6 @@ size_t textIndex = 0;
 bool typingActive = false;
 unsigned long nextActionMs = 0;
 
-// Typo state machine for realistic beginner Perkins Brailler self-correction
 enum TypoPhase { TYPO_NONE, TYPO_WAIT_BEFORE_BKSP, TYPO_WAIT_AFTER_BKSP };
 TypoPhase typoPhase = TYPO_NONE;
 
@@ -93,21 +77,20 @@ class RxCallbacks : public BLECharacteristicCallbacks {
   }
 };
 
-// Pick a realistic beginner Perkins Brailler delay before the next character
 unsigned long nextPerkinsDelay(char justTyped, char upcoming) {
   if (justTyped == '.' || justTyped == '!') {
-    return random(2400, 3400); // End-of-sentence pause to think about next sentence
+    return random(2400, 3400);
   }
   if (justTyped == ',') {
-    return random(1450, 2100); // Mid-sentence clause pause
+    return random(1450, 2100);
   }
   if (justTyped == ' ') {
-    return random(1150, 1800); // Pause between words before chording next word
+    return random(1150, 1800);
   }
   if (upcoming >= 'A' && upcoming <= 'Z') {
-    return random(1300, 1800); // Extra time to press Dot-6 capital sign + letter chord
+    return random(1300, 1800);
   }
-  return random(700, 1200);    // Normal beginner 6-key chord rhythm
+  return random(700, 1200);
 }
 
 void setup() {
@@ -147,7 +130,7 @@ void setup() {
 }
 
 void loop() {
-  // Also allow USB Serial trigger if tested over USB cable
+
   while (Serial.available() > 0) {
     String cmd = Serial.readStringUntil('\n');
     cmd.trim();
@@ -159,7 +142,7 @@ void loop() {
 
   if (startRequested) {
     startRequested = false;
-    // Wait 1.5s after BLE connection so GATT notification subscription is settled
+
     restartTyping(1500);
   }
 
@@ -176,12 +159,11 @@ void loop() {
 
   size_t totalLen = strlen(DEMO_TEXT);
   if (textIndex >= totalLen) {
-    // Finished writing the beginner paragraph; stay idle until reconnected/cleared
+
     typingActive = false;
     return;
   }
 
-  // Handle beginner self-correction (wrong chord -> pause -> backspace -> pause -> right chord)
   if (typoPhase == TYPO_WAIT_BEFORE_BKSP) {
     sendRaw("\nSYSTEM:BKSP", true);
     typoPhase = TYPO_WAIT_AFTER_BKSP;
@@ -192,12 +174,12 @@ void loop() {
   char ch = DEMO_TEXT[textIndex];
 
   if (typoPhase == TYPO_NONE && ch >= 'a' && ch <= 'z' && textIndex > 4 && random(0, 100) < 4) {
-    // 4% chance on lowercase letters: beginner presses an adjacent wrong chord first
+
     char wrongChar = (ch == 'o') ? 'i' : ((ch == 't') ? 's' : 'o');
     char wrongStr[2] = { wrongChar, '\0' };
     sendRaw(wrongStr, false);
     typoPhase = TYPO_WAIT_BEFORE_BKSP;
-    nextActionMs = now + random(880, 1300); // Pause realizing the mistake
+    nextActionMs = now + random(880, 1300);
     return;
   }
 

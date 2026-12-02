@@ -114,7 +114,7 @@ fun LearnScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // Dedicated sub-tab selector to avoid vertically stacking and peeking cards
+
         Surface(
             color = MaterialTheme.colorScheme.surfaceVariant,
             shape = RoundedCornerShape(50),
@@ -161,9 +161,7 @@ fun LearnScreen(
         }
 
         if (selectedLearnTab == 0) {
-            // ─────────────────────────────────────────────────────────────────────
-            // 1. FREEPLAY PLAYGROUND CARD
-            // ─────────────────────────────────────────────────────────────────────
+
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
@@ -171,7 +169,7 @@ fun LearnScreen(
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    // Header with Overline & Language Toggle
+
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -185,7 +183,6 @@ fun LearnScreen(
                             color = MaterialTheme.colorScheme.primary
                         )
 
-                        // Language Toggle Pills
                         Surface(
                             color = MaterialTheme.colorScheme.surfaceVariant,
                             shape = RoundedCornerShape(20.dp),
@@ -242,7 +239,6 @@ fun LearnScreen(
 
                     Spacer(modifier = Modifier.height(12.dp))
 
-                    // Connect & Voice Status Chips
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -280,7 +276,6 @@ fun LearnScreen(
                             }
                         }
 
-                        // Voice status chip
                         val voiceText = when {
                             !ttsReady -> "Speech initializing…"
                             isBangla && !banglaAvailable -> "Bangla TTS unavailable"
@@ -324,7 +319,6 @@ fun LearnScreen(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                // Interactive Text Display / Input Area
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -368,7 +362,6 @@ fun LearnScreen(
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                // Spoken Words History Box
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -415,7 +408,6 @@ fun LearnScreen(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                // Actions: Repeat Last Word, Export Progress, Clear
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -481,9 +473,7 @@ fun LearnScreen(
             }
         }
     } else {
-        // ─────────────────────────────────────────────────────────────────────
-        // 2. SEE WHAT CODES YOU NEED (TRAINER TOOL) CARD
-        // ─────────────────────────────────────────────────────────────────────
+
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
@@ -491,7 +481,7 @@ fun LearnScreen(
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
-                // Header with Overline & Language Toggle
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -505,7 +495,6 @@ fun LearnScreen(
                         color = MaterialTheme.colorScheme.primary
                     )
 
-                    // Decoder Language Toggle
                     Surface(
                         color = MaterialTheme.colorScheme.surfaceVariant,
                         shape = RoundedCornerShape(20.dp),
@@ -562,7 +551,6 @@ fun LearnScreen(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                // Decoder Input Row
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -605,7 +593,6 @@ fun LearnScreen(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                // Decoded Chord Sequence
                 if (decodedSteps.isEmpty()) {
                     Surface(
                         modifier = Modifier
@@ -710,7 +697,7 @@ private fun ChordStepCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            // Character display + Shift pill
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -739,10 +726,8 @@ private fun ChordStepCard(
                 }
             }
 
-            // Mini 6-dot Braille Cell (2 columns x 3 rows)
             MiniBrailleCell(activeDots = step.dots.toSet())
 
-            // Dot numbers & binary
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
                     text = "Dots " + step.dots.joinToString(","),
@@ -769,13 +754,13 @@ private fun MiniBrailleCell(activeDots: Set<Int>) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Column 1: dots 1, 2, 3
+
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             MiniDot(isPressed = activeDots.contains(1))
             MiniDot(isPressed = activeDots.contains(2))
             MiniDot(isPressed = activeDots.contains(3))
         }
-        // Column 2: dots 4, 5, 6
+
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             MiniDot(isPressed = activeDots.contains(4))
             MiniDot(isPressed = activeDots.contains(5))

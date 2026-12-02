@@ -1,8 +1,3 @@
-// BBKeyboard — vendored from T-vK's ESP32_BLE_Keyboard (BleKeyboard v0.0.4).
-// HID pairing/typing broke under the hand-rolled GATT rewrites, so upstream
-// code is kept byte-for-byte; do not restructure it. The single modification
-// (marked "NUS") adds a Nordic UART Service so the phone app can read the
-// character/control-line stream normally going to USB Serial. NUS does not
 // touch HID behaviour, the report map or advertising.
 
 #ifndef BB_KEYBOARD_H
@@ -15,14 +10,13 @@
 #include "BLEHIDDevice.h"
 #include "BLECharacteristic.h"
 
-class BLE2902;  // only used as a pointer here; full type included in the .cpp
+class BLE2902;
 
 #include "Print.h"
 
-// Nordic UART Service UUIDs (PHONE.md §1.1)
 #define NUS_SERVICE_UUID "6E400001-B5A3-F393-E0A9-E50E24DCCA9E"
-#define NUS_TX_UUID      "6E400002-B5A3-F393-E0A9-E50E24DCCA9E"  // ESP32 → phone (notify)
-#define NUS_RX_UUID      "6E400003-B5A3-F393-E0A9-E50E24DCCA9E"  // phone → ESP32 (write)
+#define NUS_TX_UUID      "6E400002-B5A3-F393-E0A9-E50E24DCCA9E"
+#define NUS_RX_UUID      "6E400003-B5A3-F393-E0A9-E50E24DCCA9E"
 
 const uint8_t KEY_LEFT_CTRL = 0x80;
 const uint8_t KEY_LEFT_SHIFT = 0x81;
@@ -101,17 +95,15 @@ const MediaKeyReport KEY_MEDIA_MUTE = {16, 0};
 const MediaKeyReport KEY_MEDIA_VOLUME_UP = {32, 0};
 const MediaKeyReport KEY_MEDIA_VOLUME_DOWN = {64, 0};
 const MediaKeyReport KEY_MEDIA_WWW_HOME = {128, 0};
-const MediaKeyReport KEY_MEDIA_LOCAL_MACHINE_BROWSER = {0, 1}; // Opens "My Computer" on Windows
+const MediaKeyReport KEY_MEDIA_LOCAL_MACHINE_BROWSER = {0, 1};
 const MediaKeyReport KEY_MEDIA_CALCULATOR = {0, 2};
 const MediaKeyReport KEY_MEDIA_WWW_BOOKMARKS = {0, 4};
 const MediaKeyReport KEY_MEDIA_WWW_SEARCH = {0, 8};
 const MediaKeyReport KEY_MEDIA_WWW_STOP = {0, 16};
 const MediaKeyReport KEY_MEDIA_WWW_BACK = {0, 32};
-const MediaKeyReport KEY_MEDIA_CONSUMER_CONTROL_CONFIGURATION = {0, 64}; // Media Selection
+const MediaKeyReport KEY_MEDIA_CONSUMER_CONTROL_CONFIGURATION = {0, 64};
 const MediaKeyReport KEY_MEDIA_EMAIL_READER = {0, 128};
 
-
-//  Low level key report: up to 6 keys and shift, ctrl etc at once
 typedef struct
 {
   uint8_t modifiers;
@@ -141,20 +133,20 @@ private:
   uint16_t version   = 0x0210;
 
   // NUS state (not present in upstream BleKeyboard)
-  static const uint8_t NUS_EVT_CONNECT = 1;      // deferred event codes
+  static const uint8_t NUS_EVT_CONNECT = 1;
   static const uint8_t NUS_EVT_DISCONNECT = 2;
   static const uint8_t NUS_EVT_RX = 3;
   BLECharacteristic* _nusTx = nullptr;      // NUS TX (notify) characteristic
-  BLE2902*           _nusTxCccd = nullptr;  // its CCCD — stack updates on subscribe
-  volatile int       _connCount = 0;        // >0 while any central is connected
-  volatile bool      _nusSubscribed = false;// phone wrote CCCD enable
-  static const int   NUS_EVENT_MAX = 8;     // deferred GATT event queue
+  BLE2902*           _nusTxCccd = nullptr;
+  volatile int       _connCount = 0;
+  volatile bool      _nusSubscribed = false;
+  static const int   NUS_EVENT_MAX = 8;
   volatile uint8_t   _nusEvents[NUS_EVENT_MAX];
   volatile int       _nusEventCount = 0;
-  static const uint8_t NUS_RX_BUF_SIZE = 64; // control lines are short
+  static const uint8_t NUS_RX_BUF_SIZE = 64;
   char               _nusRxBuf[NUS_RX_BUF_SIZE]; // last NUS RX payload (guarded)
   volatile uint8_t   _nusRxLen = 0;
-  void (*_nusRxHandler)(const String&) = nullptr;  // sketch-provided handler
+  void (*_nusRxHandler)(const String&) = nullptr;
 
 public:
   BBKeyboard(std::string deviceName = "ESP32 Keyboard", std::string deviceManufacturer = "Espressif", uint8_t batteryLevel = 100);
@@ -179,11 +171,10 @@ public:
   void set_product_id(uint16_t pid);
   void set_version(uint16_t version);
 
-  // NUS stream/event API: streamText mirrors USB Serial to the phone app.
   void streamText(const char* s, bool newline);
   void streamLine(const char* line) { streamText(line, true); }
   // processEvents drains queued connect/disconnect/NUS-RX events.
-  // Call from loop() — the chord state machine must run outside BLE callbacks.
+
   void processEvents();
   void queueNusRx(const char* data, size_t len);
   void setNusRxHandler(void (*handler)(const String&)) { _nusRxHandler = handler; }
@@ -204,5 +195,5 @@ public:
   void onWrite(BLECharacteristic* characteristic) override;
 };
 
-#endif // CONFIG_BT_ENABLED
-#endif // BB_KEYBOARD_H
+#endif
+#endif

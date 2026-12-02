@@ -1,6 +1,3 @@
-/* BrailleBridge — Educational Platform script.js */
-
-/* BRAILLE DICTIONARY */
 const brailleDict = [
   { chord: 0b000001, english: 'a', bangla: '\u0985' },
   { chord: 0b000011, english: 'b', bangla: '\u09AC' },
@@ -92,7 +89,6 @@ for (const s of shiftSymbols) charToChord.set(s.symbol, s.chord);
 for (const s of banglaShiftMap) if (s.kar) charToChord.set(s.kar, s.chord);
 for (const e of brailleDict) if (e.english && e.english.length === 1 && e.english >= 'a' && e.english <= 'z') charToChord.set(e.english.toUpperCase(), e.chord);
 
-/* UI STATE */
 let isBangla = false;
 let shiftActive = false;
 let isConnected = false;
@@ -205,11 +201,10 @@ function clearDisplay() {
 }
 
 document.addEventListener('keydown', (e) => {
-  // Learn mode owns the keyboard (its input field drives speech via learner.js);
+
   if (document.getElementById('app').classList.contains('mode-learn')) return;
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
 
-  // Backspace from Bluetooth keyboard:
   if (e.key === 'Backspace') {
     e.preventDefault();
     handleBackspace();
@@ -217,7 +212,6 @@ document.addEventListener('keydown', (e) => {
     return;
   }
 
-  // Space from Bluetooth keyboard:
   if (e.key === ' ') {
     e.preventDefault();
     handleIncomingChar(' ');
@@ -225,7 +219,6 @@ document.addEventListener('keydown', (e) => {
     return;
   }
 
-  // Number keys 1-6 for on-screen Braille dots (when Alt is held or cell is active):
   const n = parseInt(e.key);
   if (n >= 1 && n <= 6 && (e.altKey || dotBtns.some(b => b.classList.contains('active')))) {
     e.preventDefault();
@@ -234,7 +227,6 @@ document.addEventListener('keydown', (e) => {
     return;
   }
 
-  // Enter to commit on-screen chord:
   if (e.key === 'Enter' && !e.shiftKey) {
     const chord = getActiveChord();
     if (chord > 0) {
@@ -253,11 +245,9 @@ document.addEventListener('keydown', (e) => {
     return;
   }
 
-  // Quick shortcuts from PC keyboard:
   if ((e.key === 'l' || e.key === 'L') && e.altKey) { isBangla = !isBangla; updateIndicators(); return; }
   if ((e.key === 's' || e.key === 'S') && e.altKey) { shiftActive = !shiftActive; updateIndicators(); return; }
 
-  // Any incoming letter/character typed from Bluetooth keyboard:
   if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
     e.preventDefault();
     handleIncomingChar(e.key);
@@ -265,27 +255,20 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-/* DESKTOP RELAY TRANSPORT (pywebview) When running inside braille-desktop (Python + pywebview), the Python relay owns the COM ports. The UI connects through window.pywebview.api and Python pushes serial data in via the __relayOn* callbacks below. In a plain browser, RELAY stays false and the original Web Serial path is used. */
 let RELAY = false;
 let relayApi = null;
-let relayStudentPort = null;          // student-view port currently open via relay
-const relayFeeds = new Map();         // port -> feed (student view)
-const relayStudentFeeds = new Map();  // port -> feed (teacher-mode student)
-let relayAssignments = {};            // student name -> port (persisted by Python)
+let relayStudentPort = null;
+const relayFeeds = new Map();
+const relayStudentFeeds = new Map();
+let relayAssignments = {};
 let currentPorts = [];
 
-// ESP32 ROM boot preamble — printed on serial every reset BEFORE the
-// firmware runs (e.g. 'ets Jul 29 2019 12:21:46', 'rst:0x1 ...', 'entry 0x...').
-// It is not user text; the filters below drop it so it never pollutes the
-// live output. Mirrors the suppression in braille-desktop/relay.py.
 const BOOT_PREFIXES = ['ets ', 'rst:0x', 'boot:0x', 'configSPIWP', 'clk_drv:',
                        'q_drv:', 'd_drv:', 'cs0_drv:', 'hd_drv:', 'wp_drv:',
                        'mode:DIO', 'load:0x', 'entry 0x'];
 
 function isBootLine(line) { return BOOT_PREFIXES.some(p => line.startsWith(p)); }
 
-// Stateful suppressor: once 'ets ' is seen (chip boot starts), everything is
-// dropped until 'entry 0x' or the firmware's own 'SYSTEM:' banner appears.
 function makeBootFilter() {
   let suppress = false;
   return {
@@ -304,9 +287,6 @@ function makeBootFilter() {
   };
 }
 
-// Chunk -> line splitter that mirrors the original readLoop buffering:
-// complete newline-terminated lines go to onLine(), trailing partial chunks
-// are treated as immediate characters (firmware prints chars without \n).
 function makeSerialFeed(onLine, onChars) {
   let buffer = '';
   const boot = makeBootFilter();
@@ -327,7 +307,6 @@ function makeSerialFeed(onLine, onChars) {
   };
 }
 
-// --- Shared line handlers (used by BOTH the Web Serial and relay paths) ---
 function handleLineForStudentView(line) {
   if (line.startsWith('SYSTEM:')) { if (line === 'SYSTEM:BKSP') handleBackspace(); return; }
   if (line === 'LANG:en') { isBangla = false; updateIndicators(); return; }
@@ -347,7 +326,6 @@ function handleCharsForTeacherStudent(student, chunk) {
   for (const ch of chunk) if (ch !== '\r') handleStudentChar(student, ch);
 }
 
-// --- Callbacks invoked by the Python relay (main.py) ---
 window.__relayOnData = (portName, chunk) => {
   const sf = relayFeeds.get(portName);
   if (sf) { sf(chunk); return; }
@@ -445,7 +423,6 @@ window.addEventListener('pywebviewready', () => {
   }
 });
 
-/* SERIAL & BLUETOOTH (Student View) */
 let port = null, reader = null;
 let isBleConnected = false;
 let isBleKeyboardConnected = false;
@@ -512,7 +489,7 @@ btnConnect.addEventListener('click', async () => {
     await disconnectSerial();
     return;
   }
-  // If connected via Bluetooth, disconnect Bluetooth first
+
   if (isBleConnected || isBleKeyboardConnected) {
     await disconnectBluetooth();
   }
@@ -525,7 +502,7 @@ if (btnBluetooth) {
       await disconnectBluetooth();
       return;
     }
-    // If connected via serial, disconnect serial first
+
     if (port || relayStudentPort) {
       await disconnectSerial();
     }
@@ -597,12 +574,10 @@ async function disconnectSerial() {
   updateConnectionUI(false);
 }
 
-/* BLUETOOTH (BLE Nordic UART & Bluetooth Keyboard) */
 async function connectBluetooth() {
   const NUS_SERVICE = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
   const NUS_TX = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';
 
-  // 1. If Web Bluetooth API is supported in browser:
   if (navigator.bluetooth && typeof navigator.bluetooth.requestDevice === 'function') {
     try {
       serialInfo.innerHTML = '<i class="fa-solid fa-spinner fa-spin" style="margin-right:4px;"></i> Scanning for <span class="highlight">BrailleBridge</span> over Bluetooth&hellip;';
@@ -653,7 +628,6 @@ async function connectBluetooth() {
     }
   }
 
-  // 2. Bluetooth Keyboard Mode (works in desktop pywebview & paired HID keyboards):
   isBleKeyboardConnected = true;
   updateConnectionUI(true, 'keyboard');
   showToast('Connected via Bluetooth Keyboard! Start typing on your BrailleBridge.');
@@ -698,7 +672,6 @@ function updateConnectionUI(connected, type = 'serial', label = '') {
     return;
   }
 
-  // Connected state
   baudSelect.disabled = true;
   const sendBtn = document.getElementById('btnSendToTeacher');
   if (sendBtn) sendBtn.style.display = 'flex';
@@ -729,7 +702,7 @@ function updateConnectionUI(connected, type = 'serial', label = '') {
     }
     serialInfo.innerHTML = `<i class="fa-brands fa-bluetooth text-blue" style="margin-right:4px;"></i> Connected to <span class="highlight">BrailleBridge</span> via Bluetooth Keyboard<br>Ready & typing live!`;
   } else {
-    // Serial
+
     btnConnect.classList.add('connected');
     btnIcon.className = 'fa-solid fa-plug';
     btnText.textContent = 'Disconnect';
@@ -738,12 +711,10 @@ function updateConnectionUI(connected, type = 'serial', label = '') {
   }
 }
 
-// Backward compatibility alias
 function updateSerialUI(connected) {
   updateConnectionUI(connected, 'serial');
 }
 
-/* SEND TO TEACHER (mirror the student-view connection into the teacher roster — one connection, two views) */
 let mirrorStudentId = null;
 
 function openSendModal() {
@@ -836,8 +807,7 @@ function handleIncomingChar(ch) {
   if (/[\u0980-\u09FF]/.test(ch)) { if (!isBangla) { isBangla = true; updateIndicators(); } }
   else if (/[a-zA-Z]/.test(ch)) { if (isBangla) { isBangla = false; updateIndicators(); } }
   appendChar(ch); animateDotsForChar(ch);
-  // Mirror to the teacher roster while "Send to Teacher" is active. Wrapped so
-  // a rendering hiccup on one character can never cascade into the teacher UI.
+
   if (mirrorStudentId !== null) {
     try {
       const ms = students.find(s => s.id === mirrorStudentId);
@@ -846,34 +816,32 @@ function handleIncomingChar(ch) {
   }
 }
 
-// Remove the last character from the student view's live display (triggered by SYSTEM:BKSP)
 function handleBackspace() {
   if (liveText.querySelector('.placeholder')) return;
-  // Remove the last non-cursor child from liveText
+
   for (let i = liveText.children.length - 1; i >= 0; i--) {
     if (!liveText.children[i].classList.contains('cursor-blink')) {
       liveText.children[i].remove();
       break;
     }
   }
-  // Remove the last char from history
+
   if (historyChars.length > 0) {
     historyChars.pop();
     if (historyScroll.lastChild) historyScroll.lastChild.remove();
   }
-  // If display is now empty, restore placeholder
+
   if (liveText.children.length <= 1) {
     liveText.classList.remove('has-content');
     liveText.innerHTML = '<span class="placeholder"><i class="fa-solid fa-braille" style="margin-right:6px;"></i> Braille output will appear here</span><span class="cursor-blink"></span>';
   }
-  // Keep the mirrored teacher student in sync with the correction
+
   if (mirrorStudentId !== null) {
     const ms = students.find(s => s.id === mirrorStudentId);
     if (ms) handleStudentBackspace(ms);
   }
 }
 
-/* TEACHER MODE — Multi-Port Serial */
 const STUDENT_COLORS = ['#5a8ae0','#d45a5a','#5ab85a','#c49a4a','#8a6ad4','#4ac8b8','#e08a5a','#5ab8b8'];
 let students = [], studentIdCounter = 0, totalCharsAllStudents = 0;
 
@@ -895,8 +863,7 @@ function setMode(mode) {
     renderExamGrid();
     updateExamStats();
   } else if (mode === 'learn') {
-    // Learner update — freeplay playground + chord-sequence trainer.
-    // Interactive wiring lives in learner.js; silent here so repeated clicks stay cheap.
+
     document.getElementById('modeLearn').classList.add('active');
     app.classList.add('mode-learn');
   }
@@ -905,10 +872,9 @@ document.getElementById('modeStudent').addEventListener('click', () => setMode('
 document.getElementById('modeTeacher').addEventListener('click', () => setMode('teacher'));
 document.getElementById('modeExam').addEventListener('click', () => setMode('exam'));
 document.getElementById('modeLearn').addEventListener('click', () => setMode('learn'));
-// Exports mode opens the shared Exports library modal (shared.js wires the rest)
+
 document.getElementById('modeExports').addEventListener('click', () => BBExports.openModal());
 
-// Live output → Google Translate bar (shared.js provides BBTranslate)
 const translateBar = document.getElementById('translateBar');
 const translateStatus = document.getElementById('translateStatus');
 const btnTranslateLive = document.getElementById('btnTranslateLive');
@@ -944,7 +910,6 @@ btnTranslateLive.addEventListener('click', async () => {
   }
 });
 
-// Reveal the translate bar as soon as the live output has content
 const translateObserver = new MutationObserver(() => {
   const hasContent = liveText.querySelector('.live-char') !== null;
   translateBar.classList.toggle('hidden', !hasContent);
@@ -1016,19 +981,15 @@ function clearAllFeeds() {
   updateExamStats();
 }
 
-/* -- Export -- */
 function formatCharTimestamp(ts) {
   const d = new Date(ts);
   return d.toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
 }
 
-// Group characters into readable wrapped lines. Each line is prefixed with the
-// timestamp of the first character typed on it, so the log reads like prose
-// instead of one character per line.
 function buildReadableLog(chars) {
   const lines = [];
   let words = [], lineLen = 0, cur = '', curTime = null;
-  // Keep wrapped lines under ~64 chars even after the [HH:MM:SS] prefix is added.
+
   const MAX_LINE = 52;
 
   const flushWord = () => {
@@ -1062,7 +1023,7 @@ function formatReadableLine(line) {
 }
 
 function exportStudentLog(student) {
-  // Every export is ALSO saved to the Exports library (Exports tab)
+
   if (window.BBExports) {
     window.BBExports.saveFromStudent(student, 'Teacher App');
     window.BBExports.toast(`"${student.name}" export saved to Exports`);
@@ -1095,7 +1056,7 @@ function exportStudentLog(student) {
 
 function exportAllLogs() {
   if (students.length === 0) return;
-  // Save the whole class to the Exports library before downloading
+
   if (window.BBExports) {
     window.BBExports.saveClass(students, totalCharsAllStudents, 'Teacher App');
     window.BBExports.toast(`Class export (${students.length} students) saved to Exports`);
@@ -1140,7 +1101,6 @@ document.getElementById('btnExportAll').addEventListener('click', exportAllLogs)
 document.getElementById('btnClearAllFeeds').addEventListener('click', clearAllFeeds);
 document.getElementById('btnExamExport').addEventListener('click', exportAllLogs);
 
-/* -- Per-Student Serial Connection -- */
 async function connectStudentSerial(student) {
   if (RELAY) return connectStudentSerialRelay(student);
   try {
@@ -1233,7 +1193,6 @@ async function startStudentReadLoop(student) {
   if (student.connected) await disconnectStudentSerial(student, true);
 }
 
-// Remove the last character from a teacher-mode student's data and all feeds
 function handleStudentBackspace(student) {
   if (student.chars.length === 0) return;
   const removed = student.chars.pop();
@@ -1252,16 +1211,16 @@ function handleStudentChar(student, ch) {
     student.chars.push({ char: ch, time: Date.now() });
     totalCharsAllStudents++;
     console.log(`[${student.name}] char: '${ch}' (total chars: ${student.chars.length})`);
-    // Rebuild feed from full chars array — always accurate
+
     updateStudentFeed(student);
-    // Also update exam feed if exam mode is active
+
     const examText = document.getElementById(`examText-${student.id}`);
     if (examText) rebuildExamFeed(student);
     updateMiniDots(student, ch);
     updateStudentStats();
     updateExamStats();
     updateCharCount(student);
-    // Update expand modal if open for this student
+
     if (expandStudentId === student.id) updateExpandView();
   } catch (err) {
     console.error(`[${student.name}] Error handling char '${ch}':`, err);
@@ -1286,7 +1245,6 @@ function updateMiniDots(student, lastChar) {
   updateExamMiniDots(student.id, lastChar);
 }
 
-/* -- Rendering -- */
 function renderRoster() {
   const list = document.getElementById('rosterList');
   const empty = document.getElementById('rosterEmpty');
@@ -1313,8 +1271,7 @@ function renderRoster() {
     `;
 
     if (s.mirror) {
-      // Mirrored students share the live student-view connection — they are
-      // not independently connectable, so show a badge instead of a button.
+
       const badge = document.createElement('span');
       badge.className = 'conn-badge mirror';
       badge.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Mirrored';
@@ -1412,7 +1369,6 @@ function renderFeedGrid() {
   }
 }
 
-/* -- Shared render helper -- */
 function renderCharsInto(container, chars) {
   const ph = container.querySelector('.placeholder'); if (ph) ph.remove();
   const oc = container.querySelector('.cursor-blink'); if (oc) oc.remove();
@@ -1452,7 +1408,6 @@ function rebuildExamFeed(student) {
   renderCharsInto(examText, student.chars);
 }
 
-/* LOG PREVIEW MODAL (Readable Prose) */
 let previewStudentId = null;
 
 function openLogPreview(student) {
@@ -1467,7 +1422,6 @@ function openLogPreview(student) {
   title.textContent = student.name;
   sub.innerHTML = `<i class="fa-regular fa-circle-dot" style="margin-right:2px;"></i> ${student.connType.toUpperCase()} &mdash; ${student.baud} baud &mdash; ${student.chars.length} chars`;
 
-  // Build readable prose
   const lines = buildReadableLog(student.chars);
   body.innerHTML = '';
   if (lines.length === 0) {
@@ -1490,10 +1444,8 @@ function openLogPreview(student) {
 
   info.textContent = `${student.chars.length} character(s) — ${lines.length} line(s)`;
 
-  // Wire the Export button to export this student's log
   exportBtn.onclick = () => exportStudentLog(student);
 
-  // "Save to Exports" — archive without downloading a file
   const saveOnly = document.createElement('button');
   saveOnly.className = 'btn-clear-all';
   saveOnly.style.marginLeft = '6px';
@@ -1525,7 +1477,6 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* EXPANDED VIEW (Per-Student Modal) */
 let expandStudentId = null;
 
 function openExpandView(student) {
@@ -1548,7 +1499,7 @@ function openExpandView(student) {
 
   modal.classList.add('visible');
   document.body.style.overflow = 'hidden';
-  // Check scroll indicator after browser paints the modal
+
   requestAnimationFrame(() => requestAnimationFrame(checkExpandScroll));
 }
 
@@ -1569,7 +1520,6 @@ function updateExpandView() {
   renderCharsInto(body, student.chars);
 }
 
-// Wire modal close events
 document.getElementById('expandModalClose').addEventListener('click', closeExpandView);
 document.getElementById('expandModalPreviewBtn').addEventListener('click', () => {
   const student = students.find(s => s.id === expandStudentId);
@@ -1586,7 +1536,6 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* -- Expand modal scroll indicator -- */
 const expandBody = document.getElementById('expandModalBody');
 const expandScrollBtn = document.getElementById('expandScrollBtn');
 
@@ -1602,12 +1551,9 @@ expandScrollBtn.addEventListener('click', () => {
   expandBody.scrollTo({ top: expandBody.scrollHeight, behavior: 'smooth' });
 });
 
-// Check after content updates (via renderCharsInto)
-// MutationObserver detects when renderCharsInto populates the body
 const expandObserver = new MutationObserver(checkExpandScroll);
 expandObserver.observe(expandBody, { childList: true, subtree: true });
 
-/* -- Periodic failsafe refresh -- */
 setInterval(() => {
   for (const s of students) {
     if (s.chars.length > 0) {
@@ -1619,7 +1565,6 @@ setInterval(() => {
   if (expandStudentId !== null) updateExpandView();
 }, 500);
 
-/* -- Manual test — simulate receiving characters -- */
 function simulateStudentTyping(student) {
   const testChars = ['h','e','l','l','o',' ','\u09AC','\u09BE','\u0982','\u09B2','\u09BE'];
   let i = 0;
@@ -1638,7 +1583,6 @@ function updateStudentStats() {
   document.getElementById('totalCharCount').textContent = totalCharsAllStudents;
 }
 
-/* -- Exam Mode Rendering -- */
 function renderExamGrid() {
   const grid = document.getElementById('examGrid');
   const empty = document.getElementById('examEmpty');
@@ -1682,7 +1626,6 @@ function renderExamGrid() {
     grid.appendChild(card);
   }
 
-  // Fill in existing data using shared helper
   for (const s of students) {
     if (s.chars.length > 0) {
       const et = document.getElementById(`examText-${s.id}`);
@@ -1721,7 +1664,6 @@ function updateExamMiniDots(studentId, lastChar) {
   }
 }
 
-/* THEME (Light / Dark Mode) */
 const themeToggle = document.getElementById('themeToggle');
 
 function applyTheme(light) {
@@ -1748,7 +1690,6 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Load saved theme
 (function() {
   try {
     const saved = localStorage.getItem('braillebridge-theme');
@@ -1756,7 +1697,6 @@ document.addEventListener('keydown', (e) => {
   } catch(e) {}
 })();
 
-/* INIT */
 updateIndicators();
 console.log('BrailleBridge Platform ready.');
 console.log('Shortcuts: 1-6=toggle dots, Enter=send chord, L=toggle language, S=toggle shift, Space=space');

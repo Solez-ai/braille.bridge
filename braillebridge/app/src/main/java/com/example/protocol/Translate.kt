@@ -189,28 +189,28 @@ object Translate {
         for (ch in text) {
             val cp = ch.code
             when {
-                cp in 0x0980..0x09FF -> return "bn" // Bengali
-                cp in 0x0900..0x097F -> return "hi" // Hindi / Devanagari
-                cp in 0x0600..0x06FF || cp in 0x0750..0x077F -> return "ar" // Arabic
-                cp in 0x0A00..0x0A7F -> return "pa" // Punjabi / Gurmukhi
-                cp in 0x0A80..0x0AFF -> return "gu" // Gujarati
-                cp in 0x0B00..0x0B7F -> return "or" // Odia
-                cp in 0x0B80..0x0BFF -> return "ta" // Tamil
-                cp in 0x0C00..0x0C7F -> return "te" // Telugu
-                cp in 0x0C80..0x0CFF -> return "kn" // Kannada
-                cp in 0x0D00..0x0D7F -> return "ml" // Malayalam
-                cp in 0x0D80..0x0DFF -> return "si" // Sinhala
-                cp in 0x0E00..0x0E7F -> return "th" // Thai
-                cp in 0x0E80..0x0EFF -> return "lo" // Lao
-                cp in 0x0F00..0x0FFF -> return "bo" // Tibetan
-                cp in 0x1000..0x109F -> return "my" // Myanmar
-                cp in 0x1780..0x17FF -> return "km" // Khmer
-                cp in 0x0400..0x04FF -> return "ru" // Cyrillic
-                cp in 0x0370..0x03FF -> return "el" // Greek
-                cp in 0x0590..0x05FF -> return "he" // Hebrew
-                cp in 0x3040..0x309F || cp in 0x30A0..0x30FF -> return "ja" // Japanese
-                cp in 0xAC00..0xD7AF || cp in 0x1100..0x11FF -> return "ko" // Korean
-                cp in 0x4E00..0x9FFF -> return "zh-CN" // Chinese
+                cp in 0x0980..0x09FF -> return "bn"
+                cp in 0x0900..0x097F -> return "hi"
+                cp in 0x0600..0x06FF || cp in 0x0750..0x077F -> return "ar"
+                cp in 0x0A00..0x0A7F -> return "pa"
+                cp in 0x0A80..0x0AFF -> return "gu"
+                cp in 0x0B00..0x0B7F -> return "or"
+                cp in 0x0B80..0x0BFF -> return "ta"
+                cp in 0x0C00..0x0C7F -> return "te"
+                cp in 0x0C80..0x0CFF -> return "kn"
+                cp in 0x0D00..0x0D7F -> return "ml"
+                cp in 0x0D80..0x0DFF -> return "si"
+                cp in 0x0E00..0x0E7F -> return "th"
+                cp in 0x0E80..0x0EFF -> return "lo"
+                cp in 0x0F00..0x0FFF -> return "bo"
+                cp in 0x1000..0x109F -> return "my"
+                cp in 0x1780..0x17FF -> return "km"
+                cp in 0x0400..0x04FF -> return "ru"
+                cp in 0x0370..0x03FF -> return "el"
+                cp in 0x0590..0x05FF -> return "he"
+                cp in 0x3040..0x309F || cp in 0x30A0..0x30FF -> return "ja"
+                cp in 0xAC00..0xD7AF || cp in 0x1100..0x11FF -> return "ko"
+                cp in 0x4E00..0x9FFF -> return "zh-CN"
             }
         }
         return "en"

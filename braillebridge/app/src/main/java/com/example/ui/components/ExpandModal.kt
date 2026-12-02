@@ -89,7 +89,7 @@ fun ExpandModal(
                     .fillMaxSize()
                     .padding(20.dp)
             ) {
-                // Header with avatar & name
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -150,7 +150,6 @@ fun ExpandModal(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                // Actions toolbar
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -188,7 +187,6 @@ fun ExpandModal(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                // Expanded Live Stream Canvas
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -220,7 +218,6 @@ fun ExpandModal(
                             }
                         }
 
-                        // Scroll-to-bottom floating button
                         IconButton(
                             onClick = {
                                 scope.launch {

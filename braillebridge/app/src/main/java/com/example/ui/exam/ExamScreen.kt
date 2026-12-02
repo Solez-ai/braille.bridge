@@ -54,7 +54,7 @@ fun ExamScreen(
             .fillMaxSize()
             .padding(16.dp)
     ) {
-        // Exam Toolbar: Locked mode indicator, Student count, Total chars, Export
+
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(12.dp),

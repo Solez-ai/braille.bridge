@@ -126,7 +126,6 @@ fun StudentScreen(
     var isOutputExpanded by remember { mutableStateOf(true) }
     var isFullExpanded by remember { mutableStateOf(false) }
 
-    // Auto-expand significantly when BLE device connects
     LaunchedEffect(isConnected) {
         if (isConnected) {
             isOutputExpanded = true
@@ -166,7 +165,7 @@ fun StudentScreen(
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // ── Top status row: connection badge + mode LEDs ──────────────────────
+
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -204,7 +203,6 @@ fun StudentScreen(
 
             Spacer(modifier = Modifier.width(8.dp))
 
-            // Audio feedback toggle + Language & Shift & Caps LEDs
             Row(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -228,7 +226,6 @@ fun StudentScreen(
                     }
                 }
 
-                // Language LED
                 Surface(
                     color = if (isBangla) AccentGreen.copy(alpha = 0.2f) else AccentRed.copy(alpha = 0.2f),
                     shape = RoundedCornerShape(12.dp),
@@ -254,7 +251,6 @@ fun StudentScreen(
                     }
                 }
 
-                // Caps Indicator LED
                 if (capsMode != BrailleDict.CapsMode.OFF) {
                     Surface(
                         color = Gold.copy(alpha = 0.25f),
@@ -284,7 +280,6 @@ fun StudentScreen(
                     }
                 }
 
-                // Shift LED
                 Surface(
                     color = if (shiftActive) Gold.copy(alpha = 0.25f) else MaterialTheme.colorScheme.surfaceVariant,
                     shape = RoundedCornerShape(12.dp),
@@ -314,7 +309,6 @@ fun StudentScreen(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // ── Live Output card — expands significantly when connected or full-expanded ──
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
@@ -341,7 +335,7 @@ fun StudentScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        // Prominent Sound ON/OFF toggle button right in LIVE OUTPUT menu
+
                         Surface(
                             color = if (isAudioEnabled) AccentGreen.copy(alpha = 0.15f)
                             else MaterialTheme.colorScheme.surfaceVariant,
@@ -369,7 +363,6 @@ fun StudentScreen(
                             }
                         }
 
-                        // Full Expand toggle chip
                         Surface(
                             color = if (isFullExpanded) MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
                             else MaterialTheme.colorScheme.surfaceVariant,
@@ -423,7 +416,6 @@ fun StudentScreen(
                         color = MaterialTheme.colorScheme.outlineVariant
                     )
 
-                    // Large reading/writing canvas
                     Surface(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -508,7 +500,6 @@ fun StudentScreen(
                         }
                     }
 
-                    // Google Translate bar (only when there is content)
                     AnimatedVisibility(visible = currentText.isNotBlank()) {
                         Column(modifier = Modifier.padding(top = 10.dp)) {
                             Row(
@@ -594,11 +585,9 @@ fun StudentScreen(
             }
         }
 
-        // Hide secondary recent characters strip when in full-expanded mode to give maximum screen space
         if (!isFullExpanded) {
             Spacer(modifier = Modifier.height(12.dp))
 
-            // ── Recent characters strip ───────────────────────────────────────────
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
@@ -649,7 +638,6 @@ fun StudentScreen(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // ── 6-dot braille cell ────────────────────────────────────────────────
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(20.dp),
@@ -771,7 +759,6 @@ fun StudentScreen(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // ── Lower toolbar: Clear · Export All · Send to Teacher ───────────────
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
