@@ -60,6 +60,58 @@ class BleProxyService : Service() {
         @Volatile
         var instance: BleProxyService? = null
             private set
+
+        const val NUS_UUID_PREFIX = "6e400001"
+        const val HID_UUID_PREFIX = "00001812"
+
+        fun isBrailleDeviceName(rawName: String?, hasNus: Boolean = false): Boolean {
+            if (hasNus) return true
+            if (rawName.isNullOrBlank()) return false
+            val low = rawName.trim().lowercase()
+            return low.contains("braille") ||
+                   low.contains("braile") ||
+                   low.contains("bridge") ||
+                   low.contains("brdge") ||
+                   low.contains("esp32")
+        }
+
+        fun normalizeBleDeviceName(rawName: String?, hasHid: Boolean = false): String {
+            val s = rawName?.trim().orEmpty()
+            if (s.isEmpty() || s.equals("Unknown", ignoreCase = true)) return "Unknown"
+            val low = s.lowercase()
+            val compact = low.replace(Regex("[\\s_\\-]+"), "")
+
+            if (s == "BrailleBridge 3" || compact in setOf(
+                    "braillebridge3", "brailebridge3", "brailebrdge3", "braillebrdge3"
+                )
+            ) {
+                return "BrailleBridge 3"
+            }
+
+            if (s == "BrailleBridge 2" && !hasHid) {
+                return "BrailleBridge 2"
+            }
+
+            if (compact in setOf(
+                    "brailebrdge2", "brailebridge2", "braillebrdge2", "braillebridge2",
+                    "braillebridge", "brailebridge", "brailebrdge", "braillebrdge",
+                    "braillebridge1", "brailebridge1", "brailebrdge1", "braillebrdge1"
+                ) || (hasHid && (low.contains("brail") || low.contains("brdg")))
+            ) {
+                return "BrailleBridge 1"
+            }
+
+            return s
+        }
+
+        fun deviceSortRank(name: String): Int = when {
+            name == "BrailleBridge 1" -> 0
+            name == "BrailleBridge 2" -> 1
+            name == "BrailleBridge 3" -> 2
+            isBrailleDeviceName(name) -> 3
+            name != "Unknown" && name.isNotBlank() -> 4
+            else -> 5
+        }
     }
 
     private val binder = LocalBinder()
@@ -154,7 +206,11 @@ class BleProxyService : Service() {
         @SuppressLint("MissingPermission")
         override fun onScanResult(callbackType: Int, result: ScanResult) {
             val device = result.device ?: return
-            val name = result.scanRecord?.deviceName ?: device.name ?: "Unknown"
+            val rawName = result.scanRecord?.deviceName ?: device.name ?: "Unknown"
+            val uuids = result.scanRecord?.serviceUuids?.map { it.uuid.toString().lowercase() }.orEmpty()
+            val hasHid = uuids.any { it.startsWith(HID_UUID_PREFIX) }
+            val hasNus = uuids.any { it.startsWith(NUS_UUID_PREFIX) }
+            val name = normalizeBleDeviceName(rawName, hasHid)
             val address = device.address
             val rssi = result.rssi
 
@@ -165,10 +221,13 @@ class BleProxyService : Service() {
 
             if (isNew || now - lastScanEmitTime > 1200L) {
                 lastScanEmitTime = now
-                _scannedDevices.value = deviceMap.values.toList()
+                _scannedDevices.value = deviceMap.values.sortedWith(
+                    compareBy<ScannedBleDevice> { deviceSortRank(it.name) }
+                        .thenByDescending { it.rssi }
+                )
             }
 
-            if (isBrailleBridgeDevice(name) && (connections[address]?.isConnected != true)) {
+            if (isBrailleDeviceName(rawName, hasNus) && (connections[address]?.isConnected != true)) {
                 val assignments = settingsStore.getAssignments()
                 val isAssigned = assignments.containsValue(address)
                 val noActiveConnection = connections.values.none { it.isConnected }
@@ -246,10 +305,7 @@ class BleProxyService : Service() {
     }
 
     private fun isBrailleBridgeDevice(name: String?): Boolean {
-        if (name.isNullOrBlank()) return false
-        return name.contains("BrailleBridge", ignoreCase = true) ||
-               name.contains("Braille", ignoreCase = true) ||
-               name.contains("ESP32", ignoreCase = true)
+        return isBrailleDeviceName(name)
     }
 
     @SuppressLint("MissingPermission")
@@ -478,7 +534,8 @@ class BleProxyService : Service() {
             }
         }
 
-        val devName = try { device.name ?: "?" } catch (_: SecurityException) { "?" }
+        val rawDevName = try { device.name ?: "?" } catch (_: SecurityException) { "?" }
+        val devName = normalizeBleDeviceName(rawDevName)
         Log.i(TAG, "connectDevice: $devName ($address)")
         _events.tryEmit(BleEvent.Debug("→ Connecting GATT to '$devName' ($address)"))
 
@@ -500,7 +557,7 @@ class BleProxyService : Service() {
                 updateNotification()
                 if (connected) {
                     settingsStore.setLastDeviceAddress(devAddr)
-                    _events.tryEmit(BleEvent.DeviceConnected(devAddr, device.name))
+                    _events.tryEmit(BleEvent.DeviceConnected(devAddr, devName))
                 } else {
                     _events.tryEmit(BleEvent.DeviceDisconnected(devAddr))
                 }

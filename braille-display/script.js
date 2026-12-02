@@ -582,7 +582,7 @@ async function connectBluetooth() {
     try {
       serialInfo.innerHTML = '<i class="fa-solid fa-spinner fa-spin" style="margin-right:4px;"></i> Scanning for <span class="highlight">BrailleBridge</span> over Bluetooth&hellip;';
       bleDevice = await navigator.bluetooth.requestDevice({
-        filters: [{ name: 'BrailleBridge' }, { namePrefix: 'Braille' }],
+        filters: [{ name: 'BrailleBridge' }, { name: 'BraileBrdge2' }, { namePrefix: 'Braille' }, { namePrefix: 'Braile' }],
         optionalServices: [NUS_SERVICE]
       });
 

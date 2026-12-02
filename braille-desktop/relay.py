@@ -62,10 +62,70 @@ BOOT_PREFIXES = ('ets ', 'rst:0x', 'boot:0x', 'configSPIWP', 'clk_drv:',
                  'q_drv:', 'd_drv:', 'cs0_drv:', 'hd_drv:', 'wp_drv:',
                  'mode:DIO', 'load:0x', 'entry 0x')
 
-# Nordic UART Service (NUS) UUIDs used by BrailleBridge firmware
+# Nordic UART Service (NUS) & HID UUIDs used by BrailleBridge firmware
 NUS_SERVICE_UUID = "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
 NUS_TX_UUID      = "6e400002-b5a3-f393-e0a9-e50e24dcca9e"
 NUS_RX_UUID      = "6e400003-b5a3-f393-e0a9-e50e24dcca9e"
+HID_SERVICE_UUID = "00001812-0000-1000-8000-00805f9b34fb"
+
+
+def is_braille_ble_device(raw_name: str, uuids=None) -> bool:
+    low = (raw_name or '').strip().lower()
+    uuids_lc = [str(u).lower() for u in (uuids or [])]
+    return (
+        ('braille' in low)
+        or ('braile' in low)
+        or ('bridge' in low)
+        or ('brdge' in low)
+        or ('esp32' in low)
+        or (NUS_SERVICE_UUID.lower() in uuids_lc)
+    )
+
+
+def normalize_ble_device_name(raw_name: str, uuids=None) -> str:
+    """Map firmware BLE names cleanly in software without reflashing ESP32:
+      - Original unit ('BraileBrdge2' / 'BrailleBridge' / HID 0x1812) -> 'BrailleBridge 1'
+      - Test unit 2 ('BrailleBridge 2' without HID)                   -> 'BrailleBridge 2'
+      - Test unit 3 ('BrailleBridge 3')                               -> 'BrailleBridge 3'
+    """
+    s = (raw_name or '').strip()
+    if not s:
+        return ''
+    low = s.lower()
+    compact = re.sub(r'[\s_\-]+', '', low)
+    has_hid = any('1812' in str(u).lower() for u in (uuids or []))
+
+    if s == 'BrailleBridge 3' or compact in (
+        'braillebridge3', 'brailebridge3', 'brailebrdge3', 'braillebrdge3'
+    ):
+        return 'BrailleBridge 3'
+
+    if s == 'BrailleBridge 2' and not has_hid:
+        return 'BrailleBridge 2'
+
+    if compact in (
+        'brailebrdge2', 'brailebridge2', 'braillebrdge2', 'braillebridge2',
+        'braillebridge', 'brailebridge', 'brailebrdge', 'braillebrdge',
+        'braillebridge1', 'brailebridge1', 'brailebrdge1', 'braillebrdge1',
+    ) or (has_hid and any(k in low for k in ('brail', 'brdg'))):
+        return 'BrailleBridge 1'
+
+    return s
+
+
+def _ble_device_sort_key(info: dict):
+    disp = str(info.get('display_name') or info.get('label') or '')
+    if disp.startswith('BrailleBridge 1'):
+        rank = 0
+    elif disp.startswith('BrailleBridge 2'):
+        rank = 1
+    elif disp.startswith('BrailleBridge 3'):
+        rank = 2
+    elif info.get('is_braille'):
+        rank = 3
+    else:
+        rank = 4
+    return (rank, disp.lower(), str(info.get('address', '')))
 
 class SmartFormatter:
 
@@ -297,7 +357,7 @@ class BleManager:
         except Exception:
             return None
 
-    async def _discover_winrt_paired_or_connected(self):
+    async def _discover_winrt_paired_or_connected(self, connected_only=False):
         found = []
         if not WINRT_BLE_AVAILABLE:
             return found
@@ -306,8 +366,9 @@ class BleManager:
                 BluetoothLEDevice.get_device_selector_from_connection_status(
                     BluetoothConnectionStatus.CONNECTED
                 ),
-                BluetoothLEDevice.get_device_selector_from_pairing_state(True),
             ]
+            if not connected_only:
+                selectors.append(BluetoothLEDevice.get_device_selector_from_pairing_state(True))
             seen_addrs = set()
             for sel in selectors:
                 devs = await DeviceInformation.find_all_async_aqs_filter(sel)
@@ -323,18 +384,19 @@ class BleManager:
                         if addr in seen_addrs:
                             continue
                         seen_addrs.add(addr)
-                        name = (d.name or le.name or '').strip()
-                        low = name.lower()
-                        is_bb = ('braille' in low) or ('bridge' in low) or ('esp32' in low)
-                        if is_bb:
+                        raw_name = (d.name or le.name or '').strip()
+                        if is_braille_ble_device(raw_name):
                             status_lbl = (
                                 "Connected in Windows"
                                 if le.connection_status == BluetoothConnectionStatus.CONNECTED
                                 else "Paired in Windows"
                             )
-                            display_name = name if name else f"BrailleBridge ({addr[-8:]})"
+                            norm_name = normalize_ble_device_name(raw_name)
+                            display_name = norm_name if norm_name else f"BrailleBridge 1 ({addr[-8:]})"
                             info = {
                                 'name': f"BLE:{addr}",
+                                'display_name': display_name,
+                                'raw_name': raw_name,
                                 'label': f"{display_name} ({status_lbl})",
                                 'type': 'bluetooth',
                                 'address': addr,
@@ -387,20 +449,17 @@ class BleManager:
                     elif hasattr(d, 'metadata') and d.metadata:
                         uuids = [str(u).lower() for u in (d.metadata.get('uuids') or [])]
 
-                    low = name.lower()
-                    is_braille = (
-                        ('braille' in low)
-                        or ('bridge' in low)
-                        or ('esp32' in low)
-                        or (NUS_SERVICE_UUID.lower() in uuids)
-                    )
+                    is_braille = is_braille_ble_device(name, uuids)
                     if is_braille or (include_all_named and name):
                         addr = d.address
-                        display_name = name if name else f"BrailleBridge ({addr[-8:]})"
+                        norm_name = normalize_ble_device_name(name, uuids)
+                        display_name = norm_name if norm_name else f"BrailleBridge ({addr[-8:]})"
                         rssi = getattr(adv, 'rssi', None)
                         rssi_str = f" · {rssi} dBm" if rssi is not None else ""
                         info = {
                             'name': f"BLE:{addr}",
+                            'display_name': display_name,
+                            'raw_name': name,
                             'label': f"{display_name} (Bluetooth)",
                             'type': 'bluetooth',
                             'address': addr,
@@ -416,7 +475,17 @@ class BleManager:
             except Exception:
                 self.last_error = None
 
-            return list(found_map.values())
+            # Also include any BrailleBridge unit currently connected as a Windows HID keyboard
+            # (which stops sending BLE advertisements once connected to Windows OS).
+            try:
+                sys_connected = await self._discover_winrt_paired_or_connected(connected_only=True)
+                for item in sys_connected:
+                    if item['name'] not in found_map:
+                        found_map[item['name']] = item
+            except Exception:
+                pass
+
+            return sorted(found_map.values(), key=_ble_device_sort_key)
 
         with self._op_lock:
             res = self.run_coro(_scan(), timeout=7.0)
@@ -424,7 +493,7 @@ class BleManager:
 
     def get_known_devices(self):
         with self._lock:
-            return list(self.discovered.values())
+            return sorted(self.discovered.values(), key=_ble_device_sort_key)
 
     def connect(self, port_name, conn):
         """Connect to a BLE peripheral and start listening for NUS TX notifications."""

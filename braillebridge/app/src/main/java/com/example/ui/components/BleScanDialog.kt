@@ -201,10 +201,9 @@ fun BleScanDialog(
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         val sortedDevices = scannedDevices.sortedWith(
-                            compareByDescending<ScannedBleDevice> { d ->
-                                d.name.contains("Braille", ignoreCase = true)
-                            }.thenByDescending { d -> d.name != "Unknown" && d.name.isNotBlank() }
-                             .thenByDescending { d -> d.rssi }
+                            compareBy<ScannedBleDevice> { d ->
+                                BleProxyService.deviceSortRank(d.name)
+                            }.thenByDescending { d -> d.rssi }
                         )
                         items(sortedDevices, key = { it.address }) { dev ->
                             val isThisConnected = isConnected && dev.address == connectedAddress

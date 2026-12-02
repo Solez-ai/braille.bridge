@@ -269,6 +269,43 @@ def test_smart_formatter_conditional_blocks():
     assert 'numbered' in types, types
     print('test_smart_formatter_conditional_blocks: OK')
 
+
+def test_ble_device_name_aliasing_and_sorting():
+    """Original unit flashed as 'BraileBrdge2' (or 'BrailleBridge' / HID 0x1812)
+    must be detected as a BrailleBridge unit and displayed as 'BrailleBridge 1',
+    while test units 'BrailleBridge 2' and 'BrailleBridge 3' keep their exact names."""
+    assert relay_mod.is_braille_ble_device('BraileBrdge2') is True
+    assert relay_mod.is_braille_ble_device('BrailleBridge 2') is True
+    assert relay_mod.is_braille_ble_device('BrailleBridge 3') is True
+
+    # Original unit variants -> 'BrailleBridge 1'
+    assert relay_mod.normalize_ble_device_name('BraileBrdge2') == 'BrailleBridge 1'
+    assert relay_mod.normalize_ble_device_name('BraileBrdge 2') == 'BrailleBridge 1'
+    assert relay_mod.normalize_ble_device_name('BraileBridge2') == 'BrailleBridge 1'
+    assert relay_mod.normalize_ble_device_name('BrailleBridge2') == 'BrailleBridge 1'
+    assert relay_mod.normalize_ble_device_name('BrailleBridge') == 'BrailleBridge 1'
+    assert relay_mod.normalize_ble_device_name(
+        'BrailleBridge 2', ['00001812-0000-1000-8000-00805f9b34fb']
+    ) == 'BrailleBridge 1'
+
+    # Test Units 2 & 3 -> unchanged
+    assert relay_mod.normalize_ble_device_name(
+        'BrailleBridge 2', ['6e400001-b5a3-f393-e0a9-e50e24dcca9e']
+    ) == 'BrailleBridge 2'
+    assert relay_mod.normalize_ble_device_name('BrailleBridge 2') == 'BrailleBridge 2'
+    assert relay_mod.normalize_ble_device_name('BrailleBridge 3') == 'BrailleBridge 3'
+
+    # Sorting order: 1 -> 2 -> 3
+    unsorted = [
+        {'display_name': 'BrailleBridge 3', 'is_braille': True, 'address': 'CC'},
+        {'display_name': 'BrailleBridge 1', 'is_braille': True, 'address': 'AA'},
+        {'display_name': 'BrailleBridge 2', 'is_braille': True, 'address': 'BB'},
+    ]
+    ordered = [d['display_name'] for d in sorted(unsorted, key=relay_mod._ble_device_sort_key)]
+    assert ordered == ['BrailleBridge 1', 'BrailleBridge 2', 'BrailleBridge 3'], ordered
+    print('test_ble_device_name_aliasing_and_sorting: OK')
+
+
 if __name__ == '__main__':
     test_relay_flow()
     test_split_utf8_bangla()
@@ -278,4 +315,5 @@ if __name__ == '__main__':
     test_boot_partial_chunk_suppressed()
     test_close_port_idempotent()
     test_smart_formatter_conditional_blocks()
+    test_ble_device_name_aliasing_and_sorting()
     print('ALL RELAY TESTS PASSED')
