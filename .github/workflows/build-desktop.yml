@@ -51,6 +51,8 @@ jobs:
           pyinstaller --noconfirm --onefile --windowed `
             --name BrailleBridge `
             --icon app_icon.ico `
+            --add-data "assets;assets" `
+            --add-data "app_icon.ico;." `
             --hidden-import bleak `
             --hidden-import winrt.windows.devices.radios `
             --hidden-import serial `
@@ -65,16 +67,20 @@ jobs:
           $outDir = "package_out"
           New-Item -ItemType Directory -Path $outDir -Force | Out-Null
 
-          # 1. Copy standalone Windows executable
+          # 1. Copy standalone Windows executable & official package icon
           Copy-Item "dist/BrailleBridge.exe" "$outDir/BrailleBridge.exe" -Force
+          Copy-Item "assets/app_icon.png" "$outDir/icon.png" -Force
 
-          # 2. Create clean Python Source Code ZIP archive
+          # 2. Create clean Python Source Code ZIP archive (including official logo assets)
           $srcStage = "$outDir/BrailleBridge-Desktop-Source"
           New-Item -ItemType Directory -Path $srcStage -Force | Out-Null
           Get-ChildItem -Path . -File | Where-Object {
             $_.Extension -in @('.py', '.txt', '.md', '.ico') -or $_.Name -eq 'BrailleBridge_v12.spec'
           } | ForEach-Object {
             Copy-Item $_.FullName -Destination $srcStage -Force
+          }
+          if (Test-Path "assets") {
+            Copy-Item "assets" -Destination "$srcStage/assets" -Recurse -Force
           }
           if (Test-Path "data") {
             Copy-Item "data" -Destination "$srcStage/data" -Recurse -Force
@@ -151,7 +157,7 @@ jobs:
             "BrailleBridge-Desktop-Source.zip:application/zip" `
             "SHA256SUMS.txt:text/plain"
 
-          # --- B. Publish Windows NuGet Package to GitHub Packages (Public by Default) ---
+          # --- B. Publish Windows NuGet Package to GitHub Packages (with Official Icon) ---
           $nuspec = @"
           <?xml version="1.0" encoding="utf-8"?>
           <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
@@ -162,6 +168,8 @@ jobs:
               <authors>Samin Yeasar</authors>
               <owners>${{ github.repository_owner }}</owners>
               <license type="expression">GPL-3.0-only</license>
+              <icon>images\icon.png</icon>
+              <iconUrl>https://raw.githubusercontent.com/${{ github.repository }}/main/braille-desktop/assets/app_icon.png</iconUrl>
               <projectUrl>${repoUrl}</projectUrl>
               <repository type="git" url="${repoUrl}.git" branch="main" commit="${{ github.sha }}" />
               <requireLicenseAcceptance>false</requireLicenseAcceptance>
@@ -169,6 +177,7 @@ jobs:
               <tags>braille esp32 pyqt6 windows-exe python-source assistive-technology bangla english ble</tags>
             </metadata>
             <files>
+              <file src="icon.png" target="images\icon.png" />
               <file src="BrailleBridge.exe" target="tools\BrailleBridge.exe" />
               <file src="BrailleBridge-Desktop-Source.zip" target="content\BrailleBridge-Desktop-Source.zip" />
               <file src="BrailleBridge-Desktop-Release-Bundle.zip" target="content\BrailleBridge-Desktop-Release-Bundle.zip" />

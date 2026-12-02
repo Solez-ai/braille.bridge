@@ -7,7 +7,7 @@ from datetime import datetime
 
 from PyQt6.QtCore import Qt, QTimer, pyqtSignal, QObject, QSize, QRectF, QVariantAnimation, QEasingCurve
 from PyQt6.QtGui import (
-    QColor, QFont, QFontDatabase, QIcon, QKeyEvent, QPainter, QPen, QBrush, QCursor, QTextCursor
+    QColor, QFont, QFontDatabase, QIcon, QKeyEvent, QPainter, QPen, QBrush, QCursor, QPixmap, QTextCursor
 )
 from PyQt6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QGridLayout,
@@ -29,6 +29,21 @@ STUDENT_COLORS = [
     '#5a8ae0', '#d45a5a', '#5ab85a', '#c49a4a',
     '#8a6ad4', '#4ac8b8', '#e08a5a', '#5ab8b8'
 ]
+
+def resource_path(rel_path: str) -> str:
+    base = getattr(sys, '_MEIPASS', os.path.dirname(os.path.abspath(__file__)))
+    candidate = os.path.join(base, rel_path)
+    if os.path.exists(candidate):
+        return candidate
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), rel_path)
+
+def load_app_icon() -> QIcon:
+    icon = QIcon()
+    for rel in ('app_icon.ico', os.path.join('assets', 'app_icon.png')):
+        p = resource_path(rel)
+        if os.path.exists(p):
+            icon.addFile(p)
+    return icon
 
 _UI_FONT_NAME: str | None = None
 
@@ -243,6 +258,7 @@ class BrailleBridgeWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("BrailleBridge — Educational Platform (Native Python)")
+        self.setWindowIcon(load_app_icon())
         self.resize(1420, 900)
         self.setMinimumSize(1040, 680)
 
@@ -559,8 +575,8 @@ class BrailleBridgeWindow(QMainWindow):
         header_layout.setSpacing(10)
 
         self.logo_badge = QLabel()
-        self.logo_badge.setFixedSize(36, 36)
-        self.logo_badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.logo_badge.setFixedHeight(38)
+        self.logo_badge.setAlignment(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft)
         header_layout.addWidget(self.logo_badge)
 
         self.brand_label = QLabel("Braille<span style='color:#d29a4a;'>Bridge</span>")
@@ -1386,14 +1402,28 @@ class BrailleBridgeWindow(QMainWindow):
         gold = pal['gold']
         btn_fg = '#ffffff'
 
-        self.logo_badge.setPixmap(svg_pixmap('braille', '#ffffff', 22))
-        self.logo_badge.setStyleSheet(
-            f"background-color: {pal['navy']}; border: 2px solid {gold}; border-radius: 6px;"
-        )
-        self.brand_label.setText(
-            f"<span style='color:{fg};'>Braille</span>"
-            f"<span style='color:{gold};'>Bridge</span>"
-        )
+        logo_path = resource_path(os.path.join('assets', 'logo-braille.png'))
+        raw_pm = QPixmap(logo_path) if os.path.exists(logo_path) else QPixmap()
+        if not raw_pm.isNull():
+            dpr = max(2.0, float(self.devicePixelRatioF()))
+            target_h = int(38 * dpr)
+            scaled = raw_pm.scaledToHeight(target_h, Qt.TransformationMode.SmoothTransformation)
+            scaled.setDevicePixelRatio(dpr)
+            self.logo_badge.setPixmap(scaled)
+            self.logo_badge.setFixedSize(int(scaled.width() / dpr), 38)
+            self.logo_badge.setStyleSheet("background: transparent; border: none;")
+            self.brand_label.setVisible(False)
+        else:
+            self.logo_badge.setPixmap(svg_pixmap('braille', '#ffffff', 22))
+            self.logo_badge.setFixedSize(36, 36)
+            self.logo_badge.setStyleSheet(
+                f"background-color: {pal['navy']}; border: 2px solid {gold}; border-radius: 6px;"
+            )
+            self.brand_label.setText(
+                f"<span style='color:{fg};'>Braille</span>"
+                f"<span style='color:{gold};'>Bridge</span>"
+            )
+            self.brand_label.setVisible(True)
 
         for hdr in self._section_headers:
             hdr.set_color(gold)
@@ -3330,7 +3360,14 @@ class BrailleBridgeWindow(QMainWindow):
         super().closeEvent(event)
 
 def main():
+    if sys.platform == 'win32':
+        try:
+            import ctypes
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('solez.braillebridge.desktop.v1')
+        except Exception:
+            pass
     app = QApplication(sys.argv)
+    app.setWindowIcon(load_app_icon())
     win = BrailleBridgeWindow()
     win.show()
     sys.exit(app.exec())
