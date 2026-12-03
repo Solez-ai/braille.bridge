@@ -7,6 +7,7 @@ from datetime import datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import relay as relay_mod  # noqa: E402
+import protocol  # noqa: E402
 
 class FakeSerial:
     def __init__(self, port=None, baud=115200, timeout=0.1):
@@ -18,6 +19,7 @@ class FakeSerial:
         self.rts = False
         self.is_open = True
         self.incoming = []
+        self.written = []
 
     def open(self):
         self.is_open = True
@@ -35,7 +37,7 @@ class FakeSerial:
         return b''
 
     def write(self, data):
-        pass
+        self.written.append(data)
 
     def close(self):
         self.is_open = False
@@ -307,6 +309,50 @@ def test_ble_device_name_aliasing_and_sorting():
     print('test_ble_device_name_aliasing_and_sorting: OK')
 
 
+def test_language_command_written_to_serial():
+    """The app's language toggle must reach the device as a LANG control line."""
+    patch()
+    events = []
+    mgr = relay_mod.RelayManager(lambda kind, port, payload: events.append((kind, port, payload)))
+    mgr._monitor_stop.set()
+    assert mgr.open_port('COM93', 115200) is True
+    ser = mgr._conns['COM93']['serial']
+    ser.written.clear()
+
+    assert mgr.send_command(protocol.language_command(True)) == 1
+    assert b'LANG:bn\n' in ser.written, ser.written
+
+    ser.written.clear()
+    assert mgr.send_command(protocol.language_command(False)) == 1
+    assert b'LANG:en\n' in ser.written, ser.written
+
+    mgr.close_port('COM93')
+    assert protocol.language_command(True) == 'LANG:bn'
+    assert protocol.language_command(False) == 'LANG:en'
+    print('test_language_command_written_to_serial: OK')
+
+
+def test_fast_burst_not_dropped():
+    """Long un-terminated bursts (fast typing) must reach the UI intact;
+    a stray length cap used to discard anything longer than 8 characters."""
+    patch()
+    events = []
+    mgr = relay_mod.RelayManager(lambda kind, port, payload: events.append((kind, port, payload)))
+    mgr._monitor_stop.set()
+    assert mgr.open_port('COM92', 115200) is True
+    ser = mgr._conns['COM92']['serial']
+
+    burst = 'abcdefghijklmnopqrst'
+    ser.incoming.append(burst.encode('utf-8'))
+    time.sleep(0.4)
+    mgr.close_port('COM92')
+    time.sleep(0.1)
+
+    forwarded = ''.join(str(ev[2]) for ev in events if ev[0] == 'data')
+    assert burst in forwarded, 'burst dropped: ' + repr(forwarded)
+    print('test_fast_burst_not_dropped: OK')
+
+
 if __name__ == '__main__':
     test_relay_flow()
     test_split_utf8_bangla()
@@ -317,4 +363,6 @@ if __name__ == '__main__':
     test_close_port_idempotent()
     test_smart_formatter_conditional_blocks()
     test_ble_device_name_aliasing_and_sorting()
+    test_language_command_written_to_serial()
+    test_fast_burst_not_dropped()
     print('ALL RELAY TESTS PASSED')

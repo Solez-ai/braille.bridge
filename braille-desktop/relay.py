@@ -1094,7 +1094,7 @@ class RelayManager:
                     continue
                 if conn.get('boot_suppress') or time.monotonic() < conn.get('boot_suppress_until', 0.0):
                     continue
-                if rest.startswith(BOOT_PREFIXES) or len(rest) > 8:
+                if rest.startswith(BOOT_PREFIXES):
                     continue
                 rest = ''.join(ch for ch in rest if ch in ('\n', '\r') or ord(ch) >= 32)
                 if not rest:

@@ -227,6 +227,7 @@ unsigned long pressStartTime = 0;
 unsigned long lastChordChange = 0;
 bool chordCommitted = false;
 const unsigned long CHORD_HOLD_MAX_MS = 5000;
+const unsigned long LANG_HOLD_MS = 500;   // hold dots 4+5+6 this long to switch language
 
 bool shiftWasDown = false;
 bool shiftTapUsed = false;
@@ -347,8 +348,12 @@ void loop() {
     }
   }
 
-  // Language toggle: Dots 4+5+6 held together (live state, no other dot) for 500 ms.
+  // Language toggle: dots 4+5+6 (and nothing else) held for LANG_HOLD_MS.
+  // Latched until all three are released, so holding the chord longer cannot
+  // toggle back and forth, and swallowed on release (no phantom character).
   static unsigned long langHoldStart = 0;
+  static bool langLatched = false;
+  if (!d4 && !d5 && !d6) langLatched = false;   // released: arm the next toggle
   bool langCombo = d4 && d5 && d6 && !d1 && !d2 && !d3;
   if (langCombo) { if (langHoldStart == 0) langHoldStart = millis(); }
   else langHoldStart = 0;
@@ -357,22 +362,17 @@ void loop() {
     unsigned long elapsed = millis() - pressStartTime;
     bool allReleased = !anyDot;
 
-    if (langCombo && langHoldStart != 0 && (millis() - langHoldStart) >= 500) {
+    if (langCombo && !langLatched && langHoldStart != 0 &&
+        (millis() - langHoldStart) >= LANG_HOLD_MS) {
+      langLatched = true;
       langHoldStart = 0;
       isBangla = !isBangla;
-      streamOut(isBangla ? "LANG:bn" : "LANG:en", true);
       if (shiftActive) shiftTapUsed = true;
-      chordActive = false;
-      currentChord = 0;
-
-      unsigned long waitStart = millis();
-      while (millis() - waitStart < 2000) {
-        bleKeyboard.processEvents();
-        if (!(pressed(P_D4) || pressed(P_D5) || pressed(P_D6))) break;
-        delay(2);
-      }
-      delay(20);
-      return;
+      // Keep the chord open but committed: releasing it must not type anything,
+      // and the stuck-key safety must not decode it either.
+      chordCommitted = true;
+      currentChord = 0b111000;
+      streamOut(isBangla ? "LANG:bn" : "LANG:en", true);
     }
 
     if (allReleased) {

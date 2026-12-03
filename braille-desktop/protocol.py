@@ -308,6 +308,10 @@ SYMBOL_SPEECH = {
     '=': 'equals', ',': 'comma', ';': 'semicolon', ':': 'colon', '.': 'period'
 }
 
+def language_command(is_bangla: bool) -> str:
+    """Control line that switches the physical keyboard's language."""
+    return 'LANG:bn' if is_bangla else 'LANG:en'
+
 class SpeechEngine:
 
     def __init__(self):

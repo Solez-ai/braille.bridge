@@ -22,7 +22,7 @@ from relay import (
 )
 from protocol import (
     CHAR_TO_CHORD, resolve_chord, chord_dots_list, decode_text_to_steps,
-    TRANSLATE_LANGUAGES, translate_text, SpeechEngine
+    TRANSLATE_LANGUAGES, translate_text, SpeechEngine, language_command
 )
 
 STUDENT_COLORS = [
@@ -275,6 +275,9 @@ class BrailleBridgeWindow(QMainWindow):
         self.student_recent = []
         self.student_port = None
         self.student_connected = False
+        # Timestamp of the last keystroke that arrived through the OS keyboard
+        # (Bluetooth HID unit typing directly into Windows, no app link).
+        self._hid_key_ts = 0.0
         self.student_output_expanded = False  # Full-window expansion toggle
         self.mirror_student_id = None
         self._caret_visible = True
@@ -509,10 +512,16 @@ class BrailleBridgeWindow(QMainWindow):
             self._update_student_indicators()
             return
         if stripped == 'LANG:en':
+            # A change that did not start here came from the device's 4+5+6
+            # chord, so announce it: the user cannot see the indicator.
+            if self.is_bangla:
+                self.speech.speak('English')
             self.is_bangla = False
             self._update_student_indicators()
             return
         if stripped == 'LANG:bn':
+            if not self.is_bangla:
+                self.speech.speak('Bangla')
             self.is_bangla = True
             self._update_student_indicators()
             return
@@ -735,6 +744,10 @@ class BrailleBridgeWindow(QMainWindow):
         self.btn_ind_lang = QPushButton("English")
         self.btn_ind_lang.setIconSize(QSize(13, 13))
         self.btn_ind_lang.setFixedHeight(32)
+        self.btn_ind_lang.setToolTip(
+            "Switch language (Alt+L). Sends LANG: to a connected unit. "
+            "You can also hold dots 4+5+6 on the BrailleBridge keyboard."
+        )
         self.btn_ind_lang.clicked.connect(self._toggle_language)
         row2.addWidget(self.btn_ind_lang)
 
@@ -1796,6 +1809,8 @@ class BrailleBridgeWindow(QMainWindow):
             self._set_student_expanded(True)
             self._update_student_conn_ui()
             self.show_toast(f"Connected to {port_name}!")
+            # The unit booted in its own language; make it match the app.
+            QTimer.singleShot(400, lambda: self._push_language_to_devices(silent=True))
         else:
             err = self.relay.ble.last_error or "Check that the device is powered on and nearby."
             self._update_student_conn_ui()
@@ -2021,6 +2036,65 @@ class BrailleBridgeWindow(QMainWindow):
         self.is_bangla = not self.is_bangla
         self._update_student_indicators()
         self._recalc_student_chord()
+        self._push_language_to_devices()
+
+    def _push_language_to_devices(self, silent: bool = False):
+        """Send LANG:bn / LANG:en to every connected unit.
+
+        The firmware switches language on this control line (BLE NUS RX or USB
+        Serial RX) and echoes it back. Without this call the button only
+        relabels the app: the physical keyboard keeps sending English letters.
+
+        Keystrokes from a Bluetooth HID unit arrive through the OS keyboard with
+        no port open here; that path is ASCII-only, so Bangla never reaches the
+        app through it and the toast points at the device-side chord instead.
+        """
+        cmd = language_command(self.is_bangla)
+        sent = 0
+        try:
+            sent = self.relay.send_command(cmd)
+        except Exception:
+            sent = 0
+
+        label = 'বাংলা' if self.is_bangla else 'English'
+        if sent > 0:
+            if not silent:
+                self.show_toast(f"Language: {label} — sent to {sent} device(s)")
+            return
+
+        if silent:
+            return
+
+        any_roster = any(s.get('connected') for s in self.students)
+        if self.student_connected or any_roster:
+            # A connection exists but nothing accepted the command — that is the
+            # HID-only path (BrailleBridge 1 on original firmware), where BLE has
+            # no data channel for Bangla or control lines.
+            hid_only = self.student_port == 'KEYBOARD' or self.relay.has_active_ble_hid()
+            if hid_only:
+                self.show_toast(
+                    "Screen language changed — this unit is HID-only. "
+                    "Hold dots 4+5+6 on the device to switch it."
+                )
+            else:
+                self.show_toast("Language changed on screen — the device did not acknowledge.")
+        elif self._hid_keys_streaming():
+            self.show_toast(
+                "Bangla needs a data link: connect the unit under USB or Bluetooth "
+                "(not Direct Input), or hold dots 4+5+6 on the keyboard."
+            )
+        else:
+            self.show_toast(
+                f"Language: {label} — no device link open. "
+                "Connect the unit, or hold dots 4+5+6 on the keyboard."
+            )
+
+    def _hid_keys_streaming(self) -> bool:
+        """True if characters recently arrived from the OS keyboard with no
+        port open — i.e. the unit is typing into the PC as a plain HID device."""
+        if self.student_connected:
+            return False
+        return bool(self._hid_key_ts) and (time.monotonic() - self._hid_key_ts) < 20.0
 
     def _cycle_caps_mode(self):
         order = {'OFF': 'ONCE', 'ONCE': 'LOCK', 'LOCK': 'OFF'}
@@ -2224,6 +2298,7 @@ class BrailleBridgeWindow(QMainWindow):
             self.relay.set_assignment(student['name'], port_name)
             self._rebuild_teacher_ui()
             self.show_toast(f"Connected {student['name']} ({port_name})!")
+            QTimer.singleShot(400, lambda: self._push_language_to_devices(silent=True))
         else:
             self._rebuild_teacher_ui()
             self.show_toast(f"Could not connect {student['name']} to {port_name}.")
@@ -3383,6 +3458,8 @@ class BrailleBridgeWindow(QMainWindow):
                 self._toggle_student_dot(int(txt))
                 return
             if txt and len(txt) == 1 and ord(txt) >= 32 and not (mods & Qt.KeyboardModifier.ControlModifier):
+                if not self.student_connected:
+                    self._hid_key_ts = time.monotonic()
                 self._append_student_char(txt)
                 return
 
