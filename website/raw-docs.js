@@ -280,10 +280,20 @@
   let totalPages = 13;
   let zoomMode = 'fit';
   let manualScale = 1.0;
+  let currentRenderedScale = 1.0;
   let activeMilestones = [];
   let searchMatches = [];
   let searchMatchIdx = 0;
   let renderSeq = 0;
+  let activeRenderTasks = [];
+  let zoomDebounceTimer = null;
+
+  function cancelActiveRenders() {
+    for (const task of activeRenderTasks) {
+      try { task.cancel(); } catch (_) {}
+    }
+    activeRenderTasks = [];
+  }
 
   function isMobile() {
     return window.innerWidth <= 960;
@@ -415,32 +425,48 @@
     }
   }
 
-  async function renderAllPages() {
+  async function renderAllPages({ skipThumbs = false, preserveScroll = false } = {}) {
     if (!pdfDoc) return;
+    cancelActiveRenders();
     const seq = ++renderSeq;
-    pdfLoader.hidden = false;
-    pdfPagesEl.innerHTML = '';
+
+    const prevScrollRatio = preserveScroll && pdfStage.scrollHeight > 0
+      ? pdfStage.scrollTop / pdfStage.scrollHeight
+      : 0;
+
+    if (!preserveScroll) {
+      pdfLoader.hidden = false;
+      pdfPagesEl.innerHTML = '';
+    }
 
     const firstPage = await pdfDoc.getPage(1);
+    if (seq !== renderSeq) return;
     const baseViewport = firstPage.getViewport({ scale: 1 });
     const scale = computeScale(baseViewport.width);
+    currentRenderedScale = scale;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     zoomResetBtn.textContent = zoomMode === 'fit' ? 'Fit' : `${Math.round(scale * 100)}%`;
 
-    // Start thumbnail rendering in parallel
-    const thumbPromise = renderThumbnails(seq);
+    const thumbPromise = skipThumbs ? Promise.resolve() : renderThumbnails(seq);
 
     for (let p = 1; p <= totalPages; p++) {
       if (seq !== renderSeq) return;
       const page = await pdfDoc.getPage(p);
+      if (seq !== renderSeq) return;
       const viewport = page.getViewport({ scale });
 
-      const wrap = document.createElement('div');
-      wrap.className = 'pdf-page-wrap';
-      wrap.dataset.page = String(p);
+      let wrap = pdfPagesEl.querySelector(`.pdf-page-wrap[data-page="${p}"]`);
+      if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.className = 'pdf-page-wrap';
+        wrap.dataset.page = String(p);
+        pdfPagesEl.appendChild(wrap);
+      }
       wrap.style.width = `${Math.floor(viewport.width)}px`;
       wrap.style.height = `${Math.floor(viewport.height)}px`;
+      wrap.dataset.baseW = String(viewport.width / scale);
+      wrap.dataset.baseH = String(viewport.height / scale);
 
       const canvas = document.createElement('canvas');
       canvas.width = Math.floor(viewport.width * dpr);
@@ -448,16 +474,28 @@
       canvas.style.width = `${Math.floor(viewport.width)}px`;
       canvas.style.height = `${Math.floor(viewport.height)}px`;
 
-      wrap.appendChild(canvas);
-      pdfPagesEl.appendChild(wrap);
-
       const ctx = canvas.getContext('2d', { alpha: false });
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      await page.render({ canvasContext: ctx, viewport }).promise;
+      const task = page.render({ canvasContext: ctx, viewport });
+      activeRenderTasks.push(task);
+
+      try {
+        await task.promise;
+      } catch (err) {
+        if (err?.name === 'RenderingCancelledException' || seq !== renderSeq) return;
+        throw err;
+      }
+
+      if (seq !== renderSeq) return;
+      wrap.replaceChildren(canvas);
 
       if (p === 1 && seq === renderSeq) {
         pdfLoader.hidden = true;
       }
+    }
+
+    if (preserveScroll && prevScrollRatio > 0) {
+      pdfStage.scrollTop = Math.round(prevScrollRatio * pdfStage.scrollHeight);
     }
 
     await thumbPromise;
@@ -465,6 +503,39 @@
       pdfLoader.hidden = true;
       pdfFullyLoaded = true;
     }
+  }
+
+  function applyInstantZoom(targetScale) {
+    if (!pdfDoc) return;
+    const wraps = pdfPagesEl.querySelectorAll('.pdf-page-wrap');
+    const prevScrollRatio = pdfStage.scrollHeight > 0
+      ? pdfStage.scrollTop / pdfStage.scrollHeight
+      : 0;
+
+    wraps.forEach((wrap) => {
+      const baseW = parseFloat(wrap.dataset.baseW);
+      const baseH = parseFloat(wrap.dataset.baseH);
+      if (!baseW || !baseH) return;
+      const w = `${Math.floor(baseW * targetScale)}px`;
+      const h = `${Math.floor(baseH * targetScale)}px`;
+      wrap.style.width = w;
+      wrap.style.height = h;
+      const c = wrap.querySelector('canvas');
+      if (c) {
+        c.style.width = w;
+        c.style.height = h;
+      }
+    });
+
+    if (prevScrollRatio > 0) {
+      pdfStage.scrollTop = Math.round(prevScrollRatio * pdfStage.scrollHeight);
+    }
+
+    zoomResetBtn.textContent = zoomMode === 'fit' ? 'Fit' : `${Math.round(targetScale * 100)}%`;
+    clearTimeout(zoomDebounceTimer);
+    zoomDebounceTimer = setTimeout(() => {
+      renderAllPages({ skipThumbs: true, preserveScroll: true });
+    }, 160);
   }
 
   function goToPage(pageNum) {
@@ -615,22 +686,25 @@
   });
 
   zoomInBtn.addEventListener('click', () => {
-    const currentScale = zoomMode === 'fit' ? 1.0 : manualScale;
+    const base = zoomMode === 'fit' ? currentRenderedScale : manualScale;
     zoomMode = 'manual';
-    manualScale = Math.min(2.4, +(currentScale + 0.15).toFixed(2));
-    renderAllPages();
+    manualScale = Math.min(2.6, +(base + 0.18).toFixed(2));
+    applyInstantZoom(manualScale);
   });
 
   zoomOutBtn.addEventListener('click', () => {
-    const currentScale = zoomMode === 'fit' ? 1.0 : manualScale;
+    const base = zoomMode === 'fit' ? currentRenderedScale : manualScale;
     zoomMode = 'manual';
-    manualScale = Math.max(0.6, +(currentScale - 0.15).toFixed(2));
-    renderAllPages();
+    manualScale = Math.max(0.5, +(base - 0.18).toFixed(2));
+    applyInstantZoom(manualScale);
   });
 
-  zoomResetBtn.addEventListener('click', () => {
+  zoomResetBtn.addEventListener('click', async () => {
     zoomMode = 'fit';
-    renderAllPages();
+    if (!pdfDoc) return;
+    const firstPage = await pdfDoc.getPage(1);
+    const fitScale = computeScale(firstPage.getViewport({ scale: 1 }).width);
+    applyInstantZoom(fitScale);
   });
 
   printPdfBtn.addEventListener('click', () => window.print());
@@ -639,7 +713,7 @@
     const collapsed = macApp.classList.toggle('thumbs-collapsed');
     thumbToggleBtn.setAttribute('aria-expanded', String(!collapsed));
     setTimeout(() => {
-      if (zoomMode === 'fit') renderAllPages();
+      if (zoomMode === 'fit') renderAllPages({ skipThumbs: true, preserveScroll: true });
     }, 240);
   });
 
@@ -647,7 +721,7 @@
     const collapsed = macApp.classList.toggle('right-collapsed');
     rightBarToggleBtn.setAttribute('aria-expanded', String(!collapsed));
     setTimeout(() => {
-      if (zoomMode === 'fit') renderAllPages();
+      if (zoomMode === 'fit') renderAllPages({ skipThumbs: true, preserveScroll: true });
     }, 240);
   });
 
@@ -691,7 +765,7 @@
     if (!isMobile()) closeDrawers();
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      if (zoomMode === 'fit') renderAllPages();
+      if (zoomMode === 'fit') renderAllPages({ skipThumbs: true, preserveScroll: true });
     }, 220);
   });
 
