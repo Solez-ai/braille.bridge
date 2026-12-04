@@ -3,6 +3,162 @@
    ========================================================================== */
 
 (() => {
+  /* ==========================================================================
+     WORDMARK & GOO BORDER LOADER (HOLDS UNTIL INITIAL PDF IS FULLY LOADED)
+     ========================================================================== */
+  let pdfFullyLoaded = false;
+
+  function initSiteLoader() {
+    const loader = document.getElementById('siteLoader');
+    const borderEl = document.getElementById('loaderScreenBorder');
+    const gooCanvas = document.getElementById('loaderGooCanvas');
+    const dotEl = document.getElementById('loaderDot');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!loader || !gooCanvas || !dotEl) return;
+    if (reducedMotion) {
+      const checkReady = setInterval(() => {
+        if (pdfFullyLoaded) {
+          clearInterval(checkReady);
+          loader.hidden = true;
+        }
+      }, 100);
+      return;
+    }
+
+    const ctx = gooCanvas.getContext('2d');
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+    const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    const BORDER_START = 950;
+    const BORDER_HOLD_END = 1550;
+    const SQUISH_END = 2650;
+    const MIN_HOLD_AT = 2950;
+
+    let startTs = 0;
+    let landed = false;
+    let dismissStartTs = 0;
+    let fadedText = false;
+    let done = false;
+
+    function syncCanvasSize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (gooCanvas.width !== Math.round(w * dpr) || gooCanvas.height !== Math.round(h * dpr)) {
+        gooCanvas.width = Math.round(w * dpr);
+        gooCanvas.height = Math.round(h * dpr);
+      }
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { w, h };
+    }
+
+    function tickGoo(now) {
+      if (!startTs) startTs = now;
+      const elapsed = now - startTs;
+      const { w, h } = syncCanvasSize();
+
+      if (elapsed >= BORDER_START && elapsed < BORDER_HOLD_END) {
+        const growP = Math.min(1, (elapsed - BORDER_START) / 380);
+        const thick = 16 * easeOutCubic(growP);
+        if (borderEl) {
+          borderEl.style.opacity = '1';
+          borderEl.style.borderWidth = `${thick.toFixed(1)}px`;
+        }
+      } else if (elapsed >= BORDER_HOLD_END && elapsed < SQUISH_END) {
+        const p = easeInOutCubic((elapsed - BORDER_HOLD_END) / (SQUISH_END - BORDER_HOLD_END));
+        if (borderEl) borderEl.style.opacity = String(Math.max(0, 1 - p * 3.8));
+        if (ctx) {
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = '#FF7315';
+          const dr = dotEl.getBoundingClientRect();
+          const tx = dr.left + dr.width / 2;
+          const ty = dr.top + dr.height / 2;
+          const tr = Math.max(6, dr.width * 0.42);
+          const frameShrink = Math.pow(p, 0.85);
+          const left = tx * frameShrink;
+          const top = ty * frameShrink;
+          const right = w - (w - tx) * frameShrink;
+          const bottom = h - (h - ty) * frameShrink;
+          const strokeW = Math.max(4, 18 * (1 - p * 0.82));
+
+          if (p < 0.85) {
+            ctx.globalAlpha = Math.max(0, 1 - Math.max(0, p - 0.6) / 0.25);
+            ctx.beginPath();
+            ctx.rect(left, top, Math.max(0, right - left), Math.max(0, bottom - top));
+            ctx.lineWidth = strokeW;
+            ctx.strokeStyle = '#FF7315';
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+
+          const sources = [
+            [0, 0], [w * 0.5, 0], [w, 0],
+            [w, h * 0.5], [w, h], [w * 0.5, h],
+            [0, h], [0, h * 0.5]
+          ];
+          sources.forEach(([sx, sy], idx) => {
+            const delay = (idx % 2) * 0.08;
+            const sp = Math.max(0, Math.min(1, (p - delay) / (1 - delay)));
+            const wobble = Math.sin(sp * Math.PI) * 24 * (idx % 2 === 0 ? 1 : -1);
+            const cx = sx + (tx - sx) * sp + wobble * (1 - sp);
+            const cy = sy + (ty - sy) * sp - wobble * (1 - sp);
+            const blobR = Math.max(3, tr * (0.95 - sp * 0.45) + 8 * Math.sin(sp * Math.PI));
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, blobR, 0, Math.PI * 2);
+            ctx.fill();
+
+            const spTail = Math.max(0, sp - 0.14);
+            const lx = sx + (tx - sx) * spTail + wobble * 0.6 * (1 - spTail);
+            const ly = sy + (ty - sy) * spTail - wobble * 0.6 * (1 - spTail);
+            ctx.beginPath();
+            ctx.arc(lx, ly, blobR * 0.62, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          const poolP = Math.max(0, (p - 0.32) / 0.68);
+          const poolR = tr * Math.min(1.05, poolP * 1.15);
+          if (poolR > 0.5) {
+            ctx.beginPath();
+            ctx.arc(tx, ty, poolR, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      } else if (elapsed >= SQUISH_END && !landed) {
+        landed = true;
+        if (borderEl) borderEl.style.opacity = '0';
+        if (ctx) ctx.clearRect(0, 0, w, h);
+        dotEl.classList.add('is-landed');
+      }
+
+      // Hold the loader until BOTH minimum animation has played AND the PDF is fully loaded
+      if (elapsed >= MIN_HOLD_AT && pdfFullyLoaded && !dismissStartTs) {
+        dismissStartTs = now;
+      }
+
+      if (dismissStartTs) {
+        const sinceDismiss = now - dismissStartTs;
+        if (!fadedText) {
+          fadedText = true;
+          loader.classList.add('is-fading');
+        }
+        if (sinceDismiss >= 420 && !done) {
+          done = true;
+          loader.classList.add('is-done');
+        }
+        if (sinceDismiss >= 1050) {
+          loader.hidden = true;
+          return;
+        }
+      }
+
+      requestAnimationFrame(tickGoo);
+    }
+    requestAnimationFrame(tickGoo);
+  }
+  initSiteLoader();
+
   const RAW_DOCS = [
     {
       id: 'research-paper',
@@ -273,7 +429,7 @@
     zoomResetBtn.textContent = zoomMode === 'fit' ? 'Fit' : `${Math.round(scale * 100)}%`;
 
     // Start thumbnail rendering in parallel
-    renderThumbnails(seq);
+    const thumbPromise = renderThumbnails(seq);
 
     for (let p = 1; p <= totalPages; p++) {
       if (seq !== renderSeq) return;
@@ -304,8 +460,10 @@
       }
     }
 
+    await thumbPromise;
     if (seq === renderSeq) {
       pdfLoader.hidden = true;
+      pdfFullyLoaded = true;
     }
   }
 
@@ -345,6 +503,7 @@
 
     if (!window.pdfjsLib) {
       pdfLoader.innerHTML = `<span>PDF.js failed to load. <a href="${doc.file}" style="color:#FF7315">Open raw PDF</a></span>`;
+      pdfFullyLoaded = true;
       return;
     }
 
@@ -380,6 +539,7 @@
     } catch (err) {
       console.error('PDF load error:', err);
       pdfLoader.innerHTML = `<span>Could not render PDF (${err?.message || 'error'}). <a href="${doc.file}" target="_blank" rel="noopener" style="color:#FF7315">Open directly</a></span>`;
+      pdfFullyLoaded = true;
     }
   }
 
