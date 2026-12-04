@@ -1081,6 +1081,46 @@
   }
 
   /* ============================================================
+     READ FURTHER DOCS DROPDOWN
+     ============================================================ */
+  const docsDropdowns = $$('.docs-dropdown');
+  if (docsDropdowns.length) {
+    const closeAllDocsMenus = (except) => {
+      docsDropdowns.forEach((dd) => {
+        if (dd === except) return;
+        dd.classList.remove('is-open');
+        const btn = $('.docs-dropdown-trigger', dd);
+        const menu = $('.docs-dropdown-menu', dd);
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        if (menu) menu.hidden = true;
+      });
+    };
+
+    docsDropdowns.forEach((dd) => {
+      const btn = $('.docs-dropdown-trigger', dd);
+      const menu = $('.docs-dropdown-menu', dd);
+      if (!btn || !menu) return;
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = !dd.classList.contains('is-open');
+        closeAllDocsMenus(willOpen ? dd : null);
+        dd.classList.toggle('is-open', willOpen);
+        btn.setAttribute('aria-expanded', String(willOpen));
+        menu.hidden = !willOpen;
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.docs-dropdown')) closeAllDocsMenus(null);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllDocsMenus(null);
+    });
+  }
+
+  /* ============================================================
      FOOTER YEAR
      ============================================================ */
   const yearEl = $('#year');

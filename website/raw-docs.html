@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>BrailleBridge — Raw Documentation (PDF Viewer)</title>
+  <meta name="description" content="Official BrailleBridge raw engineering documentation, research papers, and BrailleBridge 2 3D inspection dossier in a macOS Preview PDF viewer." />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/logo/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="raw-docs.css" />
+  <script src="assets/vendor/pdf.min.js" defer></script>
+  <script src="raw-docs.js" defer></script>
+</head>
+<body>
+  <!-- SVG Liquid Glass Refraction Filter -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="liquid-glass-refract" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.015 0.02" numOctaves="2" seed="5" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="2" result="softNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="mac-app" id="macApp">
+    <!-- macOS Preview Light-Mode Titlebar -->
+    <header class="mac-titlebar">
+      <div class="titlebar-left">
+        <div class="traffic-lights" aria-label="Window controls">
+          <a class="tl tl-close" href="index.html" title="Return to BrailleBridge website" aria-label="Close viewer and return to website"></a>
+          <span class="tl tl-min" aria-hidden="true"></span>
+          <button type="button" class="tl tl-zoom" id="fullscreenBtn" title="Toggle fullscreen" aria-label="Toggle fullscreen"></button>
+        </div>
+
+        <button type="button" class="glass-btn glass-icon-btn" id="thumbToggleBtn" title="Toggle page thumbnails" aria-label="Toggle page thumbnails" aria-expanded="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2.5" />
+            <line x1="9" y1="4" x2="9" y2="20" />
+          </svg>
+        </button>
+
+        <div class="doc-title-group">
+          <h1 class="doc-title" id="activeDocTitle">BrailleBridge Research Paper.pdf</h1>
+          <span class="doc-meta" id="activeDocMeta">Page 1 of 13</span>
+        </div>
+      </div>
+
+      <!-- Center Liquid Glass Pill Groups (macOS Preview Style) -->
+      <div class="titlebar-tools">
+        <div class="glass-pill-group" role="group" aria-label="Zoom controls">
+          <button type="button" class="pill-btn" id="zoomOutBtn" title="Zoom out" aria-label="Zoom out">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4-4M8.5 11h5" /></svg>
+          </button>
+          <button type="button" class="pill-text-btn" id="zoomResetBtn" title="Fit width">Fit</button>
+          <button type="button" class="pill-btn" id="zoomInBtn" title="Zoom in" aria-label="Zoom in">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4-4M11 8.5v5M8.5 11h5" /></svg>
+          </button>
+        </div>
+
+        <div class="glass-pill-group" role="group" aria-label="Page navigation">
+          <button type="button" class="pill-btn" id="prevPageBtn" title="Previous page" aria-label="Previous page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+          </button>
+          <label class="page-jump">
+            <input type="number" id="pageJumpInput" min="1" value="1" aria-label="Current page number" />
+            <span id="pageTotalLabel">/ 13</span>
+          </label>
+          <button type="button" class="pill-btn" id="nextPageBtn" title="Next page" aria-label="Next page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+          </button>
+        </div>
+
+        <div class="glass-pill-group hide-sm" role="group" aria-label="Export and print">
+          <button type="button" class="pill-btn" id="printPdfBtn" title="Print PDF" aria-label="Print PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V4h12v5M6 18H4a1 1 0 01-1-1v-6a2 2 0 012-2h14a2 2 0 012 2v6a1 1 0 01-1 1h-2M6 14h12v6H6v-6z" /></svg>
+          </button>
+          <a class="pill-btn" id="downloadPdfBtn" href="assets/docs/research-paper.pdf" download title="Download PDF" aria-label="Download PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M4 18v1a1 1 0 001 1h14a1 1 0 001-1v-1" /></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="titlebar-right">
+        <div class="glass-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+          <input type="search" id="pdfSearchInput" placeholder="Search" aria-label="Search in PDF" autocomplete="off" />
+          <span class="search-count" id="searchCount" hidden>0/0</span>
+          <button type="button" class="search-step-btn" id="searchNextBtn" title="Next match" aria-label="Next match" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+        </div>
+
+        <button type="button" class="glass-btn glass-icon-btn" id="rightBarToggleBtn" title="Toggle dossier & milestones" aria-label="Toggle dossier and milestones" aria-expanded="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2.5" />
+            <line x1="15" y1="4" x2="15" y2="20" />
+          </svg>
+        </button>
+
+        <!-- Corner Brand Logo + Wordmark -->
+        <a class="corner-brand" href="index.html" title="BrailleBridge Home">
+          <img class="corner-logo-mark" src="assets/logo/logo-mark-orange.png" alt="BrailleBridge mark" width="20" height="20" />
+          <img class="corner-logo-wordmark" src="assets/logo/logo-wordmark.png" alt="BrailleBridge" height="15" />
+        </a>
+      </div>
+    </header>
+
+    <!-- 3-Column macOS Workspace: Left Page Thumbnails | Center PDF | Right Dossier & Milestones -->
+    <div class="mac-workspace">
+      <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+      <!-- LEFT SIDEBAR: Page Preview Thumbnail Chooser (like Image 2) -->
+      <aside class="thumb-sidebar" id="thumbSidebar" aria-label="Page Thumbnails">
+        <div class="thumb-list" id="thumbList"></div>
+      </aside>
+
+      <!-- CENTER: Clean Light-Mode PDF Stage -->
+      <main class="pdf-stage" id="pdfStage" tabindex="0" aria-label="PDF Document Canvas">
+        <div class="pdf-loader" id="pdfLoader">
+          <div class="loader-spinner"></div>
+          <span>Loading PDF&hellip;</span>
+        </div>
+        <div class="pdf-pages" id="pdfPages"></div>
+
+        <!-- Mobile-only bottom Liquid Glass bar -->
+        <div class="mobile-dock" role="toolbar" aria-label="Mobile PDF Controls">
+          <button type="button" class="pill-btn" id="mThumbBtn" aria-label="Page thumbnails">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></svg>
+          </button>
+          <button type="button" class="pill-btn" id="mPrevBtn" aria-label="Previous page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+          </button>
+          <span class="mobile-page-pill" id="mPageLabel">1 / 13</span>
+          <button type="button" class="pill-btn" id="mNextBtn" aria-label="Next page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+          </button>
+          <button type="button" class="pill-btn" id="mRightBtn" aria-label="Files & milestones">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" /></svg>
+          </button>
+        </div>
+      </main>
+
+      <!-- RIGHT SIDEBAR: Raw Dossier Switcher & Content Milestones (like Image 1, in Cream/White/Orange) -->
+      <aside class="right-sidebar" id="rightSidebar" aria-label="Raw Dossier & Content Milestones">
+        <div class="sidebar-mobile-head">
+          <span class="sidebar-mobile-title">Dossier &amp; Milestones</span>
+          <button type="button" class="pill-btn" id="closeRightMobile" aria-label="Close panel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">
+            <span>RAW DOSSIER (6 FILES &middot; 76 PP.)</span>
+          </div>
+          <div class="doc-list" id="docList" role="tablist" aria-label="Raw PDF Documents"></div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-section sidebar-section--grow">
+          <div class="sidebar-label">
+            <span>CONTENT MILESTONES</span>
+            <span class="milestone-progress-text" id="milestoneProgressText">8%</span>
+          </div>
+          <div class="milestone-rail">
+            <div class="milestone-rail-fill" id="milestoneRailFill"></div>
+          </div>
+          <nav class="milestone-list" id="milestoneList" aria-label="PDF Content Milestones"></nav>
+        </div>
+
+        <div class="sidebar-foot">
+          <a class="sidebar-foot-link" href="https://braille.mintlify.site" target="_blank" rel="noopener">
+            <span>Switch to Clean Mintlify Docs</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

@@ -2876,3 +2876,111 @@ abbr[title],
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================
+   READ FURTHER DOCS DROPDOWN (NAVBAR & CTA)
+   ============================================================ */
+.docs-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+
+.docs-dropdown .docs-arrow {
+  transition: transform 220ms var(--spring);
+}
+
+.docs-dropdown.is-open .docs-arrow {
+  transform: rotate(90deg);
+}
+
+.docs-dropdown.is-open .btn-primary.docs-dropdown-trigger {
+  background: var(--orange);
+  color: var(--white);
+}
+
+.docs-dropdown.is-open .btn-light-outline.docs-dropdown-trigger {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--white);
+}
+
+.docs-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 296px;
+  padding: 6px;
+  background: var(--white);
+  border: 1px solid rgba(0, 18, 66, 0.14);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 44px rgba(0, 11, 41, 0.16), 0 4px 12px rgba(0, 11, 41, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 200;
+  animation: docsDropIn 180ms var(--spring);
+}
+
+.docs-dropdown--up .docs-dropdown-menu {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+@keyframes docsDropIn {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.docs-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--midnight);
+  background: transparent;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.docs-dropdown-item:hover {
+  background: var(--navy-tint);
+}
+
+.docs-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  text-align: left;
+}
+
+.docs-item-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--midnight);
+}
+
+.docs-item-sub {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--slate);
+}
+
+.docs-item-badge {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 3px 7px;
+  border-radius: 3px;
+  background: var(--midnight);
+  color: var(--white);
+}
+
+.docs-item-badge--orange {
+  background: var(--orange);
+  color: var(--white);
+}
